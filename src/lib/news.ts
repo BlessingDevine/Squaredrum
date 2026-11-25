@@ -10,10 +10,12 @@ import "server-only";
 /** `image` is the article's own picture (its share image), loaded straight from the publication; "" when there is none. */
 export type Article = { title: string; link: string; source: string; category: string; date: string; summary: string; image: string };
 
-// `ai: true` feeds are already AI-only sections; the others are whole-site feeds, filtered for AI stories
-// (and Rolling Stone's AI section also for music). WordPress feeds serve older items as ?paged=2, 3.
+// `ai: true` feeds are already AI-only sections (Rolling Stone's is filtered for music, since it covers all AI).
+// The music-trade sites (MBW, Music Ally, CMU) only cover the music business, so their whole-site feeds are
+// filtered for AI stories alone. MBW's own AI-tag feed stopped updating in Oct 2026, hence its main feed.
+// WordPress feeds serve older items as ?paged=2, 3.
 const PUBLISHERS = [
-  { source: "Music Business Worldwide", url: "https://www.musicbusinessworldwide.com/tag/artificial-intelligence/feed/", ai: true, pages: 1 },
+  { source: "Music Business Worldwide", url: "https://www.musicbusinessworldwide.com/feed/", pages: 3 },
   { source: "Rolling Stone", url: "https://www.rollingstone.com/t/artificial-intelligence/feed/", ai: true, music: true, pages: 2 },
   { source: "Music Ally", url: "https://musically.com/feed/", pages: 3 },
   { source: "Complete Music Update", url: "https://completemusicupdate.com/feed/", pages: 3 },
@@ -108,7 +110,7 @@ async function publisher(p: (typeof PUBLISHERS)[number]): Promise<Article[]> {
       const text = `${title} ${summary}`;
       if (!title || !link || !summary) return [];
       if (!p.ai && !AI.test(text)) return [];
-      if ((p.music || !p.ai) && !MUSIC.test(text)) return [];
+      if (p.music && !MUSIC.test(text)) return [];
       return [{ title, link, source: p.source, category: categorize(text), date: tag(item, "pubDate"), summary, image: feedImage(item) }];
     }),
   );

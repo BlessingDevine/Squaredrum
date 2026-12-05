@@ -205,8 +205,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 /* Square frames (2026-12-04): the zoom grows down from the top edge and the drift only rises, never past
    --depth, so the tops of heads stay in the frame while the row is in view. */
-/* Steel Vandal fill their whole photo edge to edge: no zoom or drift, or the tops of their heads go. */
-.roster-row .artist[href$="/steel-vandal"] img{scale:none;animation:none;translate:none}
+/* Whole-photo cards (cardPortrait in site.ts): no zoom or drift, or the tops of their heads go. */
+.roster-row .artist:is([href$="/steel-vandal"],[href$="/deejay-zethu"]) img{scale:none;animation:none;translate:none}
 @keyframes roster-depth{from{translate:0 0}to{translate:0 calc(-1 * var(--depth,3%))}}
 .artist:hover img{filter:none;transform:scale(1.03)}
 .artist .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s}

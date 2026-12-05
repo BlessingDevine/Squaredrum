@@ -1,15 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 import { type StackAlbum, StackPicker } from "./stack-picker";
 
 export type RosterCard = { slug: string; name: string; line: string; image: string; isPortrait: boolean };
 
+/** The home page's roster row. The page is cached, so the server's order is the same for everyone; once in
+ *  the browser the cards are shuffled again, so the order changes every time the site opens (Robert, Dec 2026). */
 export function RosterRow({ artists }: { artists: RosterCard[] }) {
+  const [order, setOrder] = useState(artists);
+  useEffect(() => {
+    const a = [...artists];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    setOrder(a);
+  }, [artists]);
   return (
     <div className="roster-row" id="roster-row">
-      {artists.map((a) => (
+      {order.map((a) => (
         <ArtistCard key={a.slug} a={a} />
       ))}
     </div>

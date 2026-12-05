@@ -9,6 +9,7 @@ import { getCatalog, sized } from "@/lib/catalog";
 import { img } from "@/lib/img";
 import { MOODS } from "@/lib/moods";
 import { rosterExtras } from "@/lib/roster-extras";
+import { cardPortrait } from "@/lib/site";
 
 export const revalidate = 300;
 export const metadata: Metadata = { title: "Artists", description: "The voices of the house — every Squaredrum artist across eighteen imprints." };
@@ -35,7 +36,7 @@ export default async function Artists() {
   const spotlight = c.voices.flatMap((a) => {
     const x = extras.get(a.slug)!;
     return a.portrait
-      ? [{ slug: a.slug, name: a.name, line: a.genre ?? a.imprintName ?? "", image: img(a.portrait, 1080), canvas: x.canvas, lines: x.lines, start: x.start }]
+      ? [{ slug: a.slug, name: a.name, line: a.genre ?? a.imprintName ?? "", image: img(cardPortrait(a.slug, a.portrait), 1080), canvas: x.canvas, lines: x.lines, start: x.start }]
       : [];
   });
   const surprise = c.voices.flatMap((a) => {

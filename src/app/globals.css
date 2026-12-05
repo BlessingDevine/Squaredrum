@@ -205,6 +205,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 /* Square frames (2026-12-04): the zoom grows down from the top edge and the drift only rises, never past
    --depth, so the tops of heads stay in the frame while the row is in view. */
+/* Steel Vandal fill their whole photo edge to edge: no zoom or drift, or the tops of their heads go. */
+.roster-row .artist[href$="/steel-vandal"] img{scale:none;animation:none;translate:none}
 @keyframes roster-depth{from{translate:0 0}to{translate:0 calc(-1 * var(--depth,3%))}}
 .artist:hover img{filter:none;transform:scale(1.03)}
 .artist .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s}
@@ -576,7 +578,7 @@ body:has(.pbar) footer .legal{padding-bottom:110px}
 /* The square crop trims only the bottom of the 4:5 photos: several are framed tight at the top. */
 .grid-artists .artist img{object-position:50% 0}
 /* Per-artist framing (Robert, 2026-10-28), shared by the card and the spotlight square. */
-:is(.grid-artists .artist,.roster-row .artist,.artist-feature):is([href$="/iron-mirage"],[href$="/yano-sky"],[href$="/steel-vandal"]) img{object-position:50% 50%}
+:is(.grid-artists .artist,.roster-row .artist,.artist-feature):is([href$="/iron-mirage"],[href$="/yano-sky"]) img{object-position:50% 50%}
 .dark .rel span{color:#9c998f}
 .dark .rel .imp-name{color:var(--gold)}
 .rel .ph-empty{width:100%;aspect-ratio:1;display:grid;place-items:center;background:var(--ink);color:var(--gold);font-family:var(--display);font-size:42px}
@@ -1056,7 +1058,7 @@ body:has(.pbar) footer .legal{padding-bottom:110px}
 .artist-cell{position:relative;min-width:0}
 .grid-artists .artist-cell[hidden]{display:none}
 .grid-spotlight:has(.artist-cell[hidden]) .artist-feature{display:none}
-:is(.grid-artists .artist,.artist-feature):is([data-slug="iron-mirage"],[data-slug="yano-sky"],[data-slug="steel-vandal"]) img{object-position:50% 50%}
+:is(.grid-artists .artist,.artist-feature):is([data-slug="iron-mirage"],[data-slug="yano-sky"]) img{object-position:50% 50%}
 .card-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;pointer-events:none}
 .artist.is-live .card-canvas{opacity:1}
 .card-badges{position:absolute;top:10px;left:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}

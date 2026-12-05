@@ -2,6 +2,7 @@ import Link from "next/link";
 import { type Album, type Artist, type Catalog, type Imprint, sized, songsLabel } from "@/lib/catalog";
 import { APP_STORE_URL, GOOGLE_PLAY_URL, RADIO_URL } from "@/lib/config";
 import { img } from "@/lib/img";
+import { cardPortrait } from "@/lib/site";
 import { ChannelChips } from "./channel-chips";
 import { CountUp } from "./count-up";
 import { CoverCanvas } from "./cover-canvas";
@@ -149,7 +150,7 @@ export function leadCover(a: Artist, c: Catalog): string | null {
 
 export function rosterCard(a: Artist, c: Catalog): RosterCard | null {
   const cover = leadCover(a, c);
-  const image = a.portrait ? img(a.portrait, 640) : sized(cover ?? null, 600);
+  const image = a.portrait ? img(cardPortrait(a.slug, a.portrait), 640) : sized(cover ?? null, 600);
   if (!image) return null;
   return { slug: a.slug, name: a.name, line: a.genre ?? a.imprintName ?? "", image, isPortrait: !!a.portrait };
 }

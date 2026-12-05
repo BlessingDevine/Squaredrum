@@ -83,6 +83,10 @@ const PORTRAITS = new Set([
 ]);
 
 export const portraitFor = (slug: string) => (PORTRAITS.has(slug) ? `/roster/${slug}.jpg` : null);
+/** Artists whose photo is square already: their cards use the whole photo (/roster/<slug>-square.jpg) instead
+ *  of the 4:5 crop, which trims the sides and leaves too little room above their heads in a square frame. */
+const WHOLE_SQUARE = new Set(["steel-vandal"]);
+export const cardPortrait = (slug: string, portrait: string) => (WHOLE_SQUARE.has(slug) ? `/roster/${slug}-square.jpg` : portrait);
 
 /** Contact form topics; links can preselect one with /contact?topic=… */
 export const TOPICS = ["General", "Brand campaign", "Launch & hype", "Education", "Entertainment", "Press & media", "GoSquare waitlist", "Artist / producer", "Other"];

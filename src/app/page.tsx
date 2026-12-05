@@ -39,9 +39,16 @@ export default async function Home() {
 
   // New releases: every album with a cover, newest first, by the day it reached the catalogue (or its set
   // release date). Automatic, so each new release shows up on its own (Robert, Nov 2026: no hand-picked list).
+  // On the same day an artist's own album comes before compilation volumes, so a big series drop doesn't
+  // push it off the row (Robert, Dec 2026: Six Strings, No Hurry was hidden behind six Jazz Square volumes).
   const releases = c.albums
     .filter((a) => a.cover)
-    .sort((x, y) => y.released.localeCompare(x.released) || x.title.localeCompare(y.title, undefined, { numeric: true }))
+    .sort(
+      (x, y) =>
+        y.released.localeCompare(x.released) ||
+        Number(x.compilation) - Number(y.compilation) ||
+        x.title.localeCompare(y.title, undefined, { numeric: true }),
+    )
     .slice(0, 10);
   // Every artist with a photo (not the house collections), in a new order each day.
   const roster = seededShuffle(c.voices.filter((a) => a.portrait), `roster:${dayKey()}`).flatMap((a) => rosterCard(a, c) ?? []);

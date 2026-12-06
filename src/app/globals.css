@@ -611,6 +611,9 @@ body:has(.pbar) footer .legal{padding-bottom:110px}
 .artist.stacked:hover .stack-wrap .behind{transform:translate(16px,-16px)}
 .artist.stacked:hover .stack-wrap .behind:nth-last-child(2){transform:translate(8px,-8px)}
 .grid-collections{padding-top:16px;column-gap:28px}
+/* Home "The FRSH Series": every series on one row on wide screens (five today), two across on phones. */
+@media (min-width:1100px){.grid-frsh{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:560px){.grid-frsh{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;column-gap:18px}}
 @media (max-width:560px){.artist .stack-wrap .behind{transform:translate(8px,-8px)}.artist .stack-wrap .behind:nth-last-child(2){transform:translate(4px,-4px)}}
 /* Artists page spotlight: a 2x2 square in the middle of the grid, a different artist on each visit
    (artist-spotlight.tsx). Fixed column counts keep it centred; the other cards flow around it. */

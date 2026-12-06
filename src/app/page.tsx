@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Hero, type Slide } from "@/components/hero";
 import { OnAirDeck } from "@/components/on-air";
-import { RosterArrows, RosterRow } from "@/components/roster-row";
+import { CollectionCard, RosterArrows, RosterRow } from "@/components/roster-row";
 import { Ecosystem, ImprintGrid, ReleaseCard, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
 import { getCatalog, getOnAirSnapshot } from "@/lib/catalog";
+import { frshSeries } from "@/lib/frsh";
 import { img } from "@/lib/img";
 import { toRow } from "@/lib/rows";
 import { seededShuffle } from "@/lib/seeded";
@@ -50,6 +51,7 @@ export default async function Home() {
         x.title.localeCompare(y.title, undefined, { numeric: true }),
     )
     .slice(0, 10);
+  const frsh = frshSeries(c);
   // Every artist with a photo (not the house collections), in a new order each day.
   const roster = seededShuffle(c.voices.filter((a) => a.portrait), `roster:${dayKey()}`).flatMap((a) => rosterCard(a, c) ?? []);
   const ticker = [
@@ -115,6 +117,35 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      {frsh.length > 0 && (
+        <section className="sec wrap light-artists" id="frsh">
+          <SectionHead
+            eyebrow="New series"
+            title={
+              <>
+                The FRSH
+                <br />
+                Series.
+              </>
+            }>
+            <p>
+              Fresh voices, one genre at a time — {frsh.reduce((n, s) => n + s.albums.length, 0)} volumes and{" "}
+              {frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Tap a stack to pick a volume.
+            </p>
+          </SectionHead>
+          <div className="grid-artists grid-collections grid-frsh">
+            {frsh.map((s) => (
+              <CollectionCard
+                key={s.name}
+                a={{ slug: s.artistSlug, name: s.name, line: s.line, image: s.image, isPortrait: false }}
+                behind={s.albums.slice(1, 3).map((al) => al.cover)}
+                albums={s.albums}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="sec wrap imprints" id="imprints">
         <SectionHead

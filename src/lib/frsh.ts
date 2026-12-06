@@ -6,8 +6,10 @@ export type FrshSeries = {
   /** The collection's own page (an R&B edition shares it with its sister edition). */
   artistSlug: string;
   line: string;
-  /** Vol I's cover, the front of the stack. */
+  /** Vol I's cover, the front of the stack (the browser then picks a different front each visit). */
   image: string;
+  /** Every volume's cover at card size, in volume order (FrshGrid rotates which one is in front). */
+  images: string[];
   albums: { slug: string; title: string; cover: string; songs: number }[];
   songs: number;
   released: string;
@@ -37,7 +39,7 @@ export function frshSeries(c: Catalog): FrshSeries[] {
       // the collection's genre when it says more ("Afro FRSH" → Afrobeats).
       const word = name.split(/\s+FRSH\b/)[0];
       const line = a?.genre?.toLowerCase().startsWith(word.toLowerCase()) ? a.genre : word;
-      g = { name, artistSlug: al.artistSlug, line, image: "", albums: [], songs: 0, released: "" };
+      g = { name, artistSlug: al.artistSlug, line, image: "", images: [], albums: [], songs: 0, released: "" };
       groups.set(name, g);
     }
     g.albums.push({ slug: al.slug, title: al.title, cover: sized(al.cover, 300)!, songs: al.songIds.length });
@@ -46,7 +48,8 @@ export function frshSeries(c: Catalog): FrshSeries[] {
   }
   for (const g of groups.values()) {
     g.albums.sort((x, y) => volume(x.title) - volume(y.title));
-    g.image = sized(c.albumBySlug.get(g.albums[0].slug)!.cover, 600)!;
+    g.images = g.albums.map((al) => sized(c.albumBySlug.get(al.slug)!.cover, 600)!);
+    g.image = g.images[0];
   }
   // Newest collection first, its editions side by side (newest edition first).
   const latest = new Map<string, string>();

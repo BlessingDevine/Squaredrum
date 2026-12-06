@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Hero, type Slide } from "@/components/hero";
 import { OnAirDeck } from "@/components/on-air";
-import { CollectionCard, RosterArrows, RosterRow } from "@/components/roster-row";
+import { FrshGrid, RosterArrows, RosterRow } from "@/components/roster-row";
 import { Ecosystem, ImprintGrid, ReleaseCard, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
 import { getCatalog, getOnAirSnapshot } from "@/lib/catalog";
 import { frshSeries } from "@/lib/frsh";
@@ -134,16 +134,7 @@ export default async function Home() {
               {frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Tap a stack to pick a volume.
             </p>
           </SectionHead>
-          <div className="grid-artists grid-collections grid-frsh">
-            {frsh.map((s) => (
-              <CollectionCard
-                key={s.name}
-                a={{ slug: s.artistSlug, name: s.name, line: s.line, image: s.image, isPortrait: false }}
-                behind={s.albums.slice(1, 3).map((al) => al.cover)}
-                albums={s.albums}
-              />
-            ))}
-          </div>
+          <FrshGrid series={frsh} />
         </section>
       )}
 

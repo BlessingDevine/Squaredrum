@@ -86,3 +86,36 @@ export function CollectionCard({ a, behind, albums }: { a: RosterCard; behind: s
     </Link>
   );
 }
+
+export type FrshStack = { name: string; artistSlug: string; line: string; images: string[]; albums: StackAlbum[] };
+
+/** Home "The FRSH Series". The page is cached, so once in the browser the series are shuffled and each stack
+ *  shows a different volume in front: it changes every time the site opens (Robert, Dec 2026, as in GoSquare).
+ *  The picker still lists the volumes in order. */
+export function FrshGrid({ series }: { series: FrshStack[] }) {
+  const [order, setOrder] = useState(() => series.map((s) => ({ s, front: 0 })));
+  useEffect(() => {
+    const a = series.map((s) => ({ s, front: Math.floor(Math.random() * s.images.length) }));
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    setOrder(a);
+  }, [series]);
+  return (
+    <div className="grid-artists grid-collections grid-frsh">
+      {order.map(({ s, front }) => {
+        const n = s.albums.length;
+        const at = (k: number) => (front + k) % n;
+        return (
+          <CollectionCard
+            key={s.name}
+            a={{ slug: s.artistSlug, name: s.name, line: s.line, image: s.images[at(0)], isPortrait: false }}
+            behind={[1, 2].filter((k) => k < n).map((k) => s.albums[at(k)].cover)}
+            albums={s.albums}
+          />
+        );
+      })}
+    </div>
+  );
+}

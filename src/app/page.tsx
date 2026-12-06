@@ -75,6 +75,19 @@ export default async function Home() {
         </div>
       </div>
 
+      <section className="sec wrap home-releases" id="releases">
+        <SectionHead eyebrow="Discography" title="New releases.">
+          <Link className="btn btn-ink" href="/releases">
+            All releases →
+          </Link>
+        </SectionHead>
+        <div className="rel-grid">
+          {releases.map((al) => (
+            <ReleaseCard key={al.slug} album={al} c={c} />
+          ))}
+        </div>
+      </section>
+
       <section className="sec wrap" id="onair">
         <SectionHead eyebrow="On air now" title="Press play.">
           <p>What&apos;s playing on every Musicsquare Radio channel at this very moment. Pick a channel and join everyone listening.</p>
@@ -103,19 +116,6 @@ export default async function Home() {
           </SectionHead>
         </div>
         <RosterRow artists={roster} />
-      </section>
-
-      <section className="sec wrap home-releases" id="releases">
-        <SectionHead eyebrow="Discography" title="New releases.">
-          <Link className="btn btn-ink" href="/releases">
-            All releases →
-          </Link>
-        </SectionHead>
-        <div className="rel-grid">
-          {releases.map((al) => (
-            <ReleaseCard key={al.slug} album={al} c={c} />
-          ))}
-        </div>
       </section>
 
       {frsh.length > 0 && (

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Hero, type Slide } from "@/components/hero";
 import { OnAirDeck } from "@/components/on-air";
-import { FrshGrid, RosterArrows, RosterRow } from "@/components/roster-row";
+import { FrshWall } from "@/components/frsh-wall";
+import { RosterArrows, RosterRow } from "@/components/roster-row";
 import { Ecosystem, ImprintGrid, ReleaseCard, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
 import { getCatalog, getOnAirSnapshot } from "@/lib/catalog";
 import { frshSeries } from "@/lib/frsh";
@@ -131,10 +132,22 @@ export default async function Home() {
             }>
             <p>
               Fresh voices, one genre at a time — {frsh.reduce((n, s) => n + s.albums.length, 0)} volumes and{" "}
-              {frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Tap a stack to pick a volume.
+              {frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Pull a record off the shelf to play it.
             </p>
           </SectionHead>
-          <FrshGrid series={frsh} />
+          <FrshWall
+            records={frsh.flatMap((s) =>
+              s.albums.map((al, i) => ({
+                slug: al.slug,
+                series: s.name,
+                vol: al.title.slice(s.name.length).trim() || "Vol I",
+                line: s.line,
+                songs: al.songs,
+                cover: s.images[i],
+                small: al.cover,
+              })),
+            )}
+          />
         </section>
       )}
 

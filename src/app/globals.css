@@ -1135,3 +1135,101 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .stack-pick-more{display:block;padding:14px 22px 18px;border-top:1px solid #2a2a2e;color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:560px){.stack-pick{max-width:100vw;margin:auto 0 0;max-height:85vh}.stack-pick[open]{animation-name:stack-pick-up}}
 @keyframes stack-pick-up{from{transform:translateY(100%)}}
+
+/* ---------- Home "The FRSH Series" as a listening room (frsh-wall.tsx, Robert Dec 2026) ----------
+   A warm wall: the chosen volume hangs as a sleeve with its record half out, a tonearm drops on play;
+   below, every volume stands on a shelf as a spine cut from its own cover. --s is the sleeve size. */
+.fw{--s:clamp(210px,25vw,360px);position:relative;overflow:hidden;border-radius:6px;
+  background:radial-gradient(ellipse 90% 70% at 62% 18%,#fdf9f1 0%,#efe7d9 62%,#e6dccb 100%);
+  padding:clamp(30px,5vw,70px) clamp(18px,4vw,56px) 0}
+.fw-wall{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,3vw,40px);min-height:calc(var(--s) * 1.1)}
+.fw-title{grid-column:1;grid-row:1 / span 2;align-self:center;animation:fw-fade .6s both}
+.fw-title .mono{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7b7466}
+.fw-title h3{font-size:clamp(46px,6.4vw,96px);line-height:.88;margin-top:12px;text-transform:uppercase;color:var(--ink)}
+.fw-title-sub{display:block;font-size:clamp(20px,2.3vw,34px);line-height:1;margin-top:8px;text-transform:uppercase;color:var(--gold-deep)}
+
+.fw-deck{grid-column:2;grid-row:1;position:relative;width:calc(var(--s) * 1.72);height:var(--s)}
+.fw-sleeve{position:absolute;left:0;top:0;z-index:2;width:var(--s);height:var(--s);display:block;
+  box-shadow:0 30px 50px -26px rgba(40,30,15,.55),0 2px 4px rgba(0,0,0,.08);animation:fw-hang .7s cubic-bezier(.2,.7,.2,1) both}
+.fw-sleeve img{width:100%;height:100%;object-fit:cover;display:block}
+.fw-record{position:absolute;z-index:1;left:calc(var(--s) * .14);top:calc(var(--s) * .03);width:calc(var(--s) * .94);height:calc(var(--s) * .94);
+  border:0;padding:0;background:none;cursor:pointer;border-radius:50%;
+  transform:translateX(calc(var(--s) * .5));animation:fw-out .9s .25s cubic-bezier(.2,.7,.2,1) both}
+.fw-vinyl{position:absolute;inset:0;border-radius:50%;display:block;
+  background:repeating-radial-gradient(circle at 50% 50%,#121214 0 1.5px,#1d1d20 1.5px 3px);
+  box-shadow:0 24px 40px -22px rgba(0,0,0,.6),inset 0 0 0 3px #0b0b0c}
+.fw-vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.13) 17%,transparent 24% 62%,rgba(255,255,255,.09) 67%,transparent 74%)}
+.fw-label{position:absolute;left:33%;top:33%;width:34%;height:34%;border-radius:50%;background-size:cover;background-position:center;
+  box-shadow:0 0 0 3px #0e0e10,0 0 0 5px rgba(212,162,76,.5)}
+.fw-label::after{content:"";position:absolute;left:50%;top:50%;width:8%;height:8%;margin:-4% 0 0 -4%;border-radius:50%;background:#e9e2d4;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.fw.is-playing .fw-vinyl{animation:fw-spin 1.8s linear infinite}
+.fw-record:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+
+/* The tonearm pivots at its base (50% 13.3% of the drawing): off the record at rest, on it while playing. */
+.fw-arm{position:absolute;z-index:3;left:calc(var(--s) * 1.28);top:calc(var(--s) * -.12);width:calc(var(--s) * .4);height:var(--s);
+  transform-origin:50% 13.3%;transform:rotate(-8deg);transition:transform 1s cubic-bezier(.3,.7,.2,1);pointer-events:none;
+  filter:drop-shadow(0 10px 8px rgba(40,30,15,.25))}
+.fw.is-playing .fw-arm{transform:rotate(18deg)}
+
+.fw-now{grid-column:2;grid-row:2;justify-self:end;position:relative;z-index:4;margin:calc(var(--s) * -.3) calc(var(--s) * -.28) 0 0;display:flex;align-items:center;gap:14px;
+  background:#fff;border-radius:16px;padding:12px 18px 12px 12px;width:min(300px,100%);
+  box-shadow:0 18px 40px -24px rgba(40,30,15,.45)}
+.fw-now-btn{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+.fw-now-btn svg{width:18px;height:18px;fill:currentColor}
+.fw-now-btn:hover{background:var(--gold);color:var(--ink)}
+.fw-now-text{display:grid;min-width:0;flex:1;text-align:left}
+.fw-now-text b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fw-now-text .mono{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8a8377;margin-top:3px}
+.fw-eq{display:flex;align-items:flex-end;gap:3px;height:16px;flex:none}
+.fw-eq i{width:3px;height:45%;background:var(--ink);border-radius:1px}
+.fw-eq i:nth-child(2){height:80%}.fw-eq i:nth-child(3){height:60%}.fw-eq i:nth-child(4){height:100%}
+.fw.is-playing .fw-eq i{animation:fw-eq .9s ease-in-out infinite alternate}
+.fw.is-playing .fw-eq i:nth-child(2){animation-delay:-.3s}
+.fw.is-playing .fw-eq i:nth-child(3){animation-delay:-.6s}
+.fw.is-playing .fw-eq i:nth-child(4){animation-delay:-.15s}
+
+/* The shelf: spines in a row on a floating white plank. */
+.fw-shelf-wrap{position:relative;width:fit-content;max-width:100%;margin:clamp(34px,5vw,64px) auto 0;padding:0 clamp(20px,4vw,60px)}
+.fw-shelf{display:flex;align-items:flex-end;gap:3px;height:clamp(170px,19vw,240px);padding:30px 6px 0;overflow-x:auto;scrollbar-width:none}
+.fw-shelf::-webkit-scrollbar{display:none}
+.fw-spine{flex:none;position:relative;width:clamp(34px,3.2vw,46px);height:var(--h);border:0;padding:0;cursor:pointer;
+  border-radius:2px 2px 0 0;background-color:#333;background-size:auto 100%;background-position:var(--x) 50%;
+  box-shadow:0 -1px 0 rgba(255,255,255,.25) inset,2px 0 4px -2px rgba(0,0,0,.35);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s,opacity .35s}
+.fw-spine::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.14) 18%,rgba(0,0,0,.08) 46%,rgba(0,0,0,.4)),linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.32))}
+.fw-spine::after{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(234,212,174,.7)}
+.fw-spine.gap{margin-left:16px}
+.fw-spine-text{position:absolute;inset:18px 0 10px;display:flex;align-items:center;justify-content:space-between;
+  writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.6);gap:8px;overflow:hidden}
+.fw-spine-text b{font-family:var(--display);font-weight:400;font-size:clamp(11px,1vw,14px);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fw-spine-text span{font-family:var(--mono,monospace);font-size:9px;letter-spacing:.14em;color:var(--gold-hi);white-space:nowrap}
+.fw-spine:hover,.fw-spine:focus-visible{transform:translateY(-12px)}
+.fw-spine:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* The volume on the wall is pulled half out of the shelf; the one playing wears a gold dot. */
+.fw-spine.is-out{transform:translateY(-24px);opacity:.55}
+.fw-spine.is-live::after{top:auto;bottom:10px;left:50%;right:auto;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.fw-plank{height:clamp(16px,1.6vw,24px);margin:0 calc(-1 * clamp(10px,2vw,40px));background:linear-gradient(#fefdfb,#f1eee8);border-radius:2px;
+  box-shadow:0 22px 34px -20px rgba(40,30,15,.45),0 1px 0 rgba(0,0,0,.04)}
+.fw::after{content:"";display:block;height:clamp(28px,4vw,54px)}
+
+@keyframes fw-spin{to{rotate:360deg}}
+@keyframes fw-out{from{transform:translateX(0)}to{transform:translateX(calc(var(--s) * .5))}}
+@keyframes fw-hang{from{opacity:0;transform:translateY(-18px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+@keyframes fw-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fw-eq{from{height:20%}to{height:100%}}
+@media (prefers-reduced-motion:reduce){
+  .fw.is-playing .fw-vinyl,.fw.is-playing .fw-eq i,.fw-sleeve,.fw-record,.fw-title{animation:none}
+}
+/* Phones and narrow screens: title, record, now playing stacked; the shelf scrolls sideways. */
+@media (max-width:900px){
+  .fw{--s:min(48vw,300px)}
+  .fw-wall{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px}
+  .fw-deck{grid-column:1;grid-row:auto;margin-left:calc(var(--s) * -.1)}
+  .fw-title,.fw-now{grid-column:1;grid-row:auto}
+  .fw-now{justify-self:center;margin:calc(var(--s) * -.12) 0 0}
+  .fw-shelf-wrap{width:auto;padding:0}
+  .fw-plank{margin:0}
+  .fw-shelf{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+}

@@ -1,0 +1,167 @@
+"use client";
+
+import Link from "next/link";
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import { type PlayItem, usePlayer } from "./player";
+
+/** One FRSH volume, as a spine on the shelf and a record on the wall. */
+export type WallRecord = {
+  slug: string;
+  series: string;
+  vol: string;
+  line: string;
+  songs: number;
+  /** Wall size (600) and spine/label size (300). */
+  cover: string;
+  small: string;
+};
+
+/**
+ * Home "The FRSH Series" as a listening room (Robert, Dec 2026): every volume stands on a shelf as a spine
+ * cut from its own cover, and pulling one off hangs it on the wall beside a turntable record that spins and
+ * plays it. The albums' songs are fetched once the section comes near, so a tap can start the music inside
+ * the tap itself (iPhone Safari refuses play() after a wait).
+ */
+export function FrshWall({ records }: { records: WallRecord[] }) {
+  const p = usePlayer();
+  const [pick, setPick] = useState(0);
+  const [swap, setSwap] = useState(0);
+  const lists = useRef(new Map<string, PlayItem[]>());
+  const root = useRef<HTMLDivElement>(null);
+
+  // A different record on the wall each visit, like the stacks.
+  useEffect(() => setPick(Math.floor(Math.random() * records.length)), [records.length]);
+
+  const load = useCallback(async (slug: string) => {
+    const have = lists.current.get(slug);
+    if (have) return have;
+    const r = await fetch(`/api/album/${slug}`);
+    const { items } = (await r.json()) as { items: PlayItem[] };
+    lists.current.set(slug, items ?? []);
+    return items ?? [];
+  }, []);
+
+  // Fetch every volume's songs when the room scrolls near (small, cached responses).
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        records.forEach((r) => load(r.slug).catch(() => {}));
+      },
+      { rootMargin: "600px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [records, load]);
+
+  const rec = records[pick] ?? records[0];
+  const href = (r: WallRecord) => `/releases/${r.slug}`;
+  const onWall = !!rec && p.current?.albumHref === href(rec);
+  const spinning = onWall && p.playing;
+  // Whatever FRSH volume is playing (it may have been started elsewhere on the site).
+  const playingIdx = records.findIndex((r) => p.current?.albumHref === href(r));
+
+  const play = (i: number) => {
+    const r = records[i];
+    if (p.current?.albumHref === href(r)) {
+      if (i !== pick) setPick(i);
+      return p.toggle();
+    }
+    if (i !== pick) {
+      setPick(i);
+      setSwap((n) => n + 1);
+    }
+    const items = lists.current.get(r.slug);
+    if (items?.length) p.playList(items, 0);
+    else load(r.slug).then((it) => it.length && p.playList(it, 0));
+  };
+
+  if (!rec) return null;
+  const [head, tail] = [rec.series.replace(/\s+FRSH\b.*/, ""), rec.series.match(/FRSH.*/)?.[0] ?? ""];
+  return (
+    <div className={`fw${spinning ? " is-playing" : ""}`} ref={root}>
+      <div className="fw-wall">
+        <div className="fw-title" key={`t${swap}`}>
+          <span className="mono">
+            {rec.vol} · {rec.line}
+          </span>
+          <h3 className="display">{head}</h3>
+          <span className="fw-title-sub display">{tail}</span>
+        </div>
+
+        <div className="fw-deck" key={`d${swap}`}>
+          <button className="fw-record" onClick={() => play(pick)} aria-label={`${spinning ? "Pause" : "Play"} ${rec.series} ${rec.vol}`}>
+            <span className="fw-vinyl">
+              <span className="fw-label" style={{ backgroundImage: `url(${rec.small})` }} />
+            </span>
+          </button>
+          <Link className="fw-sleeve" href={href(rec)} aria-label={`Open ${rec.series} ${rec.vol}`}>
+            <img src={rec.cover} alt="" />
+          </Link>
+          <svg className="fw-arm" viewBox="0 0 120 300" aria-hidden="true">
+            <circle cx="60" cy="40" r="30" fill="#d9d6cf" />
+            <circle cx="60" cy="40" r="20" fill="#f4f2ec" stroke="#bdb8ad" strokeWidth="2" />
+            <circle cx="60" cy="40" r="6" fill="#8d887e" />
+            <rect x="55" y="2" width="10" height="22" rx="3" fill="#9a958b" />
+            <path d="M60 46 L60 236 L46 262" fill="none" stroke="#cfcac0" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="30" y="252" width="26" height="34" rx="4" transform="rotate(28 43 269)" fill="#2a2a2c" />
+            <rect x="38" y="258" width="6" height="8" rx="1" transform="rotate(28 43 269)" fill="var(--gold)" />
+          </svg>
+        </div>
+
+        <div className="fw-now" role="status">
+          <button className="fw-now-btn" onClick={() => play(pick)} aria-label={spinning ? "Pause" : "Play"}>
+            {spinning ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5z" />
+              </svg>
+            )}
+          </button>
+          <span className="fw-now-text">
+            <b>{onWall && p.current ? p.current.title : `${rec.series} ${rec.vol}`}</b>
+            <span className="mono">{onWall ? `Track ${p.index + 1} of ${rec.songs}` : `${rec.songs} songs · tap to play`}</span>
+          </span>
+          <span className="fw-eq" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+      </div>
+
+      <div className="fw-shelf-wrap">
+        <div className="fw-shelf" role="list" aria-label="FRSH volumes">
+          {records.map((r, i) => {
+            const prevSeries = records[i - 1]?.series;
+            const cls = ["fw-spine", i === pick && "is-out", i === playingIdx && p.playing && "is-live", prevSeries && prevSeries !== r.series && "gap"];
+            return (
+              <button
+                key={r.slug}
+                role="listitem"
+                className={cls.filter(Boolean).join(" ")}
+                style={{ backgroundImage: `url(${r.small})`, "--h": `${88 + ((i * 37) % 13)}%`, "--x": `${(i * 29) % 100}%` } as CSSProperties}
+                onClick={() => play(i)}
+                aria-label={`Play ${r.series} ${r.vol}`}
+                title={`${r.series} ${r.vol}`}>
+                <span className="fw-spine-text">
+                  <b>{r.series.replace(/\s+Edition\b/, "").replace(/\s*FRSH\s*/, " ").trim()}</b>
+                  <span>{r.vol}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="fw-plank" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}

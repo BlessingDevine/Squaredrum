@@ -7,6 +7,7 @@ import { ChannelChips } from "./channel-chips";
 import { CountUp } from "./count-up";
 import { CoverCanvas } from "./cover-canvas";
 import { LevelMeter } from "./level-meter";
+import { RotatingStack } from "./rotating-stack";
 import { StackPicker } from "./stack-picker";
 import type { RosterCard } from "./roster-row";
 import { TiltCover } from "./tilt";
@@ -85,8 +86,8 @@ export function ReleaseCard({ album, c }: { album: Album; c: Catalog }) {
 
 /**
  * Several albums by one artist (or one compilation series) folded into a single
- * card: the newest cover on top, the next two stacked behind. It opens the
- * newest album, whose page lists the rest and links to the artist. `albums` are
+ * card: the newest cover on top, the next two stacked behind (in the browser a
+ * different album comes to the front each visit). It opens a picker of the albums. `albums` are
  * newest first.
  */
 export function ArtistStackCard({
@@ -114,16 +115,10 @@ export function ArtistStackCard({
       title={name ?? top.artist}
       albums={ordered.map((al) => ({ slug: al.slug, title: al.title, cover: sized(al.cover, 300)!, songs: al.songIds.length }))}
       more={owner && ordered.every((al) => al.artistSlug === owner.slug) ? { href: `/artists/${owner.slug}`, label: `${owner.collection ? "Collection" : "Artist"} page` } : undefined}>
-      <span className="stack">
-        {rest
-          .slice(0, 2)
-          .reverse()
-          .map((al) => (
-            <img key={al.slug} className="behind" src={sized(al.cover, 300)!} alt="" loading="lazy" />
-          ))}
-        <img src={sized(top.cover, 600)!} alt={name ?? top.artist} loading="lazy" />
-        {top.canvas && <CoverCanvas src={top.canvas} albumHref={`/releases/${top.slug}`} />}
-      </span>
+      <RotatingStack
+        alt={name ?? top.artist}
+        faces={ordered.map((al) => ({ slug: al.slug, front: sized(al.cover, 600)!, behind: sized(al.cover, 300)!, canvas: al.canvas }))}
+      />
       <b>{name ?? top.artist}</b>
       <span>{albums.length} albums</span>
       {showLabel && imp && <span className="mono imp-name">{imp.name}</span>}

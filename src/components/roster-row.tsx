@@ -87,12 +87,22 @@ export function CollectionCard({ a, behind, albums }: { a: RosterCard; behind: s
   );
 }
 
-export type FrshStack = { name: string; artistSlug: string; line: string; images: string[]; albums: StackAlbum[] };
+export type FrshStack = { name: string; artistSlug: string; line: string; images: string[]; albums: StackAlbum[]; portrait?: string };
 
 /** Home "The FRSH Series". The page is cached, so once in the browser the series are shuffled and each stack
  *  shows a different volume in front: it changes every time the site opens (Robert, Dec 2026, as in GoSquare).
  *  The picker still lists the volumes in order. */
 export function FrshGrid({ series }: { series: FrshStack[] }) {
+  return <StackGrid series={series} className="grid-artists grid-collections grid-frsh" />;
+}
+
+/** /artists "The collections": the same — a new order and a different album in front every visit. A collection
+ *  with a portrait keeps it in front; only the covers behind it rotate. */
+export function CollectionGrid({ series }: { series: FrshStack[] }) {
+  return <StackGrid series={series} className="grid-artists grid-collections" />;
+}
+
+function StackGrid({ series, className }: { series: FrshStack[]; className: string }) {
   const [order, setOrder] = useState(() => series.map((s) => ({ s, front: 0 })));
   useEffect(() => {
     const a = series.map((s) => ({ s, front: Math.floor(Math.random() * s.images.length) }));
@@ -103,15 +113,17 @@ export function FrshGrid({ series }: { series: FrshStack[] }) {
     setOrder(a);
   }, [series]);
   return (
-    <div className="grid-artists grid-collections grid-frsh">
+    <div className={className}>
       {order.map(({ s, front }) => {
-        const n = s.albums.length;
+        const n = s.images.length;
         const at = (k: number) => (front + k) % n;
+        // With a portrait in front, the covers behind start at the rotated album; otherwise after it.
+        const skip = s.portrait ? 0 : 1;
         return (
           <CollectionCard
             key={s.name}
-            a={{ slug: s.artistSlug, name: s.name, line: s.line, image: s.images[at(0)], isPortrait: false }}
-            behind={[1, 2].filter((k) => k < n).map((k) => s.albums[at(k)].cover)}
+            a={{ slug: s.artistSlug, name: s.name, line: s.line, image: s.portrait ?? s.images[at(0)], isPortrait: !!s.portrait }}
+            behind={[0, 1].map((k) => k + skip).filter((k) => k < s.albums.length).map((k) => s.albums[at(k)].cover)}
             albums={s.albums}
           />
         );

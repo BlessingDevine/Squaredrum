@@ -19,6 +19,13 @@ export function NavTracker() {
       sessionStorage.setItem(KEY, String(n));
     } catch {}
   }, [pathname]);
+  // iPhone Safari only applies :active (the colour a tap brings to black-and-white covers) when the page
+  // listens for touches. An empty passive listener is enough.
+  useEffect(() => {
+    const noop = () => {};
+    document.addEventListener("touchstart", noop, { passive: true });
+    return () => document.removeEventListener("touchstart", noop);
+  }, []);
   return null;
 }
 

@@ -105,7 +105,7 @@ export default async function Home() {
         <RosterRow artists={roster} />
       </section>
 
-      <section className="sec wrap" id="releases">
+      <section className="sec wrap home-releases" id="releases">
         <SectionHead eyebrow="Discography" title="New releases.">
           <Link className="btn btn-ink" href="/releases">
             All releases →

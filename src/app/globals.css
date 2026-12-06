@@ -236,6 +236,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     background:radial-gradient(circle at var(--glare-x,50%) var(--glare-y,30%),rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
   .rel:hover .tilt::after{opacity:1}
 }
+/* Home "New releases": black and white like the Voices of the House photos, colour on hover, click, tap or
+   keyboard focus (Robert, Dec 2026). The album that is playing stays in colour. */
+.home-releases .rel img{filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.home-releases .rel:is(:hover,:active,:focus-visible) img,.home-releases .rel:has(.rel-canvas.is-live) img{filter:none}
 /* Covers rise into place as they scroll into view, where the browser supports it. */
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){

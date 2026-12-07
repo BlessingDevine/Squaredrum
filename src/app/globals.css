@@ -1280,14 +1280,29 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .hp-type{grid-column:1/8;display:flex;flex-direction:column;min-width:0}
 .hp-title{margin:0;width:min(100%,62svh);display:flex;flex-direction:column;align-items:flex-start;font-family:var(--font-bagel),var(--display);font-weight:400;text-transform:uppercase;line-height:.84;letter-spacing:-.01em;opacity:0;transition:opacity .3s}
 .hp-title.is-set{opacity:1}
-.hp-title span{display:block;width:max-content;white-space:nowrap}
+.hp-title span{display:block;width:max-content;white-space:nowrap;transform-origin:50% 100%}
 .hp-title span+span{margin-top:.02em}
 .hp-sub{max-width:30ch;margin:clamp(22px,3vw,40px) 0 0 .2em;font-size:clamp(17px,1.35vw,21px);line-height:1.28;font-weight:500;letter-spacing:-.015em}
 .hp-actions{margin-top:auto;padding-top:clamp(22px,3vw,40px);display:flex;align-items:stretch;gap:18px}
-.hp-play{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 24px 0 18px;border:0;background:#0b0b0c;color:#fff;font:700 15px var(--body);cursor:pointer;transition:background .2s,color .2s}
+.hp-play{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 24px 0 18px;border:0;background:#0b0b0c;color:#fff;font:700 15px var(--body);cursor:pointer;transition:background .25s,color .25s,transform .16s ease-out}
+.hp-play:active{transform:scale(.96)}
+.hp-ico{position:relative;display:grid;place-items:center;width:20px;height:20px}
+.hp-ico>*{grid-area:1/1}
+/* While playing: live level bars in place of the icon; the pause icon comes back on hover. */
+.hp-bars{display:flex;align-items:flex-end;gap:2px;height:16px;opacity:0;transition:opacity .2s}
+.hp-bars i{width:3px;height:30%;background:currentColor;border-radius:1px}
+.hp.is-playing .hp-play svg{opacity:0;transition:opacity .2s}
+.hp.is-playing .hp-bars{opacity:1}
+.hp.is-playing .hp-bars i{animation:hp-level .8s ease-in-out infinite alternate}
+.hp.is-playing .hp-bars i:nth-child(2){animation-delay:-.35s;animation-duration:.7s}
+.hp.is-playing .hp-bars i:nth-child(3){animation-delay:-.6s;animation-duration:.9s}
+.hp.is-playing .hp-bars i:nth-child(4){animation-delay:-.2s;animation-duration:.65s}
+@keyframes hp-level{from{height:20%}to{height:100%}}
+@media (hover:hover){.hp.is-playing .hp-play:hover svg{opacity:1}.hp.is-playing .hp-play:hover .hp-bars{opacity:0}}
 .hp-play svg{width:20px;height:20px;fill:currentColor}
 .hp-play:hover,.hp.is-playing .hp-play{background:var(--gold);color:#0b0b0c}
-.hp-album{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;border-top:1.5px solid #0b0b0c}
+.hp-album{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;border-top:1.5px solid #0b0b0c}
+.hp-progress{position:absolute;left:0;right:0;top:-1.5px;height:4px;margin-top:-1px;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .3s linear}
 .hp-album b{font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hp-album span{font-size:13px;color:#77756f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hp-arrows{display:flex}
@@ -1298,9 +1313,23 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .hp-fig{grid-column:8/13;position:relative;margin:0;display:flex;flex-direction:column;min-height:0}
 .hp-block{position:absolute;left:-16%;top:10%;width:62%;height:64%;background:var(--gold);transition:transform .6s cubic-bezier(.6,0,.2,1)}
 .hp.is-playing .hp-block{transform:translate(-10px,10px)}
+/* The press: each title line drops and springs back in turn, like a beat landing. */
+.hp-kick1 .hp-title span{animation:hp-kick1 .5s cubic-bezier(.3,1.6,.5,1) both}
+.hp-kick2 .hp-title span{animation:hp-kick2 .5s cubic-bezier(.3,1.6,.5,1) both}
+.hp-kick1 .hp-title span:nth-child(2),.hp-kick2 .hp-title span:nth-child(2){animation-delay:.07s}
+.hp-kick1 .hp-title span:nth-child(3),.hp-kick2 .hp-title span:nth-child(3){animation-delay:.14s}
+.hp-kick1.is-playing .hp-block{animation:hp-block1 .6s cubic-bezier(.3,1.5,.5,1) both}
+.hp-kick2.is-playing .hp-block{animation:hp-block2 .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes hp-kick1{0%{transform:none}35%{transform:translateY(.06em) scaleY(.9)}100%{transform:none}}
+@keyframes hp-kick2{0%{transform:none}35%{transform:translateY(.06em) scaleY(.9)}100%{transform:none}}
+@keyframes hp-block1{0%{transform:none}40%{transform:translate(-22px,22px)}100%{transform:translate(-10px,10px)}}
+@keyframes hp-block2{0%{transform:none}40%{transform:translate(-22px,22px)}100%{transform:translate(-10px,10px)}}
 .hp-shot{position:relative;z-index:1;flex:1;min-height:clamp(320px,52svh,640px);overflow:hidden;background:#eee;animation:hp-wipe .75s cubic-bezier(.7,0,.2,1) both}
-.hp-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.08);transition:filter .5s}
-.hp-fig:hover .hp-shot img,.hp.is-playing .hp-shot img{filter:none}
+.hp-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.08)}
+/* Colour wipes up through the black-and-white photo when the music starts (and on hover). */
+.hp-shot .hp-color{filter:none;clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.6,0,.2,1)}
+.hp-fig:hover .hp-color,.hp.is-playing .hp-color{clip-path:inset(0 0 0 0)}
+.hp.is-playing .hp-color{transition-duration:.9s}
 .hp-shot.out{opacity:0;transition:opacity .25s}
 @keyframes hp-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .hp-fig figcaption{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;padding:14px 4.2em 0 0;min-height:110px;font-size:13px;color:#55534e}
@@ -1330,4 +1359,4 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
   .hp-num{font-size:84px}
   .hp-index{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter)*-1);padding-left:var(--gutter);padding-right:var(--gutter)}
 }
-@media (prefers-reduced-motion:reduce){.hp-shot{animation:none}.hp-block{transition:none}}
+@media (prefers-reduced-motion:reduce){.hp-shot{animation:none}.hp-block,.hp-color{transition:none}.hp[class*=hp-kick] .hp-title span,.hp[class*=hp-kick] .hp-block,.hp.is-playing .hp-bars i{animation:none}.hp.is-playing .hp-bars i{height:70%}}

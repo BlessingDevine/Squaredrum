@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { type PlayItem, usePlayer } from "./player";
+import { type PlayItem, usePlayer, useProgress } from "./player";
 
 export type Slide = {
   name: string;
@@ -48,7 +48,7 @@ function useShow(slides: Slide[]) {
   const play = () => (isThis ? p.toggle() : s && p.playList(s.items));
   const album = s?.drop.split(" — ")[0] ?? "";
   const [label, genre] = (s?.line ?? "").split(" · ");
-  return { i, s, go, fading, on, play, album, label: label ?? "", genre: genre ?? label ?? "", n: slides.length, now: p.current };
+  return { i, s, go, fading, on, isThis, play, album, label: label ?? "", genre: genre ?? label ?? "", n: slides.length, now: p.current };
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -66,10 +66,18 @@ const PlayIcon = ({ on }: { on: boolean }) =>
 
 export function PosterHero({ slides }: { slides: Slide[] }) {
   const h = useShow(slides);
+  const [kick, setKick] = useState(0);
   if (!h.s) return null;
   const { s, i } = h;
+  // Pressing play is an event: the title lines kick once in turn (a beat landing) and the button presses in;
+  // the colour wipe, level bars and progress line follow from is-playing. Restarted on every press.
+  // Two identical animations alternate (hp-kick1 / hp-kick2) so a new press restarts it.
+  const press = () => {
+    if (!h.on) setKick((k) => (k % 2) + 1);
+    h.play();
+  };
   return (
-    <header className={`hp${h.on ? " is-playing" : ""}`}>
+    <header className={`hp${h.on ? " is-playing" : ""}${kick ? ` hp-kick${kick}` : ""}`}>
       <div className="hp-rule">
         <span>Squaredrum</span>
         <span>Eighteen imprints · One house</span>
@@ -83,11 +91,20 @@ export function PosterHero({ slides }: { slides: Slide[] }) {
           <BlockTitle lines={["Music", "Without", "Borders"]} />
           <p className="hp-sub">AI-composed. Human-crafted. From Afrobeats to Rock, live around the clock.</p>
           <div className="hp-actions">
-            <button className="hp-play" onClick={h.play} aria-label={`${h.on ? "Pause" : "Play"} ${s.drop}`}>
-              <PlayIcon on={h.on} />
+            <button className="hp-play" onClick={press} aria-label={`${h.on ? "Pause" : "Play"} ${s.drop}`}>
+              <span className="hp-ico">
+                <PlayIcon on={h.on} />
+                <span className="hp-bars" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </span>
               <span>{h.on ? "Playing" : "Play"}</span>
             </button>
             <span className="hp-album">
+              <HpProgress active={h.isThis} />
               <b>{h.album}</b>
               <span>{h.on && h.now ? h.now.title : `${s.items.length} songs`}</span>
             </span>
@@ -109,6 +126,8 @@ export function PosterHero({ slides }: { slides: Slide[] }) {
           <span className="hp-block" aria-hidden="true" />
           <div className={`hp-shot${h.fading ? " out" : ""}`} key={i}>
             <img src={s.portrait} alt={s.name} fetchPriority="high" />
+            {/* The same photo in colour, wiped up over the black-and-white one when the music starts. */}
+            <img className="hp-color" src={s.portrait} alt="" aria-hidden="true" />
           </div>
           <figcaption>
             <b>{s.name}</b>
@@ -129,6 +148,13 @@ export function PosterHero({ slides }: { slides: Slide[] }) {
       </ol>
     </header>
   );
+}
+
+/** The rule above the album name, filled in gold as the song plays (only for the artist on screen). */
+function HpProgress({ active }: { active: boolean }) {
+  const { time, duration } = useProgress();
+  const pct = active && duration ? Math.min(1, time / duration) : 0;
+  return <span className="hp-progress" style={{ transform: `scaleX(${pct})` }} aria-hidden="true" />;
 }
 
 /**

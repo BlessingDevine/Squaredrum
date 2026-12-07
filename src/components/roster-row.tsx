@@ -12,7 +12,8 @@ export type RosterCard = { slug: string; name: string; line: string; image: stri
  * You stand at the centre of a cylinder: the card straight ahead is furthest away and smallest, the ones at
  * either side swing towards you and grow as they come round. The wall turns slowly while on screen (never while
  * the pointer is over it, the tab is hidden or the visitor asked for reduced motion); drag or swipe to turn it,
- * the ← → in the header turn it a few cards, and a card opens its artist. Photos are black and white until the
+ * the ← → in the header turn it a few cards. A tap on a card brings it to the front centre; a second tap opens
+ * its artist. Photos are black and white until the
  * pointer is on them.
  *
  * The first time it comes into view it plays an opening: the cards stream in around a ring seen from above,
@@ -79,6 +80,17 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
     // cards stream in one after another around a ring seen from above and outside, the ring turns for a moment,
     // then the view swoops down into the middle and the ring opens out into the wall. `intro` is seconds since
     // it started (null until then); `m` goes 0 (ring) → 1 (wall).
+    // A tap or click on a card turns the wall until that card is front and centre, and brings it forward;
+    // a second tap on it opens the artist (Robert, Dec 2026). Dragging, the arrows or a tap on the empty
+    // wall let it go back.
+    let focus: number | null = null;
+    const pops = new Array<number>(n).fill(0);
+    const setFocus = (i: number | null) => {
+      if (focus !== null) cards.current[focus]?.classList.remove("is-on");
+      focus = i;
+      if (i !== null) cards.current[i]?.classList.add("is-on");
+    };
+
     let intro: number | null = null;
     let done = still;
     const STREAM_S = 1.5, HOLD_S = 0.5, SWOOP_S = 1.7;
@@ -131,10 +143,13 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
         }
         c.style.visibility = "visible";
         c.style.opacity = arrive < 1 ? String(arrive) : "";
-        c.style.zIndex = String(Math.round(20000 + cz));
+        // The chosen card comes forward out of the wall, towards you.
+        const pop = pops[i];
+        const fz = cz + pop * R * 0.58;
+        c.style.zIndex = String(Math.round(20000 + fz + pop * 50000));
         // A card on the near side of the ring has its back to you; turn it round so its photo faces you too.
         const back = rad + camZ * Math.cos(a) < 0;
-        c.style.transform = `translate3d(${x}px,${cy}px,${P + cz}px) rotateX(${pitch}rad) rotateY(${back ? Math.PI - a : -a}rad)`;
+        c.style.transform = `translate3d(${x}px,${cy}px,${P + fz}px) rotateX(${pitch}rad) rotateY(${back ? Math.PI - a : -a}rad)`;
       }
     };
 
@@ -144,6 +159,11 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
       if (intro !== null) {
         intro += dt;
         if (intro >= STREAM_S + HOLD_S + SWOOP_S) finish();
+      }
+      for (let i = 0; i < n; i++) {
+        const want = i === focus ? 1 : 0;
+        pops[i] += (want - pops[i]) * Math.min(1, dt * 7);
+        if (Math.abs(want - pops[i]) < 0.001) pops[i] = want;
       }
       if (target !== null) {
         const d = target - turn;
@@ -156,7 +176,7 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
         if (Math.abs(vel) > 0.01) {
           turn += vel * dt;
           vel *= Math.pow(0.04, dt);
-        } else if (!still && seen && !held && !document.hidden) {
+        } else if (!still && seen && !held && focus === null && !document.hidden) {
           turn += DRIFT_CARDS_PER_S * dt * (done ? 1 : 2.5);
         }
       }
@@ -194,7 +214,10 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
       }
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      if (Math.abs(dx) > 6) drag.moved = true;
+      if (Math.abs(dx) > 6 && !drag.moved) {
+        drag.moved = true;
+        setFocus(null);
+      }
       const was = turn;
       turn = drag.turn - dx * perPx();
       const now = performance.now();
@@ -225,9 +248,28 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
     };
     const onTurn = (e: Event) => {
       finish();
+      setFocus(null);
       vel = 0;
       target = Math.round(target ?? turn) + (e as CustomEvent<number>).detail;
     };
+    const pick = (e: MouseEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLAnchorElement>(".rw-card");
+      const i = card ? cards.current.indexOf(card) : -1;
+      if (i < 0) {
+        setFocus(null);
+        return;
+      }
+      // Already front and centre: let the link open the artist.
+      if (focus === i && pops[i] > 0.6) return;
+      e.preventDefault();
+      finish();
+      vel = 0;
+      let k = (((i - turn) % n) + n) % n;
+      if (k >= n / 2) k -= n;
+      target = turn + k;
+      setFocus(i);
+    };
+    el.addEventListener("click", pick);
     el.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -239,6 +281,7 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
       ro.disconnect();
       io.disconnect();
       go.disconnect();
+      el.removeEventListener("click", pick);
       el.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);

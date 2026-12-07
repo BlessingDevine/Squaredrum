@@ -1,0 +1,136 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { type PlayItem, usePlayer } from "./player";
+
+export type Slide = {
+  name: string;
+  line: string;
+  portrait: string;
+  drop: string;
+  items: PlayItem[];
+};
+
+/**
+ * The home hero (Swiss poster, live since Dec 2026; Robert picked it from three samples over the glass hero).
+ * White paper on a 12-column grid: the title set huge on the left, the artist's photo on the right beside a
+ * solid gold block (never covered), and an index of every artist along the foot. Rotates through every artist
+ * with a portrait (see heroSlides); rotation holds once the shown artist's album is in the player. The photo
+ * is black and white until hovered or playing.
+ */
+function useShow(slides: Slide[]) {
+  const [i, setI] = useState(0);
+  const [fading, setFading] = useState(false);
+  const p = usePlayer();
+  const s = slides[i];
+  const isThis = !!s && !!p.current && s.items.some((x) => x.id === p.current!.id);
+  const on = isThis && p.playing;
+
+  useEffect(() => {
+    if (slides.length < 2 || isThis) return;
+    const t = setTimeout(() => go(i + 1), 7000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, slides.length, isThis]);
+
+  useEffect(() => {
+    const next = slides[(i + 1) % slides.length];
+    if (next) new Image().src = next.portrait;
+  }, [i, slides]);
+
+  function go(n: number) {
+    setFading(true);
+    setTimeout(() => {
+      setI((n + slides.length) % slides.length);
+      setFading(false);
+    }, 260);
+  }
+  const play = () => (isThis ? p.toggle() : s && p.playList(s.items));
+  const album = s?.drop.split(" — ")[0] ?? "";
+  const [label, genre] = (s?.line ?? "").split(" · ");
+  return { i, s, go, fading, on, play, album, label: label ?? "", genre: genre ?? label ?? "", n: slides.length, now: p.current };
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const PlayIcon = ({ on }: { on: boolean }) =>
+  on ? (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="5" width="4" height="14" rx="1" />
+      <rect x="14" y="5" width="4" height="14" rx="1" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5.5v13l11-6.5z" />
+    </svg>
+  );
+
+export function PosterHero({ slides }: { slides: Slide[] }) {
+  const h = useShow(slides);
+  if (!h.s) return null;
+  const { s, i } = h;
+  return (
+    <header className={`hp${h.on ? " is-playing" : ""}`}>
+      <div className="hp-rule">
+        <span>Squaredrum</span>
+        <span>Eighteen imprints · One house</span>
+        <span>
+          N° {pad(i + 1)} / {pad(h.n)}
+        </span>
+      </div>
+
+      <div className="hp-grid">
+        <div className="hp-type">
+          <h1 className="hp-title">
+            <span>Music</span>
+            <span>without</span>
+            <span>borders.</span>
+          </h1>
+          <p className="hp-sub">AI-composed. Human-crafted. From Afrobeats to Rock, live around the clock.</p>
+          <div className="hp-actions">
+            <button className="hp-play" onClick={h.play} aria-label={`${h.on ? "Pause" : "Play"} ${s.drop}`}>
+              <PlayIcon on={h.on} />
+              <span>{h.on ? "Playing" : "Play"}</span>
+            </button>
+            <span className="hp-album">
+              <b>{h.album}</b>
+              <span>{h.on && h.now ? h.now.title : `${s.items.length} songs`}</span>
+            </span>
+            <span className="hp-arrows">
+              <button onClick={() => h.go(i - 1)} aria-label="Previous artist">
+                ←
+              </button>
+              <button onClick={() => h.go(i + 1)} aria-label="Next artist">
+                →
+              </button>
+            </span>
+          </div>
+        </div>
+
+        <figure className="hp-fig">
+          <span className="hp-num" aria-hidden="true">
+            {pad(i + 1)}
+          </span>
+          <span className="hp-block" aria-hidden="true" />
+          <div className={`hp-shot${h.fading ? " out" : ""}`} key={i}>
+            <img src={s.portrait} alt={s.name} fetchPriority="high" />
+          </div>
+          <figcaption>
+            <b>{s.name}</b>
+            <span>{h.label}</span>
+            <span>{h.genre}</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <ol className="hp-index" aria-label="All artists">
+        {slides.map((x, k) => (
+          <li key={x.name}>
+            <button className={k === i ? "on" : ""} onClick={() => k !== i && h.go(k)}>
+              <span>{pad(k + 1)}</span> {x.name}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </header>
+  );
+}

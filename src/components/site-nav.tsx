@@ -20,11 +20,7 @@ const MENU = [
   { href: "/contact", label: "Contact" },
 ];
 
-/**
- * On the home page the nav sits over the glass hero (dark logo and links on the
- * frosted pane, the right-hand links in a glass capsule; see .gh in globals.css).
- * Everywhere else it is a black bar.
- */
+/** The black bar at the top of every page, the home page included (since the Swiss poster hero, Dec 2026). */
 export function SiteNav() {
   // When the server rebuilds the home page in the background (revalidate), Next.js
   // reports its path as "/index"; read it as "/" so that copy matches the browser.
@@ -70,49 +66,6 @@ export function SiteNav() {
       </div>
     </div>
   );
-
-  if (path === "/") {
-    return (
-      <>
-        <nav className="nav nav-home" aria-label="Main">
-          <div className="nav-left">
-            <Link href="/">
-              <img src="/brand/squaredrum-horizontal-light.svg" alt="SQUAREDRUM" />
-            </Link>
-            <div className="nav-links mono">
-              <Link href="/imprints">
-                Imprints <span className="gold">+</span>
-              </Link>
-              <Link href="/artists">Artists</Link>
-              <Link href="/releases">Releases</Link>
-              <Link href="/about">About</Link>
-            </div>
-          </div>
-          <div className="nav-right mono">
-            <a href="#onair" className="hide-m">
-              <span className="live-dot" />
-              Radio · Live
-            </a>
-            {/* Hidden on mid-size screens, where it would push Radio · Live onto the white half of the hero. */}
-            <Link href="/app" className="hide-m hide-l">
-              GoSquare App
-            </Link>
-            <Link href="/news" className="hide-m">
-              Off the Square
-            </Link>
-            <Link href="/work-with-us" className="hide-m">
-              Work with us
-            </Link>
-            <AccountLink className="acct-nav mono" />
-            <button className="menu-btn" onClick={() => setOpen(true)} aria-label="Open menu">
-              <span />
-            </button>
-          </div>
-        </nav>
-        {menu}
-      </>
-    );
-  }
 
   return (
     <>

@@ -89,6 +89,10 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
       R = P / (phone ? 0.78 : 0.56);
       // How far a focused card comes forward: less on phones, where the front card would otherwise fill the screen.
       POP = auto ? (phone ? 0.6 : 0.74) : 0.58;
+      // …and never so far that it outgrows the stage (wide screens): its height P·card / (R·(1 − POP)) stays
+      // within 90% of the stage's height, so the top of the photo isn't cut off.
+      const h = el.clientHeight;
+      if (h) POP = Math.max(0, Math.min(POP, 1 - (STEP * 0.94 * P) / (0.9 * h)));
       // The furthest angle still on screen, plus a little so cards slide out past the edge.
       MAX = Math.min(Math.atan(w / 2 / P) + STEP * 0.9, (82 * Math.PI) / 180);
       el.style.perspective = `${P}px`;

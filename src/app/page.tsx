@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Hero, type Slide } from "@/components/hero";
 import { OnAirDeck } from "@/components/on-air";
-import { FrshWall } from "@/components/frsh-wall";
+import { SeriesRoom } from "@/components/series-room";
 import { RosterArrows, RosterRow } from "@/components/roster-row";
 import { Ecosystem, ImprintGrid, ReleaseCard, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
 import { getCatalog, getOnAirSnapshot } from "@/lib/catalog";
-import { frshSeries } from "@/lib/frsh";
+import { frshSeries, squareSeries } from "@/lib/frsh";
 import { img } from "@/lib/img";
 import { toRow } from "@/lib/rows";
 import { seededShuffle } from "@/lib/seeded";
@@ -53,6 +53,7 @@ export default async function Home() {
     )
     .slice(0, 10);
   const frsh = frshSeries(c);
+  const square = squareSeries(c);
   // Every artist with a photo (not the house collections), in a new order each day.
   const roster = seededShuffle(c.voices.filter((a) => a.portrait), `roster:${dayKey()}`).flatMap((a) => rosterCard(a, c) ?? []);
   const ticker = [
@@ -121,34 +122,61 @@ export default async function Home() {
 
       {frsh.length > 0 && (
         <section className="fw-room" id="frsh">
-          <div className="wrap fw-head">
-          <SectionHead
-            eyebrow="New series"
-            title={
-              <>
-                The FRSH
-                <br />
-                Series.
-              </>
-            }>
-            <p>
-              Fresh voices, one genre at a time — {frsh.reduce((n, s) => n + s.albums.length, 0)} volumes and{" "}
-              {frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Pull a record off the shelf to play it, or tap a brass plate to play a whole series.
-            </p>
-          </SectionHead>
-          </div>
-          <FrshWall
-            records={frsh.flatMap((s) =>
-              s.albums.map((al, i) => ({
-                slug: al.slug,
-                series: s.name,
-                vol: al.title.slice(s.name.length).trim() || "Vol I",
-                line: s.line,
-                songs: al.songs,
-                cover: s.images[i],
-                small: al.cover,
-              })),
-            )}
+          <SeriesRoom
+            tabs={[
+              {
+                key: "frsh",
+                label: "FRSH Series",
+                eyebrow: "New series",
+                title: (
+                  <>
+                    The FRSH
+                    <br />
+                    Series.
+                  </>
+                ),
+                blurb: `Fresh voices, one genre at a time — ${frsh.reduce((n, s) => n + s.albums.length, 0)} volumes and ${frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Pull a record off the shelf to play it, or tap a brass plate to play a whole series.`,
+                records: frsh.flatMap((s) =>
+                  s.albums.map((al, i) => ({
+                    slug: al.slug,
+                    series: s.name,
+                    vol: al.title.slice(s.name.length).trim() || "Vol I",
+                    line: s.line,
+                    songs: al.songs,
+                    cover: s.images[i],
+                    small: al.cover,
+                  })),
+                ),
+              },
+              ...(square.length
+                ? [
+                    {
+                      key: "square",
+                      label: "Square Series",
+                      eyebrow: "The house compilations",
+                      title: (
+                        <>
+                          The Square
+                          <br />
+                          Series.
+                        </>
+                      ),
+                      blurb: `${square.length} collections, ${square.reduce((n, s) => n + s.albums.length, 0)} albums and ${square.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs, from Lounge to Kingston. Pull a record off the shelf to play it, or tap a brass plate to play a whole collection.`,
+                      records: square.flatMap((s) =>
+                        s.albums.map((al, i) => ({
+                          slug: al.slug,
+                          series: s.name,
+                          vol: s.vols[i],
+                          line: s.line,
+                          songs: al.songs,
+                          cover: s.images[i],
+                          small: al.cover,
+                        })),
+                      ),
+                    },
+                  ]
+                : []),
+            ]}
           />
         </section>
       )}

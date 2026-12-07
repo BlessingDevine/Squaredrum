@@ -24,10 +24,13 @@ export type WallRecord = {
  */
 /** The brass plate under a series: its genre ("Afrobeats", "Dancehall"), with the edition when a genre has two ("R&B Ladies"). */
 const plateName = (r: WallRecord) => {
+  if (/\sSquare$/.test(r.series)) return r.series.replace(/\s+Square$/, "");
   const edition = r.series.match(/FRSH\s+(.+?)(?:\s+Edition)?$/)?.[1];
   const genre = r.series.split(/\s+FRSH\b/)[0] === "Afro" ? r.line : r.series.split(/\s+FRSH\b/)[0];
   return edition ? `${genre} ${edition}` : genre;
 };
+/** Spine lettering: "R&B FRSH Ladies Edition" → "R&B Ladies"; "Lounge Square" → "Lounge". */
+const spineName = (series: string) => series.replace(/\s+Edition\b/, "").replace(/\s+Square$/, "").replace(/\s*FRSH\s*/, " ").trim();
 
 export function FrshWall({ records }: { records: WallRecord[] }) {
   const p = usePlayer();
@@ -119,14 +122,15 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
   const vols = bundles.find((b) => b.series === rec.series)?.idx.length ?? 1;
   const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
   const trackNo = onWall ? p.queue.slice(0, p.index + 1).filter((q) => q.albumHref === href(rec)).length : 0;
-  const [head, tail] = [rec.series.replace(/\s+FRSH\b.*/, ""), rec.series.match(/FRSH.*/)?.[0] ?? ""];
+  const [head, tail] = [rec.series.replace(/\s+(FRSH|Square)\b.*/, ""), rec.series.match(/\b(FRSH|Square)\b.*/)?.[0] ?? ""];
   return (
     <div className={`fw${spinning ? " is-playing" : ""}`} ref={root}>
       <div className="fw-wall">
         <div className="fw-title" key={`t${swap}`}>
           <span className="mono">
             {rec.vol}
-            {vols > 1 ? ` of ${ROMAN[vols] ?? vols}` : ""} · {rec.line}
+            {vols > 1 && /^Vol\b/.test(rec.vol) ? ` of ${ROMAN[vols] ?? vols}` : ""}
+            {rec.vol.toLowerCase().startsWith(rec.line.toLowerCase()) ? "" : ` · ${rec.line}`}
           </span>
           <h3 className="display">{head}</h3>
           <span className="fw-title-sub display">{tail}</span>
@@ -228,8 +232,8 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
                         aria-label={`Play ${r.series} ${r.vol}`}
                         title={`${r.series} ${r.vol}`}>
                         <span className="fw-spine-text">
-                          <b>{r.series.replace(/\s+Edition\b/, "").replace(/\s*FRSH\s*/, " ").trim()}</b>
-                          <span>{r.vol}</span>
+                          <b>{spineName(r.series)}</b>
+                          <span>{r.vol.startsWith(`${spineName(r.series)} `) ? r.vol.slice(spineName(r.series).length + 1) : r.vol}</span>
                         </span>
                       </button>
                     );

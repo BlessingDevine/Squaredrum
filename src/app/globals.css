@@ -743,6 +743,8 @@ body:has(.pbar) footer .legal{padding-bottom:110px}
 }
 
 .tracklist{list-style:none;border-top:1px solid var(--line-light)}
+.tracklist-more{display:flex;margin:20px auto 0;height:40px;padding:0 20px;background:none;color:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.tracklist-more:hover,.tracklist-more:focus-visible{border-color:var(--gold);background:rgba(212,162,76,.12)}
 .tracklist li{display:grid;grid-template-columns:36px 44px 1fr auto auto;gap:14px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line-light);cursor:pointer;transition:background .15s}
 .tracklist li:hover{background:rgba(212,162,76,.08)}
 .tracklist li.on{background:rgba(212,162,76,.14)}

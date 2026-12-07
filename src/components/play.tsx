@@ -33,11 +33,29 @@ const fmt = (ms: number) => {
 };
 
 /** A numbered song list; clicking a row plays the list from there. */
-export function TrackList({ rows, showCover = true, showAlbum = true }: { rows: Row[]; showCover?: boolean; showAlbum?: boolean }) {
+/**
+ * A song list. With `fold`, only the first `fold` songs show until "More" unfolds the rest (Robert, Dec 2026:
+ * the artist pages' Popular list); a tap still plays on through the whole list.
+ */
+export function TrackList({
+  rows,
+  showCover = true,
+  showAlbum = true,
+  fold,
+}: {
+  rows: Row[];
+  showCover?: boolean;
+  showAlbum?: boolean;
+  fold?: number;
+}) {
   const p = usePlayer();
+  const [open, setOpen] = useState(false);
+  const folds = !!fold && rows.length > fold;
+  const shown = folds && !open ? rows.slice(0, fold) : rows;
   return (
+    <>
     <ol className={showCover ? "tracklist" : "tracklist no-cover"}>
-      {rows.map((r, i) => (
+      {shown.map((r, i) => (
         <li
           key={r.id}
           className={p.current?.id === r.id ? "on" : undefined}
@@ -64,6 +82,12 @@ export function TrackList({ rows, showCover = true, showAlbum = true }: { rows: 
         </li>
       ))}
     </ol>
+    {folds && (
+      <button type="button" className="chip tracklist-more" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {open ? "Less ↑" : `More · ${rows.length - fold!} songs ↓`}
+      </button>
+    )}
+    </>
   );
 }
 

@@ -156,7 +156,7 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[slug]"
           <h2 className="display">Popular</h2>
           <span className="mono">Tap a song to play</span>
         </div>
-        <TrackList rows={all.slice(0, 10)} />
+        <TrackList rows={all} fold={10} />
       </section>
 
       <section className="sec wrap dark">
@@ -272,7 +272,7 @@ function MiniSite({ a, c, media, albums, all, lyrics }: MiniProps) {
             <h2 className="display">Popular</h2>
             <span className="mono">Tap a song to play</span>
           </div>
-          <TrackList rows={all.slice(0, 10)} />
+          <TrackList rows={all} fold={10} />
         </div>
       </section>
 

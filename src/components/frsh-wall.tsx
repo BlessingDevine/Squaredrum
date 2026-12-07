@@ -74,19 +74,42 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
   // Whatever FRSH volume is playing (it may have been started elsewhere on the site).
   const playingIdx = records.findIndex((r) => p.current?.albumHref === href(r));
 
+  // When a new record goes up, the music waits until the disc is out of the sleeve (sleeve lands 0.7s, disc
+  // slides 0.9s). It is still started inside the tap (iPhone Safari only allows that) and held straight away.
+  const hold = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => void (hold.current && clearTimeout(hold.current)), []);
+  const startAfterDisc = (items: PlayItem[], swapped: boolean) => {
+    if (hold.current) clearTimeout(hold.current);
+    p.playList(items, 0);
+    const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const el = p.audio();
+    if (!swapped || still || !el) return;
+    el.pause();
+    const src = el.src;
+    hold.current = setTimeout(() => {
+      hold.current = null;
+      if (el.src === src && el.paused) el.play().catch(() => {});
+    }, 1450);
+  };
+
   const play = (i: number) => {
     const r = records[i];
+    if (hold.current) {
+      clearTimeout(hold.current);
+      hold.current = null;
+    }
     if (p.current?.albumHref === href(r)) {
       if (i !== pick) setPick(i);
       return p.toggle();
     }
-    if (i !== pick) {
+    const swapped = i !== pick;
+    if (swapped) {
       setPick(i);
       setSwap((n) => n + 1);
     }
     const items = lists.current.get(r.slug);
-    if (items?.length) p.playList(items, 0);
-    else load(r.slug).then((it) => it.length && p.playList(it, 0));
+    if (items?.length) startAfterDisc(items, swapped);
+    else load(r.slug).then((it) => it.length && startAfterDisc(it, swapped));
   };
 
   // A series bundle: every volume of it, in order, as one long play.
@@ -100,13 +123,14 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
   const playBundle = (b: { series: string; idx: number[] }) => {
     if (bundleOn(b)) return p.toggle();
     const first = b.idx[0];
-    if (first !== pick) {
+    const swapped = first !== pick;
+    if (swapped) {
       setPick(first);
       setSwap((n) => n + 1);
     }
     const ready = b.idx.map((i) => lists.current.get(records[i].slug));
-    if (ready.every((l) => l?.length)) p.playList(ready.flat() as PlayItem[], 0);
-    else Promise.all(b.idx.map((i) => load(records[i].slug))).then((ls) => p.playList(ls.flat(), 0));
+    if (ready.every((l) => l?.length)) startAfterDisc(ready.flat() as PlayItem[], swapped);
+    else Promise.all(b.idx.map((i) => load(records[i].slug))).then((ls) => startAfterDisc(ls.flat(), swapped));
   };
   // The wall follows the bundle as it moves from one volume to the next.
   useEffect(() => {

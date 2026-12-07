@@ -20,7 +20,7 @@ export type Slide = {
  */
 function useShow(slides: Slide[]) {
   const [i, setI] = useState(0);
-  const [fading, setFading] = useState(false);
+  const [last, setLast] = useState<number | null>(null);
   const p = usePlayer();
   const s = slides[i];
   const isThis = !!s && !!p.current && s.items.some((x) => x.id === p.current!.id);
@@ -38,17 +38,15 @@ function useShow(slides: Slide[]) {
     if (next) new Image().src = next.portrait;
   }, [i, slides]);
 
+  // The photo changes in place: the new one fades in over the one before (kept underneath until it has).
   function go(n: number) {
-    setFading(true);
-    setTimeout(() => {
-      setI((n + slides.length) % slides.length);
-      setFading(false);
-    }, 260);
+    setLast(i);
+    setI((n + slides.length) % slides.length);
   }
   const play = () => (isThis ? p.toggle() : s && p.playList(s.items));
   const album = s?.drop.split(" — ")[0] ?? "";
   const [label, genre] = (s?.line ?? "").split(" · ");
-  return { i, s, go, fading, on, isThis, play, album, label: label ?? "", genre: genre ?? label ?? "", n: slides.length, now: p.current };
+  return { i, s, go, last, on, isThis, play, album, label: label ?? "", genre: genre ?? label ?? "", n: slides.length, now: p.current };
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -124,10 +122,13 @@ export function PosterHero({ slides }: { slides: Slide[] }) {
             {pad(i + 1)}
           </span>
           <span className="hp-block" aria-hidden="true" />
-          <div className={`hp-shot${h.fading ? " out" : ""}`} key={i}>
-            <img src={s.portrait} alt={s.name} fetchPriority="high" />
-            {/* The same photo in colour, wiped up over the black-and-white one when the music starts. */}
-            <img className="hp-color" src={s.portrait} alt="" aria-hidden="true" />
+          <div className="hp-shot">
+            {h.last !== null && h.last !== i && slides[h.last] && <img className="hp-under" src={slides[h.last].portrait} alt="" aria-hidden="true" />}
+            <div className="hp-layer" key={i}>
+              <img src={s.portrait} alt={s.name} fetchPriority="high" />
+              {/* The same photo in colour, wiped up over the black-and-white one when the music starts. */}
+              <img className="hp-color" src={s.portrait} alt="" aria-hidden="true" />
+            </div>
           </div>
           <figcaption>
             <b>{s.name}</b>

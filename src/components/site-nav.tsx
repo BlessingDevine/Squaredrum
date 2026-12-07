@@ -70,7 +70,8 @@ export function SiteNav() {
     </div>
   );
 
-  if (path === "/") {
+  // /lab/hero previews a new home hero, so it gets the home nav too.
+  if (path === "/" || path === "/lab/hero") {
     return (
       <>
         <nav className="nav nav-home" aria-label="Main">

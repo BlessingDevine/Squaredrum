@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Hero, type Slide } from "@/components/hero";
+import { Hero } from "@/components/hero";
+import { heroSlides } from "@/lib/hero-slides";
 import { OnAirDeck } from "@/components/on-air";
 import { SeriesRoom } from "@/components/series-room";
 import { RosterArrows, RosterRow } from "@/components/roster-row";
@@ -18,26 +19,7 @@ export const revalidate = 60;
 export default async function Home() {
   const [c, { at, channels: onAir }] = await Promise.all([getCatalog(), getOnAirSnapshot()]);
 
-  const slides: Slide[] = seededShuffle(
-    c.artists.filter((a) => a.portrait),
-    `hero:${dayKey()}`,
-  ).flatMap((a) => {
-    const albums = a.albumSlugs.map((s) => c.albumBySlug.get(s)!).filter(Boolean);
-    const al =
-      albums.find((x) => x.title === HERO_ALBUMS[a.slug]) ??
-      albums.find((x) => FEATURED_RELEASES.some(([t, s]) => t === x.title && s === a.slug)) ??
-      [...albums].sort((x, y) => Number(!!y.cover) - Number(!!x.cover) || y.songIds.length - x.songIds.length)[0];
-    if (!al) return [];
-    return [
-      {
-        name: a.name,
-        line: [a.imprintName, a.genre].filter(Boolean).join(" · "),
-        portrait: img(a.portrait!, 1080),
-        drop: `${al.title} — ${a.name}`,
-        items: al.songIds.map((id) => toRow(c.songById.get(id)!, c)),
-      },
-    ];
-  });
+  const slides = heroSlides(c);
 
   // New releases: every album with a cover, newest first, by the day it reached the catalogue (or its set
   // release date). Automatic, so each new release shows up on its own (Robert, Nov 2026: no hand-picked list).

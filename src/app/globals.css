@@ -1328,3 +1328,83 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
   .home-releases .rel-grid::-webkit-scrollbar{display:none}
   .home-releases .rel-grid .rel{flex:0 0 68vw;max-width:300px;scroll-snap-align:start;animation:none}
 }
+
+/* ── Glass hero (preview at /lab/hero, glass-hero.tsx) ─────────────────────────────────────────────────────
+   Clear side | frosted pane, cut on the drumstick diagonal (--cut-light/--cut-dark, which flip on phones).
+   The backdrop is a colour field blown up from the artist's own portrait, so the glass always has their palette
+   to refract. The pane is a pre-blurred copy (filter on still images), the console the only live backdrop blur. */
+.gh{position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;background:#151311;isolation:isolate;color:#fff}
+.gh-scene,.gh-pane,.gh-frost{position:absolute;inset:0}
+.gh-field{position:absolute;left:-10%;top:-10%;width:120%;height:120%;max-width:none;object-fit:cover;filter:blur(48px) saturate(1.6) brightness(.6);transition:opacity .6s}
+.gh-shot{position:absolute;left:52%;bottom:0;height:min(84%,calc(46vw * 1.25));aspect-ratio:4/5;width:auto;max-width:none;transform:translateX(-50%);object-fit:cover;transition:opacity .6s;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 16%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 16%);mask-composite:intersect}
+.gh .fade{opacity:0}
+.gh-pane{z-index:1;clip-path:var(--cut-dark)}
+.gh-frost{filter:blur(22px) saturate(1.3);transform:scale(1.05)}
+.gh-milk{position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(160deg,rgba(255,255,255,.52),rgba(255,255,255,.28) 55%,rgba(255,255,255,.42))}
+/* The cut edge of the pane: a bright bevel with the gold drumstick line on it. */
+.gh-edge{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.gh-edge line{stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke}
+.gh-edge .gh-edge-glow{stroke:#fff;stroke-width:9;opacity:.55;filter:blur(3px)}
+.gh-edge-m{display:none}
+
+.gh-h1{position:absolute;z-index:3;left:var(--gutter);top:29%;font-size:clamp(64px,10vw,168px);color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.25)}
+.gh-sub{position:absolute;z-index:3;left:var(--gutter);top:calc(29% + clamp(64px,10vw,168px) * .95);max-width:300px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.8)}
+.gh-sub b{color:#fff;font-weight:600}
+.gh-h2{position:absolute;z-index:3;right:var(--gutter);top:40%;font-size:clamp(56px,8.4vw,142px);color:var(--ink);text-align:right}
+.gh-note{position:absolute;z-index:3;right:var(--gutter);bottom:38px;color:rgba(20,18,15,.55);text-align:right}
+
+/* The console: one pane of glass with the drop, the artist and the controls. */
+.gh-console{position:absolute;z-index:4;left:var(--gutter);bottom:clamp(28px,4vw,56px);width:min(430px,calc(100% - 2 * var(--gutter)));padding:18px 20px 20px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.07));
+  -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 30px 60px -30px rgba(0,0,0,.65)}
+.gh-top{display:flex;justify-content:space-between;align-items:center}
+.gh-tag{font-size:24px;line-height:1;color:#fff}
+.gh-tag span{color:var(--gold)}
+.gh-count{font-size:11px;opacity:.75}
+.gh-name{font-size:clamp(40px,4.4vw,66px);line-height:.88;margin-top:12px;color:#fff;animation:fw-fade .5s both}
+.gh-line{display:block;font-size:10px;letter-spacing:.14em;opacity:.75;margin-top:8px}
+.gh-row{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+.gh-play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 10px 24px -10px rgba(212,162,76,.9);transition:transform .2s}
+.gh-play:hover{transform:scale(1.06)}
+.gh-play svg{width:20px;height:20px;fill:currentColor}
+.gh-album{flex:1;min-width:0;display:grid}
+.gh-album b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh-album .mono{font-size:9.5px;opacity:.7;margin-top:3px}
+.gh-eq{display:flex;align-items:flex-end;gap:3px;height:18px;flex:none}
+.gh-eq i{width:3px;height:40%;background:#fff;border-radius:1px;opacity:.9}
+.gh-eq i:nth-child(2){height:75%}.gh-eq i:nth-child(3){height:55%}.gh-eq i:nth-child(4){height:95%}.gh-eq i:nth-child(5){height:35%}
+.gh.is-playing .gh-eq i{animation:fw-eq .9s ease-in-out infinite alternate}
+.gh.is-playing .gh-eq i:nth-child(2){animation-delay:-.3s}.gh.is-playing .gh-eq i:nth-child(3){animation-delay:-.6s}
+.gh.is-playing .gh-eq i:nth-child(4){animation-delay:-.15s}.gh.is-playing .gh-eq i:nth-child(5){animation-delay:-.45s}
+.gh-arrows{display:flex;gap:6px;flex:none}
+.gh-arrows button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.gh-arrows button:hover{background:rgba(255,255,255,.22)}
+.gh-arrows svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gh-console button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gh-timer{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform-origin:left;animation:fill 7s linear forwards}
+@media (max-height:760px) and (min-width:761px){.gh-sub{display:none}}
+
+/* The home nav over the glass hero: white on the clear side, ink on the pane. */
+body:has(.gh) .nav-home .nav-left img{filter:brightness(0) invert(1)}
+body:has(.gh) .nav-home .nav-links a{color:#fff}
+body:has(.gh) .nav-home .nav-right{color:var(--ink);padding:6px 6px 6px 20px;border-radius:999px;background:rgba(255,255,255,.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+@media (max-width:760px){body:has(.gh) .nav-home .nav-right{padding:4px 4px 4px 14px}}
+
+@media (max-width:760px){
+  .gh{height:min(860px,100svh);min-height:700px;max-height:none}
+  .gh-shot{left:50%;height:50%;bottom:24%}
+  .gh-edge-d{display:none}.gh-edge-m{display:block}
+  .gh-h1{top:76px;font-size:22vw}
+  .gh-sub,.gh-note{display:none}
+  .gh-h2{top:auto;bottom:232px;font-size:14vw}
+  .gh-console{left:12px;right:12px;width:auto;bottom:12px;padding:14px 16px 16px;border-radius:18px}
+  .gh-name{font-size:12vw;margin-top:10px}
+  .gh-tag{font-size:20px}
+}

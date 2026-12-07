@@ -261,7 +261,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ic-count{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:min(240px,50vw);text-align:center;font-size:10px;letter-spacing:.1em;color:var(--mute-ink)}
 .ic-count b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
 .ic-all{flex-basis:100%;text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)}
-@media (max-width:760px){.ic{--s:min(66vw,300px)}.ic-card{border-radius:18px}.ic-pill{padding:6px 10px;font-size:11px}.ic-foot{left:14px;right:14px;bottom:14px;gap:6px}}
+@media (max-width:760px){.ic{--s:min(66vw,300px)}.ic-words{display:none}.ic-card{border-radius:18px}.ic-pill{padding:6px 10px;font-size:11px}.ic-foot{left:14px;right:14px;bottom:14px;gap:6px}}
 @media (prefers-reduced-motion:reduce){.ic-card,.ic-word,.ic-card::after{transition:none}}
 
 /* ---------------- ROSTER ---------------- */

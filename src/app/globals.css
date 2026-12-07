@@ -1167,14 +1167,14 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .fw-lamp::before{content:"";position:absolute;left:50%;top:10px;width:4px;height:calc(var(--s) * .08);margin-left:-2px;background:#9b7535}
 /* The picture light is off at rest and switches on while the record plays: a lit bulb strip, a warm cone down the sleeve, a glow on the wall. */
 .fw-lamp::after{content:"";position:absolute;left:-30%;right:-30%;top:8px;height:calc(var(--s) * .95);pointer-events:none;
-  background:radial-gradient(ellipse 50% 72% at 50% 0%,rgba(255,232,170,1),rgba(255,206,120,.55) 38%,rgba(255,200,110,0) 78%);mix-blend-mode:screen;
+  background:radial-gradient(ellipse 50% 72% at 50% 0%,rgba(255,255,255,1),rgba(250,252,255,.6) 38%,rgba(250,252,255,0) 78%);mix-blend-mode:screen;
   opacity:0;transition:opacity .5s ease}
 .fw-lamp{transition:box-shadow .5s ease}
 .fw-deck::before{content:"";position:absolute;z-index:0;left:calc(var(--s) * -.25);top:calc(var(--s) * -.35);width:calc(var(--s) * 1.5);height:calc(var(--s) * 1.1);pointer-events:none;
-  background:radial-gradient(closest-side at 50% 50%,rgba(255,180,80,.5),rgba(255,190,100,.2) 55%,rgba(255,200,110,0));opacity:0;transition:opacity .6s ease}
+  background:radial-gradient(closest-side at 50% 50%,rgba(255,255,255,.75),rgba(255,255,255,.3) 55%,rgba(255,255,255,0));opacity:0;transition:opacity .6s ease}
 .fw.is-playing .fw-lamp::after{opacity:1}
 .fw.is-playing .fw-deck::before{opacity:1}
-.fw.is-playing .fw-lamp{box-shadow:0 2px 3px rgba(0,0,0,.25),0 6px 0 -3px #fff6dc,0 8px 14px rgba(255,214,140,.95),0 14px 34px rgba(255,200,110,.6)}
+.fw.is-playing .fw-lamp{box-shadow:0 2px 3px rgba(0,0,0,.25),0 6px 0 -3px #fff,0 8px 14px rgba(255,255,255,.95),0 14px 34px rgba(255,255,255,.7)}
 .fw.is-playing .fw-sleeve img{filter:brightness(1.1) saturate(1.08)}
 .fw:not(.is-playing) .fw-sleeve img{filter:brightness(.94)}
 .fw-sleeve img{transition:filter .6s ease}
@@ -1233,10 +1233,13 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .fw-lean:hover,.fw-lean:focus-visible{transform:rotate(0) translateY(-6px)}
 .fw-lean:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .fw-cab-box{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.6vw,9px);padding:clamp(6px,.6vw,9px);aspect-ratio:2.05/1;border-radius:3px;
-  background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 30%),repeating-linear-gradient(90deg,rgba(120,85,45,.0) 0 7px,rgba(120,85,45,.06) 7px 8px),linear-gradient(#d9bf94,#c7a674);
-  box-shadow:0 28px 40px -24px rgba(40,30,15,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+  /* Walnut: dark chocolate with uneven vertical grain. */
+  background:linear-gradient(90deg,rgba(255,255,255,.08),transparent 30%,transparent 70%,rgba(0,0,0,.12)),
+    repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 5px,rgba(30,16,8,.22) 5px 6px,rgba(0,0,0,0) 6px 13px,rgba(150,100,60,.12) 13px 14px,rgba(0,0,0,0) 14px 23px,rgba(30,16,8,.16) 23px 25px),
+    linear-gradient(#6b4630,#5a3a25 55%,#4a2f1d);
+  box-shadow:0 28px 40px -24px rgba(30,18,8,.7),inset 0 1px 0 rgba(255,220,180,.22)}
 .fw-cab-cell{display:flex;align-items:flex-end;gap:1px;padding:4px 4px 0;overflow:hidden;border-radius:2px;
-  background:linear-gradient(#5b4227,#7b5a35 30%,#8c6a40);box-shadow:inset 0 6px 10px -4px rgba(0,0,0,.55)}
+  background:linear-gradient(#24160d,#3a2516 30%,#47301e);box-shadow:inset 0 6px 10px -4px rgba(0,0,0,.65)}
 .fw-cab-cell i{flex:1 0 0;min-width:3px;height:var(--rh);background-size:auto 100%;background-position:var(--rx) 50%;transform:rotate(var(--rt));transform-origin:50% 100%;
   box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(0,0,0,.35);filter:saturate(.85) brightness(.92)}
 /* The shelf: spines in a row on a floating white plank. */
@@ -1274,8 +1277,13 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 /* The volume on the wall is pulled half out of the shelf; the one playing wears a gold dot. */
 .fw-spine.is-out{transform:translateY(-24px);opacity:.55}
 .fw-spine.is-live::after{top:auto;bottom:10px;left:50%;right:auto;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
-.fw-plank{height:clamp(22px,2vw,28px);margin:0 calc(-1 * clamp(16px,3vw,48px));background:linear-gradient(#fefdfb,#efebe4);border-radius:2px;
-  box-shadow:0 26px 36px -22px rgba(40,30,15,.5),0 1px 0 rgba(0,0,0,.05)}
+/* Walnut plank: long horizontal grain, a lit top edge and a darker front face. */
+.fw-plank{height:clamp(22px,2vw,28px);margin:0 calc(-1 * clamp(16px,3vw,48px));border-radius:2px;
+  background:linear-gradient(rgba(255,215,170,.28),rgba(255,215,170,0) 3px),
+    repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 3px,rgba(30,16,8,.2) 3px 4px,rgba(0,0,0,0) 4px 7px,rgba(160,110,65,.12) 7px 8px,rgba(0,0,0,0) 8px 11px),
+    linear-gradient(90deg,rgba(0,0,0,.1),rgba(255,255,255,.05) 30%,rgba(0,0,0,.06) 60%,rgba(255,255,255,.04) 85%,rgba(0,0,0,.1)),
+    linear-gradient(#6e4932,#563824 60%,#452c1b);
+  box-shadow:0 26px 36px -20px rgba(30,18,8,.65),0 1px 0 rgba(0,0,0,.2)}
 
 @keyframes fw-spin{to{rotate:360deg}}
 @keyframes fw-out{from{transform:translateX(0)}to{transform:translateX(calc(var(--s) * .5))}}

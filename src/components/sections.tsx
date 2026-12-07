@@ -379,6 +379,7 @@ export function PageHead({
   title,
   lede,
   art,
+  artLogo,
   portrait = false,
   crumbs,
   collage,
@@ -388,6 +389,8 @@ export function PageHead({
   title: React.ReactNode;
   lede?: React.ReactNode;
   art?: string | null;
+  /** A small badge in the bottom-right corner of `art` (an imprint's own logo). */
+  artLogo?: string | null;
   portrait?: boolean;
   crumbs?: { href: string; label: string }[];
   /** Three (or five) pictures fanned out on the dark side when there's no single `art`; the last is in front. */
@@ -416,7 +419,12 @@ export function PageHead({
           {lede && <p className="lede">{lede}</p>}
           {children && <div className="phead-meta">{children}</div>}
         </div>
-        {art ? (
+        {art && artLogo ? (
+          <div className="phead-art-box">
+            <img className={`phead-art${portrait ? " portrait" : ""}`} src={img(art, 828)} alt="" />
+            <img className="phead-logo" src={artLogo} alt="" />
+          </div>
+        ) : art ? (
           <img className={`phead-art${portrait ? " portrait" : ""}`} src={img(art, 828)} alt="" />
         ) : collage && collage.length >= 3 ? (
           <div className={`phead-collage${collage.length >= 5 ? " five" : ""}`} aria-hidden="true">

@@ -618,6 +618,10 @@ body:has(.pbar) footer .legal{padding-bottom:110px}
 .phead p.lede{margin-top:20px;max-width:440px;font-size:16px;line-height:1.55;color:#4a4842}
 .phead-art{justify-self:end;width:min(420px,100%);aspect-ratio:1;object-fit:cover;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .phead-art.portrait{aspect-ratio:4/5;width:min(380px,100%)}
+/* An imprint's hero cover with its logo as a badge in the bottom-right corner. */
+.phead-art-box{position:relative;justify-self:end;width:min(420px,100%)}
+.phead-art-box .phead-art{display:block;width:100%}
+.phead-logo{position:absolute;right:16px;bottom:16px;width:22%;aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.18)}
 .phead-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
 .chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid var(--line-light);border-radius:999px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 .chip:hover{border-color:var(--gold-deep);color:var(--gold-deep)}
@@ -636,7 +640,8 @@ body:has(.pbar) footer .legal{padding-bottom:110px}
   .phead{min-height:0}
   .phead-dark{clip-path:polygon(0 72%,100% 58%,100% 100%,0 100%)}
   .phead-in{grid-template-columns:1fr;gap:28px}
-  .phead-art{justify-self:start;width:min(300px,80vw)}
+  .phead-art,.phead-art-box{justify-self:start;width:min(300px,80vw)}
+  .phead-logo{right:12px;bottom:12px;border-radius:8px}
   /* heads without a picture: the band is a fixed strip under the words, so it can't cut through a title or lede */
   .phead:not(:has(.phead-art,.phead-collage)) .phead-dark{top:auto;height:150px;clip-path:polygon(0 40%,100% 10%,100% 100%,0 100%)}
   .phead:not(:has(.phead-art,.phead-collage)) .stick-m{display:none}

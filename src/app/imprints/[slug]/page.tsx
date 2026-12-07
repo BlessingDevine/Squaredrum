@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PlayButton, TrackList } from "@/components/play";
 import { ArtistCard } from "@/components/roster-row";
 import { PageHead, ReleaseCard, rosterCard } from "@/components/sections";
+import { imprintLogo } from "@/lib/imprint-logos";
 import { getCatalog, sized } from "@/lib/catalog";
 import { RADIO_URL } from "@/lib/config";
 import { toRow } from "@/lib/rows";
@@ -43,7 +44,7 @@ export default async function ImprintPage({ params }: PageProps<"/imprints/[slug
 
   return (
     <main>
-      <PageHead eyebrow={imp.genre} title={imp.name} lede={imp.blurb} art={sized(imp.cover, 600)} crumbs={[{ href: "/imprints", label: "Imprints" }]}>
+      <PageHead eyebrow={imp.genre} title={imp.name} lede={imp.blurb} art={sized(imp.cover, 600)} artLogo={imprintLogo(imp.slug)} crumbs={[{ href: "/imprints", label: "Imprints" }]}>
         {songs.length > 0 ? (
           <>
             <PlayButton items={all} label="Play imprint" className="btn btn-ink" />

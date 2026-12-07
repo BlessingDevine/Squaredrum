@@ -206,6 +206,12 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume II turns on the charm. Late-night talk, slow promises and \"Can I Be Your Man\" asked with a straight face, from voices who would rather talk for hours than give you one good reason to leave.",
   "r-and-b-frsh-gentlemen-edition-vol-iii-r-and-b-frsh":
     "Volume III wants it all, and wants to start over. Between \"Meet Me Halfway\" and \"Changing All The Locks\" these voices pull up, slow down and admit they're in love with the addiction.",
+  "country-frsh-gentlemen-edition-vol-i-country-frsh":
+    "New men's voices in country, built for two-lane blacktops and a whiskey or two. It opens with \"Made Me For The Country\" and spends forty-one songs between a girl who keeps coming back and \"Lipstick On My Teeth\".",
+  "country-frsh-gentlemen-edition-vol-ii-country-frsh":
+    "Volume II is the honky-tonk night out: cold beer, no fear and the cheap seats. These voices keep going back for another round, kick their cowboy boots off and stay till \"A Slow Country Tune\".",
+  "country-frsh-gentlemen-edition-vol-iii-country-frsh":
+    "Volume III heads down a backroad with the windows down. A picture on the dash, a drink in the cup and a girl in the lap, from \"Catch Feelings\" to \"Good In My T-Shirt\".",
   "dancehall-frsh-vol-i-dancehall-frsh":
     "New dancehall voices with swagger to spare. Real steppas, bad gyals and money inna pocket, from \"Mi Lovin' Arms\" to \"Out Of The Ghetto\", with the bass loud enough to give you goosebumps.",
   "dancehall-frsh-vol-ii-dancehall-frsh":

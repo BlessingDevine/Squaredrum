@@ -22,6 +22,13 @@ export type WallRecord = {
  * plays it. The albums' songs are fetched once the section comes near, so a tap can start the music inside
  * the tap itself (iPhone Safari refuses play() after a wait).
  */
+/** The brass plate under a series: its genre ("Afrobeats", "Dancehall"), with the edition when a genre has two ("R&B Ladies"). */
+const plateName = (r: WallRecord) => {
+  const edition = r.series.match(/FRSH\s+(.+?)(?:\s+Edition)?$/)?.[1];
+  const genre = r.series.split(/\s+FRSH\b/)[0] === "Afro" ? r.line : r.series.split(/\s+FRSH\b/)[0];
+  return edition ? `${genre} ${edition}` : genre;
+};
+
 export function FrshWall({ records }: { records: WallRecord[] }) {
   const p = usePlayer();
   const [pick, setPick] = useState(0);
@@ -170,6 +177,36 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
             <i />
           </span>
         </div>
+
+        {/* A floating oak record cabinet: records filed inside, two sleeves leaning on top (tap to play). */}
+        <div className="fw-cabinet">
+          <div className="fw-cab-top">
+            {[3, 7].map((k, n) => {
+              const i = (pick + k) % records.length;
+              const r = records[i];
+              return (
+                <button key={r.slug} className={`fw-lean fw-lean-${n}`} onClick={() => play(i)} aria-label={`Play ${r.series} ${r.vol}`} title={`${r.series} ${r.vol}`}>
+                  <img src={r.small} alt="" loading="lazy" />
+                </button>
+              );
+            })}
+          </div>
+          <div className="fw-cab-box" aria-hidden="true">
+            {[0, 1].map((cell) => (
+              <div className="fw-cab-cell" key={cell}>
+                {Array.from({ length: 22 }, (_, k) => {
+                  const r = records[(k * 5 + cell * 7) % records.length];
+                  return (
+                    <i
+                      key={k}
+                      style={{ backgroundImage: `url(${r.small})`, "--rh": `${84 + ((k * 13 + cell * 5) % 14)}%`, "--rx": `${(k * 37 + cell * 11) % 100}%`, "--rt": `${((k * 7 + cell) % 5) - 2}deg` } as CSSProperties}
+                    />
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="fw-shelf-wrap">
@@ -201,7 +238,7 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
                 {bd.idx.length > 1 && (
                   <button className="fw-plate" title={`${bd.series}: ${bd.idx.length} volumes, ${bd.idx.reduce((n, i) => n + records[i].songs, 0)} songs`} onClick={() => playBundle(bd)} aria-label={`Play the ${bd.series} bundle, ${bd.idx.length} volumes`}>
                     <span aria-hidden="true">{bundleOn(bd) && p.playing ? "❚❚" : "▶"}</span>
-                    <b>Set of {bd.idx.length}</b>
+                    <b>{plateName(records[bd.idx[0]])}</b>
                   </button>
                 )}
               </div>
@@ -210,7 +247,6 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
           <div className="fw-plank" aria-hidden="true" />
         </div>
       </div>
-      <div className="fw-floor" aria-hidden="true" />
     </div>
   );
 }

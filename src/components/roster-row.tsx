@@ -27,7 +27,7 @@ export type RosterCard = { slug: string; name: string; line: string; image: stri
 const TURN_EVENT = "roster-turn";
 const DRIFT_CARDS_PER_S = 1 / 3.2;
 
-export function RosterRow({ artists }: { artists: RosterCard[] }) {
+export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; auto?: boolean }) {
   const [order, setOrder] = useState(artists);
   const [near, setNear] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
@@ -51,13 +51,15 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
 
     // The wall's shape, from the stage width: P is the perspective, R the ring's radius, STEP the angle
     // between cards. The card ahead is shown at P / R of its size; one at angle a at P / (R cos a).
-    let P = 0, R = 0, STEP = 0, MAX = 0;
+    let P = 0, R = 0, STEP = 0, MAX = 0, POP = 0;
     const shape = () => {
       const w = el.clientWidth;
       const phone = w < 700;
       STEP = ((phone ? 30 : 18) * Math.PI) / 180;
       P = w * (phone ? 0.46 : 0.27);
       R = P / (phone ? 0.78 : 0.56);
+      // How far a focused card comes forward: less on phones, where the front card would otherwise fill the screen.
+      POP = auto ? (phone ? 0.6 : 0.74) : 0.58;
       // The furthest angle still on screen, plus a little so cards slide out past the edge.
       MAX = Math.min(Math.atan(w / 2 / P) + STEP * 0.9, (82 * Math.PI) / 180);
       el.style.perspective = `${P}px`;
@@ -92,7 +94,11 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
     };
 
     let intro: number | null = null;
-    let done = still;
+    // The /artists page (auto): no opening and no drift; instead one card at a time comes forward to the front
+    // centre for a few seconds, goes back, and the wall turns on to the next (Robert, Dec 2026, after a reference).
+    let done = still || auto;
+    let popClock = 0;
+    const POP_HOLD_S = 2.8;
     const STREAM_S = 1.5, HOLD_S = 0.5, SWOOP_S = 1.7;
     const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
     const finish = () => {
@@ -145,7 +151,7 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
         c.style.opacity = arrive < 1 ? String(arrive) : "";
         // The chosen card comes forward out of the wall, towards you.
         const pop = pops[i];
-        const fz = cz + pop * R * 0.58;
+        const fz = cz + pop * R * POP;
         c.style.zIndex = String(Math.round(20000 + fz + pop * 50000));
         // A card on the near side of the ring has its back to you; turn it round so its photo faces you too.
         const back = rad + camZ * Math.cos(a) < 0;
@@ -165,6 +171,15 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
         pops[i] += (want - pops[i]) * Math.min(1, dt * 7);
         if (Math.abs(want - pops[i]) < 0.001) pops[i] = want;
       }
+      if (auto && !still && seen && !held && !drag && !document.hidden) {
+        popClock += dt;
+        if (popClock > (focus === null ? 0.9 : POP_HOLD_S)) {
+          popClock = 0;
+          const next = Math.round(target ?? turn) + (focus === null ? 0 : 1);
+          target = next;
+          setFocus((((next % n) + n) % n));
+        }
+      }
       if (target !== null) {
         const d = target - turn;
         turn += d * Math.min(1, dt * 7);
@@ -176,7 +191,7 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
         if (Math.abs(vel) > 0.01) {
           turn += vel * dt;
           vel *= Math.pow(0.04, dt);
-        } else if (!still && seen && !held && focus === null && !document.hidden) {
+        } else if (!auto && !still && seen && !held && focus === null && !document.hidden) {
           turn += DRIFT_CARDS_PER_S * dt * (done ? 1 : 2.5);
         }
       }
@@ -268,6 +283,7 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
       if (k >= n / 2) k -= n;
       target = turn + k;
       setFocus(i);
+      popClock = 0;
     };
     el.addEventListener("click", pick);
     el.addEventListener("pointerdown", down);
@@ -289,10 +305,10 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
       el.removeEventListener("pointerleave", leave);
       window.removeEventListener(TURN_EVENT, onTurn);
     };
-  }, [order]);
+  }, [order, auto]);
 
   return (
-    <div className="rw" ref={stage} role="group" aria-roledescription="carousel" aria-label="The roster">
+    <div className={`rw${auto ? " rw-auto" : ""}`} ref={stage} role="group" aria-roledescription="carousel" aria-label="The roster">
       {order.map((a, i) => (
         <Link
           key={a.slug}

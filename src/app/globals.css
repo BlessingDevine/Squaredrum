@@ -259,35 +259,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.ic-card,.ic-card::after{transition:none}}
 
 /* ---------------- ROSTER ---------------- */
-.roster-row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding:0 var(--gutter) 10px;scrollbar-width:none}
-.roster-row::-webkit-scrollbar{display:none}
 .artist{flex:0 0 clamp(200px,20vw,280px);scroll-snap-align:start}
 .artist .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1a1a1c}
-/* Home roster row: square photos like /artists (Robert, 2026-12-04); the crop trims the bottom, faces stay whole. */
-.roster-row .artist .ph{aspect-ratio:1}
-.roster-row .artist img{object-position:50% 0}
 .artist img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .6s}
-/* Home roster row: each photo drifts inside its frame as the row scrolls past, at slightly
-   different speeds, so the row feels layered. Uses `translate`, so the hover zoom still works. */
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    /* The row scrolls sideways, so the photos follow the row's place in the page, not their own. */
-    .roster-row{view-timeline:--roster block}
-    .roster-row .artist img{scale:1.16;transform-origin:50% 0;animation:roster-depth linear both;animation-timeline:--roster;animation-range:cover}
-    .roster-row .artist:nth-child(3n+2) img{--depth:4.5%}
-    .roster-row .artist:nth-child(3n) img{--depth:2%}
-  }
-}
-/* Square frames (2026-12-04): the zoom grows down from the top edge and the drift only rises, never past
-   --depth, so the tops of heads stay in the frame while the row is in view. */
-/* Whole-photo cards (cardPortrait in site.ts): no zoom or drift, or the tops of their heads go. */
-.roster-row .artist:is([href$="/steel-vandal"],[href$="/deejay-zethu"]) img{scale:none;animation:none;translate:none}
-@keyframes roster-depth{from{translate:0 0}to{translate:0 calc(-1 * var(--depth,3%))}}
 .artist:hover img{filter:none;transform:scale(1.03)}
 .artist .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s}
 .artist:hover .ph::after{transform:scaleX(1)}
 .artist b{display:block;font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;margin-top:14px;line-height:1}
 .artist span{color:#9c998f}
+/* Home roster as a curved wall: cards on the inside of a ring around you (roster-row.tsx places each one). */
+.rw{--card:160px;position:relative;height:clamp(340px,40vw,640px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:clamp(8px,2vw,24px)}
+.rw:active{cursor:grabbing}
+.rw-card{position:absolute;top:50%;left:50%;width:var(--card);height:calc(var(--card) * 1.25);margin:calc(var(--card) * -.625) 0 0 calc(var(--card) / -2);visibility:hidden;
+  border-radius:12px;clip-path:inset(0 round 12px);background:#1a1a1c;color:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.rw-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.05);transition:filter .5s;pointer-events:none}
+.rw-card.cover img{object-position:50% 50%}
+.rw-card:hover img,.rw-card:focus-visible img{filter:none}
+.rw-card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 46%);pointer-events:none}
+.rw-card::after{content:"";position:absolute;inset:0;z-index:2;border-radius:12px;box-shadow:inset 0 0 0 0 var(--gold);transition:box-shadow .3s;pointer-events:none}
+.rw-card:hover::after,.rw-card:focus-visible::after{box-shadow:inset 0 0 0 3px var(--gold)}
+.rw-name{position:absolute;z-index:1;left:9%;right:9%;bottom:8%;display:flex;flex-direction:column;gap:3px;line-height:1}
+.rw-name b{font-family:var(--display);font-weight:400;font-size:calc(var(--card) * .1);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-name span{font-size:calc(var(--card) * .052);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-tag{position:absolute;z-index:9999;top:0;left:0;margin:14px 0 0 16px;padding:7px 11px;border-radius:8px;background:var(--gold);color:#0b0b0c;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.rw-tag:empty{display:none}
+.rw-tag::after{content:" ↗"}
+@media (hover:hover) and (pointer:fine){.rw:has(.rw-card:hover) .rw-tag{opacity:1}}
+@media (max-width:760px){.rw{height:min(68vw,300px)}}
 .roster-ctrl{display:flex;gap:8px}
 .roster-ctrl button{width:46px;height:46px;border:1px solid var(--line-dark);border-radius:50%;color:var(--white)}
 .roster-ctrl button:hover{border-color:var(--gold);color:var(--gold)}
@@ -641,7 +639,7 @@ body:has(.pbar) footer .legal{padding-bottom:110px}
 /* The square crop trims only the bottom of the 4:5 photos: several are framed tight at the top. */
 .grid-artists .artist img{object-position:50% 0}
 /* Per-artist framing (Robert, 2026-10-28), shared by the card and the spotlight square. */
-:is(.grid-artists .artist,.roster-row .artist,.artist-feature):is([href$="/iron-mirage"],[href$="/yano-sky"]) img{object-position:50% 50%}
+:is(.grid-artists .artist,.rw-card,.artist-feature):is([href$="/iron-mirage"],[href$="/yano-sky"]) img{object-position:50% 50%}
 .dark .rel span{color:#9c998f}
 .dark .rel .imp-name{color:var(--gold)}
 .rel .ph-empty{width:100%;aspect-ratio:1;display:grid;place-items:center;background:var(--ink);color:var(--gold);font-family:var(--display);font-size:42px}

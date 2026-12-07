@@ -47,6 +47,7 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
   const cards = useRef<(HTMLAnchorElement | null)[]>([]);
   const tag = useRef<HTMLSpanElement>(null);
   const [front, setFront] = useState<number | null>(null);
+  const [flipped, setFlipped] = useState<number | null>(null);
   const [shown, setShown] = useState<Set<string> | null>(null);
   const allow = useRef<Set<string> | null>(null);
 
@@ -114,12 +115,16 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
     // a second tap on it opens the artist (Robert, Dec 2026). Dragging, the arrows or a tap on the empty
     // wall let it go back.
     let focus: number | null = null;
+    // /artists: the card turned to its own-words answer (the wall waits while one is open).
+    let flip: number | null = null;
     const pops = new Array<number>(n).fill(0);
     const setFocus = (i: number | null) => {
+      if (i !== focus) flip = null;
       if (focus !== null) cards.current[focus]?.classList.remove("is-on");
       focus = i;
       if (i !== null) cards.current[i]?.classList.add("is-on");
       setFront(i);
+      setFlipped(flip);
     };
 
     let intro: number | null = null;
@@ -200,7 +205,7 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
         pops[i] += (want - pops[i]) * Math.min(1, dt * 7);
         if (Math.abs(want - pops[i]) < 0.001) pops[i] = want;
       }
-      if (auto && !still && seen && !held && !drag && !document.hidden) {
+      if (auto && !still && seen && !held && !drag && flip === null && !document.hidden) {
         popClock += dt;
         if (popClock > (focus === null ? 0.9 : POP_HOLD_S)) {
           popClock = 0;
@@ -324,6 +329,16 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
         setFocus(null);
         return;
       }
+      // The own-words button: turn the card over (or back), bringing it to the front first if need be.
+      if ((e.target as HTMLElement).closest(".rw-flip")) {
+        e.preventDefault();
+        const open = flip !== i;
+        if (focus !== i) bring(i);
+        flip = open ? i : null;
+        setFlipped(flip);
+        popClock = 0;
+        return;
+      }
       // Already front and centre: let the link open the artist.
       if (focus === i && pops[i] > 0.6) return;
       e.preventDefault();
@@ -369,13 +384,21 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
           onPointerEnter={() => tag.current && (tag.current.textContent = a.name)}
         >
           {near ? <img src={a.image} alt="" draggable={false} decoding="async" /> : null}
-          <span className="rw-name">
-            {auto && a.words ? (
-              <span className="rw-words">
+          {/* /artists: the corner button turns the front card to one of the artist's own-words answers, over
+              the photo at half strength (Robert, Dec 2026). It sits inside the link, so it is a span the wall's
+              click handler catches. */}
+          {auto && a.words ? (
+            <>
+              <span className="rw-flip" role="button" aria-label={`${a.name} in their own words`} aria-pressed={flipped === i}>
+                {flipped === i ? "×" : "“"}
+              </span>
+              <span className="rw-back" aria-hidden={flipped !== i}>
                 <span className="mono">{a.words.q}</span>
                 <span>{a.words.a}</span>
               </span>
-            ) : null}
+            </>
+          ) : null}
+          <span className="rw-name">
             <b>{a.name}</b>
             <span className="mono">{a.line}</span>
           </span>

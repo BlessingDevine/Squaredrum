@@ -3,9 +3,10 @@ import { PosterHero } from "@/components/poster-hero";
 import { heroSlides } from "@/lib/hero-slides";
 import { OnAirDeck } from "@/components/on-air";
 import { ImprintCarousel } from "@/components/imprint-carousel";
+import { ReleaseBook } from "@/components/release-book";
 import { SeriesRoom } from "@/components/series-room";
 import { RosterArrows, RosterRow } from "@/components/roster-row";
-import { Ecosystem, ReleaseCard, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
+import { Ecosystem, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
 import { getCatalog, getOnAirSnapshot, sized } from "@/lib/catalog";
 import { frshSeries, squareSeries } from "@/lib/frsh";
 import { seededShuffle } from "@/lib/seeded";
@@ -64,11 +65,16 @@ export default async function Home() {
             All releases →
           </Link>
         </SectionHead>
-        <div className="rel-grid">
-          {releases.map((al) => (
-            <ReleaseCard key={al.slug} album={al} c={c} />
-          ))}
-        </div>
+        <ReleaseBook
+          releases={releases.map((al) => ({
+            slug: al.slug,
+            title: al.title,
+            artist: al.artist,
+            imprint: al.imprintSlug ? (c.imprintBySlug.get(al.imprintSlug)?.name ?? null) : null,
+            songs: al.songIds.length,
+            cover: sized(al.cover, 600),
+          }))}
+        />
       </section>
 
       <section className="sec wrap" id="onair">

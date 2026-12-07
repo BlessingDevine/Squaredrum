@@ -15,6 +15,9 @@ export type RosterCard = { slug: string; name: string; line: string; image: stri
  * the ← → in the header turn it a few cards, and a card opens its artist. Photos are black and white until the
  * pointer is on them.
  *
+ * The first time it comes into view it plays an opening: the cards stream in around a ring seen from above,
+ * then the view swoops into the middle and the ring opens out into the wall (skipped for reduced motion).
+ *
  * Every card is placed on its own (Safari splits wide moving strips into tiles that lag, so no strip): each
  * frame, card i sits at arc position i * gap + turn, wrapped round the whole roster, and only the few in view
  * are drawn. The page is cached, so the server's order is the same for everyone; in the browser the cards are
@@ -72,27 +75,76 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
     let last = performance.now();
     let raf = 0;
 
+    // The opening, played once when the wall first comes into view (Robert, Dec 2026, after a reference): the
+    // cards stream in one after another around a ring seen from above and outside, the ring turns for a moment,
+    // then the view swoops down into the middle and the ring opens out into the wall. `intro` is seconds since
+    // it started (null until then); `m` goes 0 (ring) → 1 (wall).
+    let intro: number | null = null;
+    let done = still;
+    const STREAM_S = 1.5, HOLD_S = 0.5, SWOOP_S = 1.7;
+    const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const finish = () => {
+      done = true;
+      intro = null;
+    };
+
     const place = () => {
+      const t = intro ?? 0;
+      const m = done ? 1 : ease(Math.min(1, Math.max(0, (t - STREAM_S - HOLD_S) / SWOOP_S)));
+      const lerp = (a: number, b: number) => a + (b - a) * m;
+      // Ring and wall are the same cylinder: as it opens, the cards spread from all round the ring (2π / n
+      // apart) to the wall's spacing, and the ring shrinks to the wall's radius.
+      const ringR = (R * n * STEP) / (2 * Math.PI);
+      const gap = lerp((2 * Math.PI) / n, STEP);
+      const rad = lerp(ringR, R);
+      // The camera: from above and outside the ring, looking down at it, to the middle, looking level.
+      const tilt = (24 * Math.PI) / 180;
+      const far = ringR * 1.6;
+      const camY = lerp(-far * Math.sin(tilt), 0);
+      const camZ = lerp(far * Math.cos(tilt), 0);
+      const pitch = lerp(-tilt, 0);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
       for (let i = 0; i < n; i++) {
         const c = cards.current[i];
         if (!c) continue;
         // Arc position in cards, wrapped into [-n/2, n/2) so the wall never ends.
         let k = (((i - turn) % n) + n) % n;
         if (k >= n / 2) k -= n;
-        const a = k * STEP;
-        if (Math.abs(a) > MAX) {
+        let a = k * gap;
+        // Streaming in: each card arrives in turn from further round the ring, fading up as it comes.
+        let arrive = 1;
+        if (!done) {
+          const order = (((i % n) + n) % n) / n;
+          arrive = Math.min(1, Math.max(0, (t - order * STREAM_S * 0.7) / (STREAM_S * 0.3)));
+          a += (1 - ease(arrive)) * 1.4;
+        }
+        // World point on the cylinder (axis through the camera's final place), then into camera space.
+        const x = rad * Math.sin(a);
+        const y = -camY;
+        const z = -rad * Math.cos(a) - camZ;
+        const cy = y * cp - z * sp;
+        const cz = y * sp + z * cp;
+        const hide = cz > -P * 0.12 || Math.abs(a) > Math.PI || (m === 1 && Math.abs(a) > MAX) || arrive === 0;
+        if (hide) {
           if (c.style.visibility !== "hidden") c.style.visibility = "hidden";
           continue;
         }
         c.style.visibility = "visible";
-        c.style.zIndex = String(Math.round(Math.abs(a) * 100));
-        c.style.transform = `translate3d(${R * Math.sin(a)}px,0,${P - R * Math.cos(a)}px) rotateY(${-a}rad)`;
+        c.style.opacity = arrive < 1 ? String(arrive) : "";
+        c.style.zIndex = String(Math.round(20000 + cz));
+        // A card on the near side of the ring has its back to you; turn it round so its photo faces you too.
+        const back = rad + camZ * Math.cos(a) < 0;
+        c.style.transform = `translate3d(${x}px,${cy}px,${P + cz}px) rotateX(${pitch}rad) rotateY(${back ? Math.PI - a : -a}rad)`;
       }
     };
 
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+      if (intro !== null) {
+        intro += dt;
+        if (intro >= STREAM_S + HOLD_S + SWOOP_S) finish();
+      }
       if (target !== null) {
         const d = target - turn;
         turn += d * Math.min(1, dt * 7);
@@ -105,7 +157,7 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
           turn += vel * dt;
           vel *= Math.pow(0.04, dt);
         } else if (!still && seen && !held && !document.hidden) {
-          turn += DRIFT_CARDS_PER_S * dt;
+          turn += DRIFT_CARDS_PER_S * dt * (done ? 1 : 2.5);
         }
       }
       place();
@@ -118,10 +170,17 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
       if (seen) setNear(true);
     }, { rootMargin: "400px 0px" });
     io.observe(el);
+    const go = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      go.disconnect();
+      if (!done) intro = 0;
+    }, { threshold: 0.45 });
+    go.observe(el);
 
     // Dragging: a card ahead moves under the finger; a flick keeps turning and slows down.
     const perPx = () => 1 / (R * STEP * (P / R));
     const down = (e: PointerEvent) => {
+      finish();
       drag = { x: e.clientX, turn, t: performance.now(), moved: false };
       target = null;
       vel = 0;
@@ -163,6 +222,7 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
       up();
     };
     const onTurn = (e: Event) => {
+      finish();
       vel = 0;
       target = Math.round(target ?? turn) + (e as CustomEvent<number>).detail;
     };
@@ -176,6 +236,7 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      go.disconnect();
       el.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);

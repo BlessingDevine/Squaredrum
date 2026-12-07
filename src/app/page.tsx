@@ -7,10 +7,8 @@ import { RosterArrows, RosterRow } from "@/components/roster-row";
 import { Ecosystem, ImprintGrid, ReleaseCard, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
 import { getCatalog, getOnAirSnapshot } from "@/lib/catalog";
 import { frshSeries, squareSeries } from "@/lib/frsh";
-import { img } from "@/lib/img";
-import { toRow } from "@/lib/rows";
 import { seededShuffle } from "@/lib/seeded";
-import { FEATURED_RELEASES, HERO_ALBUMS, IMPRINTS, dayKey } from "@/lib/site";
+import { IMPRINTS, dayKey } from "@/lib/site";
 
 // Rebuilt every minute so "on air" is never far behind on first paint;
 // the deck then keeps itself current in the browser.

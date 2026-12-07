@@ -305,7 +305,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rw-back span:last-child{font-size:calc(var(--card) * .05);line-height:1.42}
 @media (max-width:760px){.rw-back .mono{font-size:calc(var(--card) * .046)}.rw-back span:last-child{font-size:calc(var(--card) * .062)}}
 /* Every name under the wall (/artists): numbered, the one in front underlined in gold. */
-.rw-names{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;margin:clamp(8px,1.5vw,20px) auto 0;padding-bottom:clamp(24px,4vw,56px)}
+.rw-names{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:clamp(8px,1.5vw,20px) auto 0;padding-bottom:clamp(24px,4vw,56px)}
 .rw-names li[hidden]{display:none}
 .rw-names button{all:unset;cursor:pointer;font-size:14px;line-height:1.5;color:#7a766d;border-bottom:2px solid transparent;transition:color .2s,border-color .3s}
 .rw-names button:hover,.rw-names button:focus-visible{color:#0b0b0c}

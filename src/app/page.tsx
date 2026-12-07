@@ -2,10 +2,11 @@ import Link from "next/link";
 import { PosterHero } from "@/components/poster-hero";
 import { heroSlides } from "@/lib/hero-slides";
 import { OnAirDeck } from "@/components/on-air";
+import { ImprintCarousel } from "@/components/imprint-carousel";
 import { SeriesRoom } from "@/components/series-room";
 import { RosterArrows, RosterRow } from "@/components/roster-row";
-import { Ecosystem, ImprintGrid, ReleaseCard, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
-import { getCatalog, getOnAirSnapshot } from "@/lib/catalog";
+import { Ecosystem, ReleaseCard, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
+import { getCatalog, getOnAirSnapshot, sized } from "@/lib/catalog";
 import { frshSeries, squareSeries } from "@/lib/frsh";
 import { seededShuffle } from "@/lib/seeded";
 import { IMPRINTS, dayKey } from "@/lib/site";
@@ -174,7 +175,16 @@ export default async function Home() {
         >
           <p>Every sound has a home. Each imprint is its own label — its own artists, its own identity, its own live channel on Musicsquare Radio.</p>
         </SectionHead>
-        <ImprintGrid imprints={c.imprints} />
+        <ImprintCarousel
+          imprints={c.imprints.map((i) => ({
+            slug: i.slug,
+            name: i.name,
+            genre: i.genre,
+            cover: sized(i.cover, 600),
+            artists: i.artistSlugs.length,
+            songs: i.songCount,
+          }))}
+        />
       </section>
 
       <Ecosystem channelNames={c.channels.map((ch) => ch.name)} />

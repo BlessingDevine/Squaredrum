@@ -195,8 +195,7 @@ export function GlassHero({ slides }: { slides: Slide[] }) {
  */
 function BlockLines({ lines, max = Infinity }: { lines: string[]; max?: number }) {
   const box = useRef<HTMLSpanElement>(null);
-  const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
-  useIso(() => {
+  useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
     const fit = () => {

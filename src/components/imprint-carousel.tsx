@@ -100,11 +100,9 @@ export function ImprintCarousel({ imprints }: { imprints: CarouselImprint[] }) {
             >
               {imp.cover ? <img src={imp.cover} alt="" loading="lazy" draggable={false} /> : null}
               <span className="ic-shade" aria-hidden="true" />
-              <span className="ic-pill">{imp.genre}</span>
-              <span className="ic-no mono">
-                N° {pad(i + 1)} / {pad(n)}
-              </span>
+              {/* Everything sits at the foot: the top of each cover carries the imprint's own lettering. */}
               <span className="ic-foot">
+                <span className="ic-pill">{imp.genre}</span>
                 <b>{imp.name}</b>
                 <span className="mono">
                   {imp.artists ? `${imp.artists} artist${imp.artists === 1 ? "" : "s"} · ` : ""}

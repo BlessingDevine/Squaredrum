@@ -5,7 +5,7 @@ import { BackLink } from "@/components/back-link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { AmbientVideo, ExplicitBadge, HeroTracks, PlayButton, TrackList } from "@/components/play";
 import { ReleaseCard } from "@/components/sections";
-import { ALBUM_STORIES } from "@/lib/album-stories";
+import { storyFor } from "@/lib/album-stories";
 import { getCatalog, sized } from "@/lib/catalog";
 import { toRow } from "@/lib/rows";
 import { formatLength } from "@/lib/site";
@@ -48,10 +48,7 @@ export default async function ReleasePage({ params }: PageProps<"/releases/[slug
   const more = fromArtist.length ? fromArtist : others(imp?.albumSlugs ?? []);
 
   // The album's story (src/lib/album-stories.ts), keyed by its folder name.
-  const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const story = artist
-    ? Object.entries(ALBUM_STORIES[artist.slug] ?? {}).find(([name]) => fold(name) === fold(al.title))?.[1]
-    : undefined;
+  const story = artist ? storyFor(artist.slug, al.title) : undefined;
 
   return (
     <main>

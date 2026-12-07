@@ -4,12 +4,12 @@ import Link from "next/link";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { type PlayItem, usePlayer } from "./player";
 
-export type BookRelease = { slug: string; title: string; artist: string; imprint: string | null; songs: number; cover: string | null };
+export type BookRelease = { slug: string; title: string; artist: string; imprint: string | null; songs: number; cover: string | null; about: string };
 
 /**
  * Home "New releases" as a picture book (Robert, Dec 2026, after a page-turning book reference). Each spread is
- * one release: its cover on the left page, and on the right a page in the cover's own colour with the title set
- * big, the artist, and Play / Open. Turning a page flips the leaf over the spine in 3D. Turned by the arrows, the
+ * one release: its cover on the left page, and on the right a page in the cover's own colour with the title, the
+ * artist, a few lines about the album (Robert: a description beats repeating the title), and Play / Open. Turning a page flips the leaf over the spine in 3D. Turned by the arrows, the
  * row of little covers under the book, a swipe, the arrow keys, or a tap on either page (left = back,
  * right = forward). On phones the book stands upright and the pages flip over the top edge.
  *
@@ -158,7 +158,7 @@ export function ReleaseBook({ releases }: { releases: BookRelease[] }) {
                 aria-current={i === at || undefined}
                 style={tones[r.slug] ? ({ "--dot": tones[r.slug].bg } as CSSProperties) : undefined}
               >
-                {r.cover ? <img src={r.cover} alt="" loading="lazy" /> : null}
+                {r.cover ? <img src={r.cover} alt="" /> : null}
               </button>
             </li>
           ))}
@@ -172,7 +172,7 @@ export function ReleaseBook({ releases }: { releases: BookRelease[] }) {
 }
 
 function CoverPage({ r }: { r: BookRelease }) {
-  return <div className="rb-cover">{r.cover ? <img src={r.cover} alt={`${r.title} cover`} loading="lazy" draggable={false} /> : <span>{r.title.slice(0, 1)}</span>}</div>;
+  return <div className="rb-cover">{r.cover ? <img src={r.cover} alt={`${r.title} cover`} draggable={false} /> : <span>{r.title.slice(0, 1)}</span>}</div>;
 }
 
 function DetailsPage({ r, i, n, tone, on, onPlay }: { r: BookRelease; i: number; n: number; tone?: Tone; on: boolean; onPlay: () => void }) {
@@ -183,14 +183,15 @@ function DetailsPage({ r, i, n, tone, on, onPlay }: { r: BookRelease; i: number;
       <span className="rb-no mono">
         N° {pad(i + 1)} / {pad(n)}
       </span>
-      <h3 className={`rb-title${r.title.length > 18 ? " is-long" : ""}${r.title.length > 34 ? " is-longer" : ""}`}>{r.title}</h3>
-      <div className="rb-meta">
-        <b>{r.artist}</b>
-        <span className="mono">
-          {r.imprint ? `${r.imprint} · ` : ""}
-          {r.songs} songs
-        </span>
+      <div className="rb-head">
+        <h3 className="rb-title">{r.title}</h3>
+        <b className="rb-artist">{r.artist}</b>
       </div>
+      <p className="rb-about">{r.about}</p>
+      <span className="rb-meta mono">
+        {r.imprint ? `${r.imprint} · ` : ""}
+        {r.songs} songs
+      </span>
       <div className="rb-actions">
         <button className="rb-play" onClick={onPlay} aria-label={`${on ? "Pause" : "Play"} ${r.title}`}>
           <span aria-hidden="true">{on ? "❚❚" : "▶"}</span> {on ? "Playing" : "Play"}

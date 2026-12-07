@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { PosterHero } from "@/components/poster-hero";
 import { heroSlides } from "@/lib/hero-slides";
+import { RELEASE_LINES, storyFor, storyOpening } from "@/lib/album-stories";
 import { OnAirDeck } from "@/components/on-air";
 import { ImprintCarousel } from "@/components/imprint-carousel";
 import { ReleaseBook } from "@/components/release-book";
 import { SeriesRoom } from "@/components/series-room";
 import { RosterArrows, RosterRow } from "@/components/roster-row";
 import { Ecosystem, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
-import { getCatalog, getOnAirSnapshot, sized } from "@/lib/catalog";
+import { type Album, type Imprint, getCatalog, getOnAirSnapshot, sized } from "@/lib/catalog";
 import { frshSeries, squareSeries } from "@/lib/frsh";
 import { seededShuffle } from "@/lib/seeded";
 import { IMPRINTS, dayKey } from "@/lib/site";
@@ -66,14 +67,18 @@ export default async function Home() {
           </Link>
         </SectionHead>
         <ReleaseBook
-          releases={releases.map((al) => ({
-            slug: al.slug,
-            title: al.title,
-            artist: al.artist,
-            imprint: al.imprintSlug ? (c.imprintBySlug.get(al.imprintSlug)?.name ?? null) : null,
-            songs: al.songIds.length,
-            cover: sized(al.cover, 600),
-          }))}
+          releases={releases.map((al) => {
+            const imp = al.imprintSlug ? c.imprintBySlug.get(al.imprintSlug) : undefined;
+            return {
+              slug: al.slug,
+              title: al.title,
+              artist: al.artist,
+              imprint: imp?.name ?? null,
+              songs: al.songIds.length,
+              cover: sized(al.cover, 600),
+              about: releaseBlurb(al, imp),
+            };
+          })}
         />
       </section>
 
@@ -215,4 +220,20 @@ export default async function Home() {
       </section>
     </main>
   );
+}
+
+/**
+ * The few lines on a release's page in the home release book: its written line (RELEASE_LINES), else the opening of
+ * the album's approved story, else (a compilation not yet written up) a plain line from its imprint and genre.
+ */
+function releaseBlurb(al: Album, imp: Imprint | undefined): string {
+  if (RELEASE_LINES[al.slug]) return RELEASE_LINES[al.slug];
+  const story = storyFor(al.artistSlug, al.title);
+  if (story) return storyOpening(story);
+  const n = al.songIds.length;
+  const genre = imp?.genre ?? "new";
+  const from = imp ? ` from ${imp.name}` : "";
+  return /\bFRSH\b/.test(al.title)
+    ? `Fresh ${genre} voices, one volume at a time: ${n} songs${from}, made to play start to finish.`
+    : `A house collection of ${n} ${genre} songs${from}, gathered to play start to finish.`;
 }

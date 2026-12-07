@@ -168,3 +168,52 @@ export const ALBUM_STORIES: Record<string, Record<string, string>> = {
     "Ngibheke Kahle": "Ngibheke Kahle means \"look at me properly\", and the album is twenty songs about being truly seen. Yano Sky's voice sounds older than the beat beneath it, floating over jazz chords, log drums and rolling Afro house in isiZulu and English. She wants full attention in \"Uyangizwa Na\", takes love one slow step at a time in \"Kancane Kancane\" and keeps it off camera in \"No Audience\". Put the phone down, she asks, and listen.",
   },
 };
+
+const fold = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/** The story for an artist's album (matched to its catalogue title, case and accents ignored), if it has one. */
+export function storyFor(artistSlug: string | null | undefined, title: string): string | undefined {
+  if (!artistSlug) return undefined;
+  return Object.entries(ALBUM_STORIES[artistSlug] ?? {}).find(([name]) => fold(name) === fold(title))?.[1];
+}
+
+/** The opening of a story, whole sentences only, for small spaces (the home release book). */
+export function storyOpening(story: string, max = 230): string {
+  const sentences = story.match(/[^.!?]+[.!?]+["”]?(\s|$)/g) ?? [story];
+  let out = "";
+  for (const s of sentences) {
+    if (out && (out + s).length > max) break;
+    out += s;
+  }
+  return out.trim();
+}
+
+/**
+ * A line or two for the right-hand page of the home release book, keyed by album slug. Used before the opening of
+ * an album's story, and for compilations, which have no story. Written from each record's song titles (Dec 2026),
+ * awaiting Robert's read.
+ */
+export const RELEASE_LINES: Record<string, string> = {
+  "r-and-b-frsh-ladies-edition-vol-i-r-and-b-frsh":
+    "New women's voices in R&B, saying exactly what they want. They lay their cards on the table, spill the tea and leave whoever was \"So Good On Paper\", then save the tenderness for \"The Moon And Stars\".",
+  "r-and-b-frsh-ladies-edition-vol-ii-r-and-b-frsh":
+    "Volume II is the toxic chapter: bad habits, bitter pills and a toothbrush gone missing. They know the love is bad for them and play it anyway, from \"Hit Me Like A Train\" to \"Love Me In The Morning\".",
+  "r-and-b-frsh-ladies-edition-vol-iii-r-and-b-frsh":
+    "Volume III takes the upper hand. These voices still get butterflies, but they walk in their own heels now, and by \"Karma Got The Last Laugh\" whoever let them go is the one left looking for closure.",
+  "r-and-b-frsh-gentlemen-edition-vol-i-r-and-b-frsh":
+    "New men's voices in R&B, smooth and a little sore. It opens with \"Now You're Just Some Guy\" and spends thirty songs working out whether it was all just a game, or the one they can't replace.",
+  "r-and-b-frsh-gentlemen-edition-vol-ii-r-and-b-frsh":
+    "Volume II turns on the charm. Late-night talk, slow promises and \"Can I Be Your Man\" asked with a straight face, from voices who would rather talk for hours than give you one good reason to leave.",
+  "r-and-b-frsh-gentlemen-edition-vol-iii-r-and-b-frsh":
+    "Volume III wants it all, and wants to start over. Between \"Meet Me Halfway\" and \"Changing All The Locks\" these voices pull up, slow down and admit they're in love with the addiction.",
+  "dancehall-frsh-vol-i-dancehall-frsh":
+    "New dancehall voices with swagger to spare. Real steppas, bad gyals and money inna pocket, from \"Mi Lovin' Arms\" to \"Out Of The Ghetto\", with the bass loud enough to give you goosebumps.",
+  "dancehall-frsh-vol-ii-dancehall-frsh":
+    "Volume II belongs to the dance floor and the late-night call. Whine up, lose control and come through when they're calling: forty songs of heat, from \"Top Level\" to \"She Outside\".",
+  "dancehall-frsh-vol-iii-dancehall-frsh":
+    "Volume III is the boldest of the three, all curves and confidence. It rides it like a pro from the first song and doesn't slow down until somebody deserves a trophy.",
+  "matchbook-waltz-temba-marisol":
+    "Temba Marisol's second album takes her nylon-string guitar out to the porch and lets the afternoon go slow. Waltzes, bossa and quiet shuffles like \"Lemonade Hour\", \"Tea Gone Cold\" and \"Late Ferry\", played by quiet hands with nowhere to be.",
+  "soothing-piano-i-soothing-piano":
+    "Forty gentle piano pieces named for flowers and keepsakes. From \"Rosebud\" to \"Keepsake Box\", it is soft, unhurried music for slow mornings, love letters and winding down.",
+};

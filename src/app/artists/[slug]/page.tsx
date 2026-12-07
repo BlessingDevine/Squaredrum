@@ -219,7 +219,7 @@ function MiniSite({ a, c, media, albums, all, lyrics }: MiniProps) {
   return (
     <main className="mini">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <header className="mini-hero">
+      <header className="mini-hero" data-artist={a.slug}>
         <picture>
           <source media="(min-width:761px)" srcSet={wide.srcSet} sizes="100vw" />
           <img src={tall.src} srcSet={tall.srcSet} sizes="100vw" alt={a.name} fetchPriority="high" />

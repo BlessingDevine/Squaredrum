@@ -967,6 +967,8 @@ body:has(.pbar) footer .legal{padding-bottom:110px}
 /* Artist home (mini-site) */
 .mini-hero{position:relative;height:min(calc(100svh - 73px),960px);min-height:560px;background:var(--ink);color:var(--white);overflow:hidden}
 .mini-hero picture,.mini-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+/* Per-artist hero framing, where the default crop cuts a head (Robert, Dec 2026). */
+@media (min-width:761px){.mini-hero[data-artist="nova-liyah"] picture img{object-position:50% 0}}
 .mini-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,12,.92) 0%,rgba(11,11,12,.45) 38%,transparent 65%),linear-gradient(to right,rgba(11,11,12,.55),transparent 55%)}
 .mini-hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(36px,6vw,80px)}
 .mini-hero h1{font-size:clamp(72px,13vw,220px);color:var(--white)}

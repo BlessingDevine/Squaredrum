@@ -5,7 +5,16 @@ import { useEffect, useRef, useState } from "react";
 
 import { type StackAlbum, StackPicker } from "./stack-picker";
 
-export type RosterCard = { slug: string; name: string; line: string; image: string; isPortrait: boolean };
+export type RosterCard = {
+  slug: string;
+  name: string;
+  line: string;
+  image: string;
+  isPortrait: boolean;
+  /** /artists wall only: an "In their own words" answer shown on the card while it is in front, and its moods. */
+  words?: { q: string; a: string } | null;
+  moods?: string[];
+};
 
 /**
  * The home roster as a curved wall (Robert, Dec 2026, after a reference of photo cards on the inside of a ring).
@@ -25,6 +34,10 @@ export type RosterCard = { slug: string; name: string; line: string; image: stri
  * shuffled again, so the order changes every visit (Robert, Dec 2026).
  */
 const TURN_EVENT = "roster-turn";
+/** /artists: bring the artist with this slug to the front (the names under the wall). */
+export const PICK_EVENT = "roster-pick";
+/** /artists: the slugs the search and moods leave (null = all); the wall then only brings those forward. */
+export const FILTER_EVENT = "roster-filter";
 const DRIFT_CARDS_PER_S = 1 / 3.2;
 
 export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; auto?: boolean }) {
@@ -33,6 +46,21 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
   const stage = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLAnchorElement | null)[]>([]);
   const tag = useRef<HTMLSpanElement>(null);
+  const [front, setFront] = useState<number | null>(null);
+  const [shown, setShown] = useState<Set<string> | null>(null);
+  const allow = useRef<Set<string> | null>(null);
+
+  useEffect(() => {
+    if (!auto) return;
+    const onFilter = (e: Event) => {
+      const slugs = (e as CustomEvent<string[] | null>).detail;
+      const set = slugs ? new Set(slugs) : null;
+      allow.current = set;
+      setShown(set);
+    };
+    window.addEventListener(FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(FILTER_EVENT, onFilter);
+  }, [auto]);
 
   useEffect(() => {
     const a = [...artists];
@@ -91,6 +119,7 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
       if (focus !== null) cards.current[focus]?.classList.remove("is-on");
       focus = i;
       if (i !== null) cards.current[i]?.classList.add("is-on");
+      setFront(i);
     };
 
     let intro: number | null = null;
@@ -175,9 +204,17 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
         popClock += dt;
         if (popClock > (focus === null ? 0.9 : POP_HOLD_S)) {
           popClock = 0;
-          const next = Math.round(target ?? turn) + (focus === null ? 0 : 1);
-          target = next;
-          setFocus((((next % n) + n) % n));
+          const base = Math.round(target ?? turn);
+          const cur = ((base % n) + n) % n;
+          // The next card along; while a search or mood is on, the next one that matches.
+          let k = focus === null ? 0 : 1;
+          const ok = allow.current;
+          if (ok && ok.size) {
+            while (k < n && !ok.has(order[(cur + k) % n].slug)) k++;
+            if (k >= n) k = 0;
+          }
+          target = base + k;
+          setFocus((cur + k) % n);
         }
       }
       if (target !== null) {
@@ -267,6 +304,19 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
       vel = 0;
       target = Math.round(target ?? turn) + (e as CustomEvent<number>).detail;
     };
+    const bring = (i: number) => {
+      finish();
+      vel = 0;
+      let k = (((i - turn) % n) + n) % n;
+      if (k >= n / 2) k -= n;
+      target = turn + k;
+      setFocus(i);
+      popClock = 0;
+    };
+    const onPick = (e: Event) => {
+      const i = order.findIndex((a) => a.slug === (e as CustomEvent<string>).detail);
+      if (i >= 0) bring(i);
+    };
     const pick = (e: MouseEvent) => {
       const card = (e.target as HTMLElement).closest<HTMLAnchorElement>(".rw-card");
       const i = card ? cards.current.indexOf(card) : -1;
@@ -277,13 +327,7 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
       // Already front and centre: let the link open the artist.
       if (focus === i && pops[i] > 0.6) return;
       e.preventDefault();
-      finish();
-      vel = 0;
-      let k = (((i - turn) % n) + n) % n;
-      if (k >= n / 2) k -= n;
-      target = turn + k;
-      setFocus(i);
-      popClock = 0;
+      bring(i);
     };
     el.addEventListener("click", pick);
     el.addEventListener("pointerdown", down);
@@ -292,7 +336,9 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
     el.addEventListener("pointerenter", enter);
     el.addEventListener("pointerleave", leave);
     window.addEventListener(TURN_EVENT, onTurn);
+    window.addEventListener(PICK_EVENT, onPick);
     return () => {
+      window.removeEventListener(PICK_EVENT, onPick);
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
@@ -307,7 +353,9 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
     };
   }, [order, auto]);
 
+  const pad = (k: number) => String(k).padStart(2, "0");
   return (
+    <>
     <div className={`rw${auto ? " rw-auto" : ""}`} ref={stage} role="group" aria-roledescription="carousel" aria-label="The roster">
       {order.map((a, i) => (
         <Link
@@ -322,6 +370,12 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
         >
           {near ? <img src={a.image} alt="" draggable={false} decoding="async" /> : null}
           <span className="rw-name">
+            {auto && a.words ? (
+              <span className="rw-words">
+                <span className="mono">{a.words.q}</span>
+                <span>{a.words.a}</span>
+              </span>
+            ) : null}
             <b>{a.name}</b>
             <span className="mono">{a.line}</span>
           </span>
@@ -329,6 +383,25 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
       ))}
       <span className="rw-tag mono" ref={tag} aria-hidden="true" />
     </div>
+    {/* /artists: every name under the wall, numbered; the one in front is underlined, a tap brings one forward. */}
+    {auto ? (
+      <ol className="rw-names wrap" aria-label="All artists">
+        {order.map((a, i) => (
+          <li key={a.slug} hidden={shown ? !shown.has(a.slug) : undefined} data-slug={a.slug} data-text={`${a.name} ${a.line}`.toLowerCase()} data-moods={(a.moods ?? []).join("|")}>
+            <button
+              type="button"
+              className={front === i ? "is-on" : ""}
+              aria-current={front === i || undefined}
+              onClick={() => window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: a.slug }))}
+            >
+              <sup className="mono">{pad(i + 1)}</sup>
+              {a.name}
+            </button>
+          </li>
+        ))}
+      </ol>
+    ) : null}
+    </>
   );
 }
 

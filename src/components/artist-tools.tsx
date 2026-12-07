@@ -39,6 +39,15 @@ export function ArtistTools({
       sec.hidden = shown === 0 && sec.id === "collections";
       sec.querySelector<HTMLElement>(".artist-none")?.toggleAttribute("hidden", shown > 0 || sec.id === "collections");
     });
+    // The wall on /artists: tell it which artists match (its names list hides the rest, and only those come
+    // forward), and bring the first match to the front.
+    const names = [...document.querySelectorAll<HTMLElement>(".rw-names li")];
+    if (!names.length) return;
+    const filtering = !!needle || !!mood;
+    const hits = names.filter((li) => (!needle || (li.dataset.text ?? "").includes(needle)) && (!mood || (li.dataset.moods ?? "").split("|").includes(mood)));
+    window.dispatchEvent(new CustomEvent("roster-filter", { detail: filtering ? hits.map((li) => li.dataset.slug!) : null }));
+    document.querySelector<HTMLElement>(".artists-wall .artist-none")?.toggleAttribute("hidden", !filtering || hits.length > 0);
+    if (filtering && hits[0]) window.dispatchEvent(new CustomEvent("roster-pick", { detail: hits[0].dataset.slug }));
   }, [q, mood]);
 
   const surpriseMe = () => {

@@ -290,9 +290,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:760px){.rw{height:min(68vw,300px)}}
 /* /artists: the same wall on the light page, one card at a time coming forward (artists/page.tsx). */
 .artists-wall{padding:clamp(8px,2vw,24px) 0 clamp(8px,2vw,24px)}
-.artists-wall .rw{height:clamp(380px,44vw,700px);margin-top:0}
+.artists-wall .rw{height:clamp(360px,36vw,600px);margin-top:0}
 .artists-wall .rw-card{box-shadow:none}
 @media (max-width:760px){.artists-wall .rw{height:min(100vw,420px)}}
+/* The front card's line in the artist's own words (/artists): only while it is in front, above the name. */
+.rw-words{display:none;flex-direction:column;gap:calc(var(--card) * .03);margin-bottom:calc(var(--card) * .05);white-space:normal}
+.rw-words .mono{font-size:calc(var(--card) * .034);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);line-height:1.3}
+.rw-words span:last-child{font-size:calc(var(--card) * .041);line-height:1.35;color:rgba(255,255,255,.92);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.rw-words span{white-space:normal;text-overflow:clip}
+.rw-words span:last-child{text-transform:none;letter-spacing:0}
+.rw-card.is-on .rw-words{display:flex}
+.rw-auto .rw-card.is-on::before{background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.5) 40%,rgba(0,0,0,0) 68%)}
+/* Every name under the wall (/artists): numbered, the one in front underlined in gold. */
+.rw-names{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;margin:clamp(8px,1.5vw,20px) auto 0;padding-bottom:clamp(24px,4vw,56px)}
+.rw-names li[hidden]{display:none}
+.rw-names button{all:unset;cursor:pointer;font-size:14px;line-height:1.5;color:#7a766d;border-bottom:2px solid transparent;transition:color .2s,border-color .3s}
+.rw-names button:hover,.rw-names button:focus-visible{color:#0b0b0c}
+.rw-names button.is-on{color:#0b0b0c;border-bottom-color:var(--gold)}
+.rw-names sup{font-size:9px;margin-right:4px;vertical-align:super;color:inherit;opacity:.8}
+.artists-wall .artist-tools{margin:clamp(16px,3vw,36px) 0 0}
+.artists-wall .artist-none{margin-top:12px}
+@media (max-width:760px){.rw-names{gap:4px 14px}.rw-names button{font-size:13px}.rw-words .mono{font-size:calc(var(--card) * .045)}.rw-words span:last-child{font-size:calc(var(--card) * .056)}}
 .roster-ctrl{display:flex;gap:8px}
 .roster-ctrl button{width:46px;height:46px;border:1px solid var(--line-dark);border-radius:50%;color:var(--white)}
 .roster-ctrl button:hover{border-color:var(--gold);color:var(--gold)}

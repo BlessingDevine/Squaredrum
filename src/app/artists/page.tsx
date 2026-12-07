@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { ArtistTools } from "@/components/artist-tools";
-import { RosterCard } from "@/components/roster-card";
-import { RosterOnAir } from "@/components/roster-on-air";
 import { CollectionGrid, RosterRow } from "@/components/roster-row";
 import { PageHead, SectionHead, rosterCard } from "@/components/sections";
 import { getCatalog, sized } from "@/lib/catalog";
@@ -43,7 +41,8 @@ export default async function Artists() {
   // The wall's front card grows large, so its photos are the sharper 1080 size.
   const wall = c.voices.flatMap((a) => {
     const card = rosterCard(a, c);
-    return card && a.portrait ? [{ ...card, image: img(cardPortrait(a.slug, a.portrait), 1080) }] : [];
+    const x = extras.get(a.slug)!;
+    return card && a.portrait ? [{ ...card, image: img(cardPortrait(a.slug, a.portrait), 1080), words: x.words, moods: x.moods }] : [];
   });
   const surprise = c.voices.flatMap((a) => {
     const start = extras.get(a.slug)!.start;
@@ -63,21 +62,14 @@ export default async function Artists() {
         collage={cards.filter((a) => a.isPortrait).slice(0, 3).map((a) => a.image)}
         lede={`${c.voices.length} artists across ${c.imprints.length} imprints — from R&B and Afrobeats to rock, country and healing music.`}
       />
-      {/* The roster as a curved wall: one artist at a time comes forward to the front, then the next (Robert,
-          Dec 2026). It replaces the spotlight square; the grid below keeps search, moods and the badges. */}
-      <section className="artists-wall" aria-label="Featured artists">
-        <RosterRow artists={wall} auto />
-      </section>
-      <section className="sec wrap light-artists artist-results cards-overlay">
-        <ArtistTools hasCollections={collections.length > 0} moods={MOODS} surprise={surprise} />
-        <RosterOnAir />
-        <div className="grid-artists">
-          {cards.map((a) => {
-            const x = extras.get(a.slug)!;
-            return <RosterCard key={a.slug} a={a} x={{ canvas: x.canvas, words: x.words, isNew: x.isNew, moods: x.moods }} />;
-          })}
+      {/* The roster as a curved wall: one artist at a time comes forward to the front with a line in their own
+          words, then the next (Robert, Dec 2026). Every name sits under it; the search and moods narrow both. */}
+      <section className="artists-wall" aria-label="All artists">
+        <div className="wrap">
+          <ArtistTools hasCollections={collections.length > 0} moods={MOODS} surprise={surprise} />
         </div>
-        <p className="artist-none mono" hidden>
+        <RosterRow artists={wall} auto />
+        <p className="artist-none mono wrap" hidden>
           No artists match that search.
         </p>
       </section>

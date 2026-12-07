@@ -21,8 +21,9 @@ const MENU = [
 ];
 
 /**
- * On the home page the nav sits over the split hero (dark logo on the white
- * side, white links on the black side). Everywhere else it is a black bar.
+ * On the home page the nav sits over the glass hero (dark logo and links on the
+ * frosted pane, the right-hand links in a glass capsule; see .gh in globals.css).
+ * Everywhere else it is a black bar.
  */
 export function SiteNav() {
   // When the server rebuilds the home page in the background (revalidate), Next.js
@@ -70,8 +71,7 @@ export function SiteNav() {
     </div>
   );
 
-  // /lab/hero previews a new home hero, so it gets the home nav too.
-  if (path === "/" || path === "/lab/hero") {
+  if (path === "/") {
     return (
       <>
         <nav className="nav nav-home" aria-label="Main">

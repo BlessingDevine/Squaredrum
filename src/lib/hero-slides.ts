@@ -1,4 +1,4 @@
-import type { Slide } from "@/components/hero";
+import type { Slide } from "@/components/glass-hero";
 import type { Catalog } from "@/lib/catalog";
 import { img } from "@/lib/img";
 import { toRow } from "@/lib/rows";

@@ -1,12 +1,19 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { Slide } from "./hero";
-import { usePlayer } from "./player";
+import { type PlayItem, usePlayer } from "./player";
+
+export type Slide = {
+  name: string;
+  line: string;
+  portrait: string;
+  drop: string;
+  items: PlayItem[];
+};
 
 /**
- * Glass version of the home hero (preview at /lab/hero, Dec 2026, Robert: "do not cover the artists, use block
- * typography, add a 3D parallax effect").
+ * The home hero (glass version, live since Dec 2026; Robert: "do not cover the artists, use block typography, add a
+ * 3D parallax effect"). Rotates through every artist with a portrait (see heroSlides / HERO_ALBUMS).
  *
  * Depth, back to front: a colour field blown up from the artist's own portrait → a frosted glass pane cut on the
  * drumstick diagonal, holding the title as one justified block of type and the console → the artist, clear and

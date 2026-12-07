@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Hero } from "@/components/hero";
+import { GlassHero } from "@/components/glass-hero";
 import { heroSlides } from "@/lib/hero-slides";
 import { OnAirDeck } from "@/components/on-air";
 import { SeriesRoom } from "@/components/series-room";
@@ -47,7 +47,7 @@ export default async function Home() {
 
   return (
     <main>
-      <Hero slides={slides} />
+      <GlassHero slides={slides} />
 
       <div className="ticker mono" aria-hidden="true">
         <div className="ticker-track">

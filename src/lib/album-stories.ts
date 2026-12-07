@@ -212,6 +212,12 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume II is the honky-tonk night out: cold beer, no fear and the cheap seats. These voices keep going back for another round, kick their cowboy boots off and stay till \"A Slow Country Tune\".",
   "country-frsh-gentlemen-edition-vol-iii-country-frsh":
     "Volume III heads down a backroad with the windows down. A picture on the dash, a drink in the cup and a girl in the lap, from \"Catch Feelings\" to \"Good In My T-Shirt\".",
+  "country-frsh-ladies-edition-vol-i-country-frsh":
+    "New women's voices in country, sweet on the surface and trouble underneath. It opens with \"Damn Good Body\" and runs forty-two songs of flirting, teasing and walking away, to \"Good Enough For Ya\".",
+  "country-frsh-ladies-edition-vol-ii-country-frsh":
+    "Volume II is the night out with the girls: hot honey cider, no rules and the bartender buying. Good girls go bad, the moon gets loud and nobody is sorry for the mess, from \"Stop Playin' Hard To Get\" to \"Give It To Me\".",
+  "country-frsh-ladies-edition-vol-iii-country-frsh":
+    "Volume III keeps the windows fogged up. Kisses at the stoplight, a side of bad with the heaven and a dress that fools nobody, from \"Keep It On The Low-Low\" to \"A Whole Lot Of Sassy\".",
   "dancehall-frsh-vol-i-dancehall-frsh":
     "New dancehall voices with swagger to spare. Real steppas, bad gyals and money inna pocket, from \"Mi Lovin' Arms\" to \"Out Of The Ghetto\", with the bass loud enough to give you goosebumps.",
   "dancehall-frsh-vol-ii-dancehall-frsh":

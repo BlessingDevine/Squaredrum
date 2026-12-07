@@ -1291,7 +1291,8 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 @media (max-width:900px){
   .fw{--s:min(48vw,300px)}
   .fw-wall{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px}
-  .fw-deck{grid-column:1;grid-row:auto;margin-left:calc(var(--s) * -.1)}
+  /* The picture light hangs above the sleeve: give it room so it never sits on the title. */
+  .fw-deck{grid-column:1;grid-row:auto;margin-left:calc(var(--s) * -.1);margin-top:calc(var(--s) * .2 + 6px)}
   .fw-title,.fw-now{grid-column:1;grid-row:auto}
   .fw-cabinet{display:none}
   .fw-now{justify-self:center;margin:calc(var(--s) * -.12) 0 0}

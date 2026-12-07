@@ -1318,3 +1318,13 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
   .fw-shelf-wrap{width:auto;padding:0}
   .fw-shelf-wrap{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 }
+
+/* Home New releases on phones: a swipe carousel (native scrolling with snap, so iPhone Safari never tiles a moving
+   strip), edge to edge with the next cover peeking in. The scroll-in rise is off here: inside a sideways
+   scroller it would follow the wrong axis. */
+@media (max-width:760px){
+  .home-releases .rel-grid{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin:0 calc(-1 * var(--gutter));padding:4px var(--gutter) 10px;scroll-padding-inline:var(--gutter);-webkit-overflow-scrolling:touch}
+  .home-releases .rel-grid::-webkit-scrollbar{display:none}
+  .home-releases .rel-grid .rel{flex:0 0 68vw;max-width:300px;scroll-snap-align:start;animation:none}
+}

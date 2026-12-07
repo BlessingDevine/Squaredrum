@@ -79,20 +79,54 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
     else load(r.slug).then((it) => it.length && p.playList(it, 0));
   };
 
+  // A series bundle: every volume of it, in order, as one long play.
+  const bundles = records.reduce<{ series: string; idx: number[] }[]>((out, r, i) => {
+    const last = out[out.length - 1];
+    if (last?.series === r.series) last.idx.push(i);
+    else out.push({ series: r.series, idx: [i] });
+    return out;
+  }, []);
+  const bundleOn = (b: { idx: number[] }) => b.idx.length > 1 && b.idx.every((i) => p.queue.some((q) => q.albumHref === href(records[i])));
+  const playBundle = (b: { series: string; idx: number[] }) => {
+    if (bundleOn(b)) return p.toggle();
+    const first = b.idx[0];
+    if (first !== pick) {
+      setPick(first);
+      setSwap((n) => n + 1);
+    }
+    const ready = b.idx.map((i) => lists.current.get(records[i].slug));
+    if (ready.every((l) => l?.length)) p.playList(ready.flat() as PlayItem[], 0);
+    else Promise.all(b.idx.map((i) => load(records[i].slug))).then((ls) => p.playList(ls.flat(), 0));
+  };
+  // The wall follows the bundle as it moves from one volume to the next.
+  useEffect(() => {
+    const i = records.findIndex((r) => p.current?.albumHref === href(r));
+    if (i >= 0 && i !== pick) {
+      setPick(i);
+      setSwap((n) => n + 1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.current?.albumHref]);
+
   if (!rec) return null;
+  const vols = bundles.find((b) => b.series === rec.series)?.idx.length ?? 1;
+  const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+  const trackNo = onWall ? p.queue.slice(0, p.index + 1).filter((q) => q.albumHref === href(rec)).length : 0;
   const [head, tail] = [rec.series.replace(/\s+FRSH\b.*/, ""), rec.series.match(/FRSH.*/)?.[0] ?? ""];
   return (
     <div className={`fw${spinning ? " is-playing" : ""}`} ref={root}>
       <div className="fw-wall">
         <div className="fw-title" key={`t${swap}`}>
           <span className="mono">
-            {rec.vol} · {rec.line}
+            {rec.vol}
+            {vols > 1 ? ` of ${ROMAN[vols] ?? vols}` : ""} · {rec.line}
           </span>
           <h3 className="display">{head}</h3>
           <span className="fw-title-sub display">{tail}</span>
         </div>
 
         <div className="fw-deck" key={`d${swap}`}>
+          <span className="fw-lamp" aria-hidden="true" />
           <button className="fw-record" onClick={() => play(pick)} aria-label={`${spinning ? "Pause" : "Play"} ${rec.series} ${rec.vol}`}>
             <span className="fw-vinyl">
               <span className="fw-label" style={{ backgroundImage: `url(${rec.small})` }} />
@@ -127,7 +161,7 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
           </button>
           <span className="fw-now-text">
             <b>{onWall && p.current ? p.current.title : `${rec.series} ${rec.vol}`}</b>
-            <span className="mono">{onWall ? `Track ${p.index + 1} of ${rec.songs}` : `${rec.songs} songs · tap to play`}</span>
+            <span className="mono">{onWall ? `Track ${trackNo} of ${rec.songs}` : `${rec.songs} songs · tap to play`}</span>
           </span>
           <span className="fw-eq" aria-hidden="true">
             <i />
@@ -139,29 +173,44 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
       </div>
 
       <div className="fw-shelf-wrap">
-        <div className="fw-shelf" role="list" aria-label="FRSH volumes">
-          {records.map((r, i) => {
-            const prevSeries = records[i - 1]?.series;
-            const cls = ["fw-spine", i === pick && "is-out", i === playingIdx && p.playing && "is-live", prevSeries && prevSeries !== r.series && "gap"];
-            return (
-              <button
-                key={r.slug}
-                role="listitem"
-                className={cls.filter(Boolean).join(" ")}
-                style={{ backgroundImage: `url(${r.small})`, "--h": `${88 + ((i * 37) % 13)}%`, "--x": `${(i * 29) % 100}%` } as CSSProperties}
-                onClick={() => play(i)}
-                aria-label={`Play ${r.series} ${r.vol}`}
-                title={`${r.series} ${r.vol}`}>
-                <span className="fw-spine-text">
-                  <b>{r.series.replace(/\s+Edition\b/, "").replace(/\s*FRSH\s*/, " ").trim()}</b>
-                  <span>{r.vol}</span>
-                </span>
-              </button>
-            );
-          })}
+        <div className="fw-shelf-in">
+          <div className="fw-shelf" role="list" aria-label="FRSH volumes">
+            {bundles.map((bd) => (
+              <div className={`fw-bundle${bundleOn(bd) && p.playing ? " is-live" : ""}`} key={bd.series}>
+                <div className="fw-bundle-spines">
+                  {bd.idx.map((i) => {
+                    const r = records[i];
+                    const cls = ["fw-spine", i === pick && "is-out", i === playingIdx && p.playing && "is-live"];
+                    return (
+                      <button
+                        key={r.slug}
+                        role="listitem"
+                        className={cls.filter(Boolean).join(" ")}
+                        style={{ backgroundImage: `url(${r.small})`, "--h": `${88 + ((i * 37) % 13)}%`, "--x": `${(i * 29) % 100}%` } as CSSProperties}
+                        onClick={() => play(i)}
+                        aria-label={`Play ${r.series} ${r.vol}`}
+                        title={`${r.series} ${r.vol}`}>
+                        <span className="fw-spine-text">
+                          <b>{r.series.replace(/\s+Edition\b/, "").replace(/\s*FRSH\s*/, " ").trim()}</b>
+                          <span>{r.vol}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {bd.idx.length > 1 && (
+                  <button className="fw-plate" title={`${bd.series}: ${bd.idx.length} volumes, ${bd.idx.reduce((n, i) => n + records[i].songs, 0)} songs`} onClick={() => playBundle(bd)} aria-label={`Play the ${bd.series} bundle, ${bd.idx.length} volumes`}>
+                    <span aria-hidden="true">{bundleOn(bd) && p.playing ? "❚❚" : "▶"}</span>
+                    <b>Set of {bd.idx.length}</b>
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="fw-plank" aria-hidden="true" />
         </div>
-        <div className="fw-plank" aria-hidden="true" />
       </div>
+      <div className="fw-floor" aria-hidden="true" />
     </div>
   );
 }

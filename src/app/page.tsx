@@ -120,7 +120,8 @@ export default async function Home() {
       </section>
 
       {frsh.length > 0 && (
-        <section className="sec wrap light-artists" id="frsh">
+        <section className="fw-room" id="frsh">
+          <div className="wrap fw-head">
           <SectionHead
             eyebrow="New series"
             title={
@@ -132,9 +133,10 @@ export default async function Home() {
             }>
             <p>
               Fresh voices, one genre at a time — {frsh.reduce((n, s) => n + s.albums.length, 0)} volumes and{" "}
-              {frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Pull a record off the shelf to play it.
+              {frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Pull a record off the shelf to play it, or tap a brass plate to play a whole series.
             </p>
           </SectionHead>
+          </div>
           <FrshWall
             records={frsh.flatMap((s) =>
               s.albums.map((al, i) => ({

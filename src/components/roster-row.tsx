@@ -189,6 +189,8 @@ export function RosterRow({ artists }: { artists: RosterCard[] }) {
       if (e.pointerType === "mouse" && tag.current) {
         const b = el.getBoundingClientRect();
         tag.current.style.translate = `${e.clientX - b.left}px ${e.clientY - b.top}px`;
+        // On the right half the tag sits to the left of the pointer, so it stays clear of the card and the edge.
+        tag.current.classList.toggle("is-left", e.clientX - b.left > b.width / 2);
       }
       if (!drag) return;
       const dx = e.clientX - drag.x;

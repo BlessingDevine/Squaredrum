@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type PlayItem, usePlayer } from "./player";
 
 export type Slide = {
@@ -80,11 +80,7 @@ export function PosterHero({ slides }: { slides: Slide[] }) {
 
       <div className="hp-grid">
         <div className="hp-type">
-          <h1 className="hp-title">
-            <span>Music</span>
-            <span>without</span>
-            <span>borders.</span>
-          </h1>
+          <BlockTitle lines={["Music", "Without", "Borders"]} />
           <p className="hp-sub">AI-composed. Human-crafted. From Afrobeats to Rock, live around the clock.</p>
           <div className="hp-actions">
             <button className="hp-play" onClick={h.play} aria-label={`${h.on ? "Pause" : "Play"} ${s.drop}`}>
@@ -132,5 +128,41 @@ export function PosterHero({ slides }: { slides: Slide[] }) {
         ))}
       </ol>
     </header>
+  );
+}
+
+/**
+ * Block typography: each line is scaled so it runs the full width of the column, stacked tight, so the title
+ * fills one solid rectangle (set in Bagel Fat One). Measured once the font has loaded, and again on resize.
+ */
+function BlockTitle({ lines }: { lines: string[] }) {
+  const box = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => {
+      const w = el.clientWidth;
+      if (!w) return;
+      el.querySelectorAll<HTMLElement>("span").forEach((ln) => {
+        ln.style.fontSize = "100px";
+        const natural = ln.scrollWidth;
+        if (natural) ln.style.fontSize = `${(100 * w) / natural}px`;
+      });
+      el.classList.add("is-set");
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <h1 className="hp-title" ref={box} aria-label={lines.join(" ")}>
+      {lines.map((l) => (
+        <span key={l} aria-hidden="true">
+          {l}
+        </span>
+      ))}
+    </h1>
   );
 }

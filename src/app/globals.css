@@ -1277,8 +1277,10 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .hp-rule span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .hp-grid{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,24px);padding:clamp(22px,3vw,44px) 0}
 .hp-type{grid-column:1/8;display:flex;flex-direction:column;min-width:0}
-.hp-title{margin:0;display:flex;flex-direction:column;font-weight:800;font-size:clamp(64px,10.6vw,188px);line-height:.83;letter-spacing:-.07em}
-.hp-title span:nth-child(2){padding-left:.62em}
+.hp-title{margin:0;width:min(100%,62svh);display:flex;flex-direction:column;align-items:flex-start;font-family:var(--font-bagel),var(--display);font-weight:400;text-transform:uppercase;line-height:.84;letter-spacing:-.01em;opacity:0;transition:opacity .3s}
+.hp-title.is-set{opacity:1}
+.hp-title span{display:block;width:max-content;white-space:nowrap}
+.hp-title span+span{margin-top:.02em}
 .hp-sub{max-width:30ch;margin:clamp(22px,3vw,40px) 0 0 .2em;font-size:clamp(17px,1.35vw,21px);line-height:1.28;font-weight:500;letter-spacing:-.015em}
 .hp-actions{margin-top:auto;padding-top:clamp(22px,3vw,40px);display:flex;align-items:stretch;gap:18px}
 .hp-play{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 24px 0 18px;border:0;background:#0b0b0c;color:#fff;font:700 15px var(--body);cursor:pointer;transition:background .2s,color .2s}
@@ -1316,7 +1318,7 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
   .hp-rule span:nth-child(2){display:none}
   .hp-grid{display:flex;flex-direction:column;padding:18px 0 22px}
   .hp-type{display:contents}
-  .hp-title{order:1;font-size:clamp(56px,19vw,110px)}
+  .hp-title{order:1;width:100%}
   .hp-fig{order:2;margin:24px 0 0 12%}
   .hp-shot{min-height:0;flex:none;aspect-ratio:4/5}
   .hp-block{left:-14%}

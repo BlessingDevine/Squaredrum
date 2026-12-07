@@ -141,6 +141,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------------- IMPRINTS ---------------- */
 .imprints{background:var(--white)}
+/* The imprint's own logo as a small badge in the bottom-right corner of its cover (tiles and the home carousel). */
+.imp-logo{position:absolute;z-index:3;right:12px;bottom:12px;width:clamp(34px,16%,56px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.18);pointer-events:none}
+.ic-card .imp-logo{inset:auto 18px 18px auto;border-radius:10px}
+.ic-card:has(.imp-logo) .ic-foot{right:calc(22% + 28px)}
+.imp .imp-logo,.imp:hover .imp-logo,.ic-card .imp-logo{width:clamp(40px,22%,68px);height:auto;filter:none;transform:none;transition:none}
+.imp:has(.imp-logo) .cap{right:calc(22% + 22px)}
+@media (max-width:760px){.ic-card .imp-logo{inset:auto 14px 14px auto}}
 .imp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line-light);border:1px solid var(--line-light)}
 .imp{position:relative;background:var(--white);aspect-ratio:1;overflow:hidden;display:block}
 .imp img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .6s;filter:grayscale(.85) contrast(1.05)}

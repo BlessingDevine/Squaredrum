@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { imprintLogo } from "@/lib/imprint-logos";
 import { type Album, type Artist, type Catalog, type Imprint, sized, songsLabel } from "@/lib/catalog";
 import { APP_STORE_URL, GOOGLE_PLAY_URL, RADIO_URL } from "@/lib/config";
 import { img } from "@/lib/img";
@@ -37,6 +38,7 @@ export function ImprintTile({ imp, n }: { imp: Imprint; n: number }) {
   return (
     <Link className="imp" href={`/imprints/${imp.slug}`}>
       {imp.cover ? <img src={sized(imp.cover, 600)!} alt="" loading="lazy" /> : null}
+      {imprintLogo(imp.slug) ? <img className="imp-logo" src={imprintLogo(imp.slug)!} alt="" loading="lazy" /> : null}
       <span className="num">{String(n).padStart(2, "0")}</span>
       <div className="cap">
         <b>{imp.name}</b>

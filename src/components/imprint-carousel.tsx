@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-export type CarouselImprint = { slug: string; name: string; genre: string; cover: string | null; artists: number; songs: number };
+export type CarouselImprint = { slug: string; name: string; genre: string; cover: string | null; logo?: string | null; artists: number; songs: number };
 
 /**
  * Home "imprints" section (Robert, Dec 2026, after a turning-card reference): every imprint is a square card on
@@ -97,6 +97,7 @@ export function ImprintCarousel({ imprints }: { imprints: CarouselImprint[] }) {
             >
               {imp.cover ? <img src={imp.cover} alt="" loading="lazy" draggable={false} /> : null}
               <span className="ic-shade" aria-hidden="true" />
+              {imp.logo ? <img className="imp-logo" src={imp.logo} alt="" loading="lazy" draggable={false} /> : null}
               {/* Everything sits at the foot: the top of each cover carries the imprint's own lettering. */}
               <span className="ic-foot">
                 <span className="ic-pill">{imp.genre}</span>

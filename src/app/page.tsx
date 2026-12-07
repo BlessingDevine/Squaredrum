@@ -12,6 +12,7 @@ import { type Album, type Imprint, getCatalog, getOnAirSnapshot, sized } from "@
 import { frshSeries, squareSeries } from "@/lib/frsh";
 import { seededShuffle } from "@/lib/seeded";
 import { IMPRINTS, dayKey } from "@/lib/site";
+import { imprintLogo } from "@/lib/imprint-logos";
 
 // Rebuilt every minute so "on air" is never far behind on first paint;
 // the deck then keeps itself current in the browser.
@@ -192,6 +193,7 @@ export default async function Home() {
             name: i.name,
             genre: i.genre,
             cover: sized(i.cover, 600),
+            logo: imprintLogo(i.slug),
             artists: i.artistSlugs.length,
             songs: i.songCount,
           }))}

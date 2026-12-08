@@ -218,6 +218,12 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume II is the night out with the girls: hot honey cider, no rules and the bartender buying. Good girls go bad, the moon gets loud and nobody is sorry for the mess, from \"Stop Playin' Hard To Get\" to \"Give It To Me\".",
   "country-frsh-ladies-edition-vol-iii-country-frsh":
     "Volume III keeps the windows fogged up. Kisses at the stoplight, a side of bad with the heaven and a dress that fools nobody, from \"Keep It On The Low-Low\" to \"A Whole Lot Of Sassy\".",
+  "turkiye-frsh-vol-i-world-frsh":
+    "World FRSH lands in İstanbul. New Turkish pop voices, flirty and up all night, with a knock at midnight and a name nobody asked for, from \"Bir Bakışın Yeter Bana\" to \"Söz Veriyorum\", thirty-one songs where one look is all it takes.",
+  "turkiye-frsh-vol-ii-world-frsh":
+    "Volume II takes the coast road to İzmir. Hands that won't let go, a night half-drunk and a sweet little crime, from \"Ellerini Çekme\" to \"Sus Diyorum Kendime\".",
+  "turkiye-frsh-vol-iii-world-frsh":
+    "Volume III ends in the Antalya heat. Red lipstick on the glass, a dress cut far too tight and a rule to talk less and touch more, from \"Bırakma Sakın Yarıda\" to \"Ellerim Boş Değil\".",
   "france-frsh-vol-i-world-frsh":
     "The first stop on the World FRSH tour is Paris. New French pop voices, cheeky and never quite sage, from \"Pas du Tout Sage\" to \"T'as Pas Vu Ma Copine\", thirty-seven songs of flirting that goes a little too far.",
   "france-frsh-vol-ii-world-frsh":

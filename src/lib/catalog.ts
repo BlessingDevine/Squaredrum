@@ -65,8 +65,11 @@ export type Album = {
   compilation: boolean;
   /** Sortable release date, newest last: "2024-12", "2025" or "2026-10-08" (see release-dates.ts). */
   released: string;
-  /** When its first song reached the catalogue (ISO time), to order same-day releases newest first. */
+  /** When its first song reached the catalogue (ISO time). */
   added: string;
+  /** Same-day ordering: when the artist's/series' last album of that release day arrived, so the newest
+   *  drop comes first while its volumes stay together (Vol I, II, III by title). */
+  arrived: string;
 };
 
 export type Imprint = {
@@ -272,6 +275,7 @@ function build([imprintRows, artistRows, songRows, stations, tracks, covers, art
         compilation: info.compilation,
         released: releasedOn(s.album, info.added),
         added: info.added,
+        arrived: info.added,
       };
       albumBySlug.set(s.albumSlug, album);
     }
@@ -284,6 +288,12 @@ function build([imprintRows, artistRows, songRows, stations, tracks, covers, art
   for (const album of albumBySlug.values()) {
     album.songIds.sort((a, b) => (songById.get(a)!.trackNumber ?? 999) - (songById.get(b)!.trackNumber ?? 999) || place.get(a)! - place.get(b)!);
   }
+  const lastIn = new Map<string, string>();
+  for (const a of albumBySlug.values()) {
+    const k = `${a.artistSlug}|${a.released}`;
+    if (a.added > (lastIn.get(k) ?? "")) lastIn.set(k, a.added);
+  }
+  for (const a of albumBySlug.values()) a.arrived = lastIn.get(`${a.artistSlug}|${a.released}`) ?? a.added;
   const albums = [...albumBySlug.values()].sort((a, b) => Number(!!b.cover) - Number(!!a.cover) || a.title.localeCompare(b.title));
 
   // Who is filed under Compilations/ (a collection) rather than Artists/ (a voice).

@@ -218,6 +218,12 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume II is the night out with the girls: hot honey cider, no rules and the bartender buying. Good girls go bad, the moon gets loud and nobody is sorry for the mess, from \"Stop Playin' Hard To Get\" to \"Give It To Me\".",
   "country-frsh-ladies-edition-vol-iii-country-frsh":
     "Volume III keeps the windows fogged up. Kisses at the stoplight, a side of bad with the heaven and a dress that fools nobody, from \"Keep It On The Low-Low\" to \"A Whole Lot Of Sassy\".",
+  "france-frsh-vol-i-world-frsh":
+    "The first stop on the World FRSH tour is Paris. New French pop voices, cheeky and never quite sage, from \"Pas du Tout Sage\" to \"T'as Pas Vu Ma Copine\", thirty-seven songs of flirting that goes a little too far.",
+  "france-frsh-vol-ii-world-frsh":
+    "Volume II heads south to Marseille. A missed call, a last dance and a last cocktail, secrets told in the car and roses thrown from the balcony, from \"Appel Masqué\" to \"Qu'elle Vienne Là\".",
+  "france-frsh-vol-iii-world-frsh":
+    "Volume III ends on the Riviera in Nice. Coquette, coquine and not one bit shy, with kisses, flowers and dancing until the lights go out, from \"Je Veux Tout de Toi\" to \"T'as Mangé Mon Cous-Cous\".",
   "dancehall-frsh-vol-i-dancehall-frsh":
     "New dancehall voices with swagger to spare. Real steppas, bad gyals and money inna pocket, from \"Mi Lovin' Arms\" to \"Out Of The Ghetto\", with the bass loud enough to give you goosebumps.",
   "dancehall-frsh-vol-ii-dancehall-frsh":

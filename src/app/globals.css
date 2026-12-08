@@ -602,12 +602,22 @@ body{position:relative}
 .pbar-ctl button:hover{color:var(--gold)}
 .pbar-play{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--ink)!important;display:grid;place-items:center;font-size:13px!important}
 .pbar-time{text-align:right;color:#9c998f}
+/* Put the player away: swipe it down on a phone (grab handle on top), × on a computer (Dec 2026). */
+.pbar{transition:transform .22s cubic-bezier(.2,.7,.2,1),opacity .22s ease;touch-action:pan-x}
+.pbar.is-dragging{transition:none}
+.pbar.is-leaving{transform:translateY(110%);opacity:0}
+.pbar-grab{display:none;position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#4a4944}
+.pbar-end{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.pbar-close{width:28px;height:28px;border-radius:50%;font-size:20px;line-height:1;color:#9c998f;display:grid;place-items:center}
+.pbar-close:hover{color:var(--gold);background:#232325}
+@media (pointer:coarse){.pbar-grab{display:block}}
+@media (prefers-reduced-motion:reduce){.pbar{transition:opacity .15s ease}.pbar.is-leaving{transform:none}}
 body:has(.pbar) footer .legal{padding-bottom:110px}
 /* 10-second rewind and fast-forward (album songs only): a circular arrow with "10" in it. */
 .pbar-skip{display:grid;place-items:center;width:30px;height:30px}
 .pbar-skip svg{width:24px;height:24px;fill:currentColor}
 .pbar-skip text{font-family:var(--body);font-size:7.5px;font-weight:700}
-@media (max-width:760px){.pbar-in{grid-template-columns:1fr auto;height:64px}.pbar-time{display:none}.pbar-ctl{gap:10px}.pbar-ctl button:not(.pbar-play):not(.pbar-skip){display:none}}
+@media (max-width:760px){.pbar-in{grid-template-columns:1fr auto;height:64px}.pbar-time{display:none}.pbar-end{display:none}.pbar-ctl{gap:10px}.pbar-ctl button:not(.pbar-play):not(.pbar-skip){display:none}}
 
 /* ================= PAGE HEAD (inner pages) ================= */
 .phead{position:relative;background:var(--white);overflow:hidden;min-height:clamp(380px,48vw,560px);display:flex;align-items:flex-end}

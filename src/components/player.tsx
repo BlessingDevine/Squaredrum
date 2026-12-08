@@ -45,6 +45,8 @@ type Player = {
   prev: () => void;
   /** Jump `seconds` back (negative) or forward in an album song; live channels can't be skipped. */
   skip: (seconds: number) => void;
+  /** Stop and put the player away (the bar's swipe-down / ×): nothing current until something is played again. */
+  close: () => void;
   audio: () => HTMLAudioElement | null;
 };
 
@@ -313,9 +315,22 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     [current],
   );
 
+  const close = useCallback(() => {
+    stopLive();
+    const el = ref.current;
+    if (el) {
+      el.pause();
+      el.removeAttribute("src");
+      el.load();
+    }
+    setPlaying(false);
+    setQueue([]);
+    setIndex(0);
+  }, [stopLive]);
+
   const value = useMemo<Player>(
-    () => ({ current, playing, queue, index, playList, playLive, toggle, next: () => step(1), prev: () => step(-1), skip, audio }),
-    [current, playing, queue, index, playList, playLive, toggle, step, skip, audio],
+    () => ({ current, playing, queue, index, playList, playLive, toggle, next: () => step(1), prev: () => step(-1), skip, close, audio }),
+    [current, playing, queue, index, playList, playLive, toggle, step, skip, close, audio],
   );
 
   return (

@@ -9,7 +9,7 @@ import { DrumrollForm } from "@/components/forms";
 export const metadata: Metadata = { title: "Releases", description: "Every Squaredrum album and collection, across eighteen imprints." };
 
 const NEW_SHELF = 14;
-const newestFirst = (a: Album, b: Album) => b.released.localeCompare(a.released) || a.title.localeCompare(b.title, undefined, { numeric: true });
+const newestFirst = (a: Album, b: Album) => b.released.localeCompare(a.released) || b.added.localeCompare(a.added) || a.title.localeCompare(b.title, undefined, { numeric: true });
 
 /** Fold a shelf's albums (newest first) by artist: one group per artist, in the order of their newest album. */
 function byArtist(albums: Album[]): Album[][] {

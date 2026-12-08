@@ -65,6 +65,8 @@ export type Album = {
   compilation: boolean;
   /** Sortable release date, newest last: "2024-12", "2025" or "2026-10-08" (see release-dates.ts). */
   released: string;
+  /** When its first song reached the catalogue (ISO time), to order same-day releases newest first. */
+  added: string;
 };
 
 export type Imprint = {
@@ -269,6 +271,7 @@ function build([imprintRows, artistRows, songRows, stations, tracks, covers, art
         canvas: null,
         compilation: info.compilation,
         released: releasedOn(s.album, info.added),
+        added: info.added,
       };
       albumBySlug.set(s.albumSlug, album);
     }

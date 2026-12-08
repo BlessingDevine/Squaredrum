@@ -32,6 +32,7 @@ export default async function Home() {
       (x, y) =>
         y.released.localeCompare(x.released) ||
         Number(x.compilation) - Number(y.compilation) ||
+        y.added.localeCompare(x.added) ||
         x.title.localeCompare(y.title, undefined, { numeric: true }),
     )
     .slice(0, 10);

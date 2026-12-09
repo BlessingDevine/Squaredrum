@@ -218,6 +218,12 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume II is the night out with the girls: hot honey cider, no rules and the bartender buying. Good girls go bad, the moon gets loud and nobody is sorry for the mess, from \"Stop Playin' Hard To Get\" to \"Give It To Me\".",
   "country-frsh-ladies-edition-vol-iii-country-frsh":
     "Volume III keeps the windows fogged up. Kisses at the stoplight, a side of bad with the heaven and a dress that fools nobody, from \"Keep It On The Low-Low\" to \"A Whole Lot Of Sassy\".",
+  "lebanon-frsh-vol-i-world-frsh":
+    "World FRSH lands in Beirut. New Lebanese voices, homesick and lovestruck, with coffee going cold on the table and a wish to turn back time, from \"Albi Elak Byerjaa\" to \"Khodni Aa Hawaya\", forty songs sung straight from the heart.",
+  "lebanon-frsh-vol-ii-world-frsh":
+    "Volume II takes the coast road north to Tripoli. A goodbye at the bus, a breeze that steals your scent and eyes that stole all sleep, from \"Min Ghadr El Layali\" to \"Ya Habibi Kent\".",
+  "lebanon-frsh-vol-iii-world-frsh":
+    "Volume III ends by the sea in Saida. A clean new page, a thousand nights between two people and a love that won't take no for an answer, from \"Albi Elak Ektafa\" to \"La Tqouli La\".",
   "turkiye-frsh-vol-i-world-frsh":
     "World FRSH lands in İstanbul. New Turkish pop voices, flirty and up all night, with a knock at midnight and a name nobody asked for, from \"Bir Bakışın Yeter Bana\" to \"Söz Veriyorum\", thirty-one songs where one look is all it takes.",
   "turkiye-frsh-vol-ii-world-frsh":

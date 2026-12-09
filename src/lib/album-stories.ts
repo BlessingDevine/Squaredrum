@@ -194,12 +194,14 @@ export function storyOpening(story: string, max = 230): string {
  * awaiting Robert's read.
  */
 export const RELEASE_LINES: Record<string, string> = {
+  "pop-frsh-ladies-edition-vol-i-pop-frsh":
+    "Pop FRSH starts with the ladies. Sunshine, butterflies and a few bad choices, walked off in their own heels, from \"You Come Runnin' Back\" to \"Good Comes Tragic\", thirty-six songs made to pop.",
   "r-and-b-frsh-ladies-edition-vol-i-r-and-b-frsh":
-    "New women's voices in R&B, saying exactly what they want. They lay their cards on the table, spill the tea and leave whoever was \"So Good On Paper\", then save the tenderness for \"The Moon And Stars\".",
+    "New women's voices in R&B, saying exactly what they want. They lay their cards on the table, spill the tea and don't get it twisted, from \"Lay Your Cards On The Table\" to \"Wastin' My Breath On You\".",
   "r-and-b-frsh-ladies-edition-vol-ii-r-and-b-frsh":
-    "Volume II is the toxic chapter: bad habits, bitter pills and a toothbrush gone missing. They know the love is bad for them and play it anyway, from \"Hit Me Like A Train\" to \"Love Me In The Morning\".",
+    "Volume II is the toxic chapter: cheap talk, a terrible actor and a love they know is bad for them but play anyway, from \"Give Me A Reason\" to \"I Ain't Been Your Priority\".",
   "r-and-b-frsh-ladies-edition-vol-iii-r-and-b-frsh":
-    "Volume III takes the upper hand. These voices still get butterflies, but they walk in their own heels now, and by \"Karma Got The Last Laugh\" whoever let them go is the one left looking for closure.",
+    "Volume III takes the upper hand. They still get butterflies, but it's their way or the runway now, and by \"Karma Got The Last Laugh\" whoever let them go is the one left looking for closure.",
   "r-and-b-frsh-gentlemen-edition-vol-i-r-and-b-frsh":
     "New men's voices in R&B, smooth and a little sore. It opens with \"Now You're Just Some Guy\" and spends thirty songs working out whether it was all just a game, or the one they can't replace.",
   "r-and-b-frsh-gentlemen-edition-vol-ii-r-and-b-frsh":

@@ -222,6 +222,12 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume II is the night out with the girls: hot honey cider, no rules and the bartender buying. Good girls go bad, the moon gets loud and nobody is sorry for the mess, from \"Hard To Get\" to \"Sassy Naughty\".",
   "country-frsh-ladies-edition-vol-iii-country-frsh":
     "Volume III keeps the windows fogged up. Kisses at the stoplight, a side of bad with the heaven and a dress that fools nobody, from \"On The Low-Low\" to \"Catch Me\".",
+  "cuba-frsh-vol-i-world-frsh":
+    "World FRSH lands in Havana. New Cuban voices on son, timba and reggaeton, hips first and questions later, from \"Cosa Rara\" to \"Mordío' los Labios\", forty songs of heat off the Malecón.",
+  "cuba-frsh-vol-ii-world-frsh":
+    "Volume II heads east to Santiago. Congas in the street, a blessing on the dance floor and one more song before anyone goes home, from \"Báilale, Bebé\" to \"Quédate un Ratico\".",
+  "cuba-frsh-vol-iii-world-frsh":
+    "Volume III ends on the sand at Varadero. More candela, slow hips and a night that refuses to end, from \"Estás Pa' Esto\" to \"Cuerpo Tumbao\", forty-two songs to close the trip.",
   "japan-frsh-vol-i-world-frsh":
     "World FRSH lands in Tokyo. New Japanese pop voices, big-hearted and a little reckless, chasing a smile across the city and refusing to say goodbye, from \"Ikiru Akashi\" to \"Meguriatta Kiseki\", forty songs of first love and second chances.",
   "japan-frsh-vol-ii-world-frsh":

@@ -288,12 +288,16 @@ function build([imprintRows, artistRows, songRows, stations, tracks, covers, art
   for (const album of albumBySlug.values()) {
     album.songIds.sort((a, b) => (songById.get(a)!.trackNumber ?? 999) - (songById.get(b)!.trackNumber ?? 999) || place.get(a)! - place.get(b)!);
   }
+  // Grouped per series, not per artist: one artist can release several series on one day (World FRSH put
+  // out Japan, Cuba and UK on 2026-12-10), and the latest series must come first, not the alphabetical one
+  // (Robert, Dec 2026). Volumes of one series share the time, so they stay together in volume order.
+  const series = (a: Album) => `${a.artistSlug}|${a.released}|${a.title.replace(/\s+(vol\.?|volume)\s*[ivx\d]+$/i, "").toLowerCase()}`;
   const lastIn = new Map<string, string>();
   for (const a of albumBySlug.values()) {
-    const k = `${a.artistSlug}|${a.released}`;
+    const k = series(a);
     if (a.added > (lastIn.get(k) ?? "")) lastIn.set(k, a.added);
   }
-  for (const a of albumBySlug.values()) a.arrived = lastIn.get(`${a.artistSlug}|${a.released}`) ?? a.added;
+  for (const a of albumBySlug.values()) a.arrived = lastIn.get(series(a)) ?? a.added;
   const albums = [...albumBySlug.values()].sort((a, b) => Number(!!b.cover) - Number(!!a.cover) || a.title.localeCompare(b.title));
 
   // Who is filed under Compilations/ (a collection) rather than Artists/ (a voice).

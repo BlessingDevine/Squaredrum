@@ -223,11 +223,11 @@ export const RELEASE_LINES: Record<string, string> = {
   "country-frsh-ladies-edition-vol-iii-country-frsh":
     "Volume III keeps the windows fogged up. Kisses at the stoplight, a side of bad with the heaven and a dress that fools nobody, from \"Keep It On The Low-Low\" to \"A Whole Lot Of Sassy\".",
   "japan-frsh-vol-i-world-frsh":
-    "World FRSH lands in Tokyo. New Japanese pop voices, big-hearted and a little reckless, chasing a smile across the city and refusing to say goodbye, from \"Kimi ga Waraeba\" to \"Meguriatta Kiseki\", forty songs of first love and second chances.",
+    "World FRSH lands in Tokyo. New Japanese pop voices, big-hearted and a little reckless, chasing a smile across the city and refusing to say goodbye, from \"Ikiru Akashi\" to \"Meguriatta Kiseki\", forty songs of first love and second chances.",
   "japan-frsh-vol-ii-world-frsh":
-    "Volume II rides the night train to Osaka. Late calls, a midnight highway and a playlist that still smells of summer, from \"Kawareru ka na\" to \"Yoru wo Tsunaide\".",
+    "Volume II rides the night train to Osaka. Late calls, a midnight highway and a playlist that still smells of summer, from \"Kawareru ka na\" to \"Machikutabirete\".",
   "japan-frsh-vol-iii-world-frsh":
-    "Volume III ends up north in Sapporo. Matching sneakers, a message sent too late and the best seat in the house right next to you, from \"Mata Suki ni Natchau\" to \"Kimi no Inai Mirai\".",
+    "Volume III ends up north in Sapporo. Matching sneakers, a message sent too late and the best seat in the house right next to you, from \"Suki ni Natchau\" to \"Tonari ni Iyou\".",
   "lebanon-frsh-vol-i-world-frsh":
     "World FRSH lands in Beirut. New Lebanese voices, homesick and lovestruck, with coffee going cold on the table and a wish to turn back time, from \"Albi Elak Byerjaa\" to \"Khodni Aa Hawaya\", forty songs sung straight from the heart.",
   "lebanon-frsh-vol-ii-world-frsh":

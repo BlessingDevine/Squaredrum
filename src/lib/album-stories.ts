@@ -195,33 +195,33 @@ export function storyOpening(story: string, max = 230): string {
  */
 export const RELEASE_LINES: Record<string, string> = {
   "pop-frsh-ladies-edition-vol-i-pop-frsh":
-    "Pop FRSH starts with the ladies. Sunshine, butterflies and a few bad choices, walked off in their own heels, from \"You Come Runnin' Back\" to \"Good Comes Tragic\", thirty-five songs made to pop.",
+    "Pop FRSH starts with the ladies. Sunshine, butterflies and a few bad choices, walked off in their own heels, from \"Come Runnin' Back\" to \"Good Comes Tragic\", thirty-five songs made to pop.",
   "r-and-b-unlckd":
-    "R&B with the door left open. Men and women take turns at the mic, eighty-eight songs to match your mood, from \"Still Callin' Up My Name\" to \"Don't Wanna Lose Ya\", with \"Too Sassy For You\" and \"My Weakest Subject\" on the way.",
+    "R&B with the door left open. Men and women take turns at the mic, eighty-eight songs to match your mood, from \"Tell Me Why\" to \"Hold Ya Tight\", with \"Too Sassy\" and \"My Weakest Subject\" on the way.",
   "r-and-b-frsh-ladies-edition-vol-i-r-and-b-frsh":
-    "New women's voices in R&B, saying exactly what they want. They lay their cards on the table, spill the tea and don't get it twisted, from \"Lay Your Cards On The Table\" to \"Wastin' My Breath On You\".",
+    "New women's voices in R&B, saying exactly what they want. They lay their cards on the table, spill the tea and don't get it twisted, from \"Lay Your Cards\" to \"Wastin' My Breath\".",
   "r-and-b-frsh-ladies-edition-vol-ii-r-and-b-frsh":
-    "Volume II is the toxic chapter: cheap talk, a terrible actor and a love they know is bad for them but play anyway, from \"Give Me A Reason\" to \"I Ain't Been Your Priority\".",
+    "Volume II is the toxic chapter: cheap talk, a terrible actor and a love they know is bad for them but play anyway, from \"Lil' More Love\" to \"Rather Be Alone\".",
   "r-and-b-frsh-ladies-edition-vol-iii-r-and-b-frsh":
-    "Volume III takes the upper hand. They still get butterflies, but it's their way or the runway now, and by \"Karma Got The Last Laugh\" whoever let them go is the one left looking for closure.",
+    "Volume III takes the upper hand. They still get butterflies, but it's their way or the runway now, and by \"The Last Laugh\" whoever let them go is the one left looking for closure.",
   "r-and-b-frsh-gentlemen-edition-vol-i-r-and-b-frsh":
-    "New men's voices in R&B, smooth and a little sore. It opens with \"Now You're Just Some Guy\" and spends thirty songs working out whether it was all just a game, or the one they can't replace.",
+    "New men's voices in R&B, smooth and a little sore. It opens with \"What You Gave\" and spends thirty songs working out whether it was all just a game, or the one they can't replace.",
   "r-and-b-frsh-gentlemen-edition-vol-ii-r-and-b-frsh":
-    "Volume II turns on the charm. Late-night talk, slow promises and \"Can I Be Your Man\" asked with a straight face, from voices who would rather talk for hours than give you one good reason to leave.",
+    "Volume II turns on the charm. Late-night talk, slow promises and \"Everything You Need\" promised with a straight face, from voices who would rather talk for hours than give you one good reason to leave.",
   "r-and-b-frsh-gentlemen-edition-vol-iii-r-and-b-frsh":
-    "Volume III wants it all, and wants to start over. Between \"Meet Me Halfway\" and \"Changing All The Locks\" these voices pull up, slow down and admit they're in love with the addiction.",
+    "Volume III wants it all, and wants to start over. Between \"Out To Dry\" and \"All The Locks\" these voices pull up, slow down and admit they're in love with the addiction.",
   "country-frsh-gentlemen-edition-vol-i-country-frsh":
-    "New men's voices in country, built for two-lane blacktops and a whiskey or two. It opens with \"Made Me For The Country\" and spends forty-one songs between a girl who keeps coming back and \"Lipstick On My Teeth\".",
+    "New men's voices in country, built for two-lane blacktops and a whiskey or two. It opens with \"For The Country\" and spends forty-one songs between a girl who keeps coming back and \"Love, Love Me\".",
   "country-frsh-gentlemen-edition-vol-ii-country-frsh":
-    "Volume II is the honky-tonk night out: cold beer, no fear and the cheap seats. These voices keep going back for another round, kick their cowboy boots off and stay till \"A Slow Country Tune\".",
+    "Volume II is the honky-tonk night out: cold beer, no fear and the cheap seats. These voices keep going back for another round, kick their cowboy boots off and stay till \"Slow Country Tune\".",
   "country-frsh-gentlemen-edition-vol-iii-country-frsh":
-    "Volume III heads down a backroad with the windows down. A picture on the dash, a drink in the cup and a girl in the lap, from \"Catch Feelings\" to \"Good In My T-Shirt\".",
+    "Volume III heads down a backroad with the windows down. A picture on the dash, a drink in the cup and a girl in the lap, from \"Catch Feelings\" to \"In My T-Shirt\".",
   "country-frsh-ladies-edition-vol-i-country-frsh":
-    "New women's voices in country, sweet on the surface and trouble underneath. It opens with \"Damn Good Body\" and runs forty-two songs of flirting, teasing and walking away, to \"Good Enough For Ya\".",
+    "New women's voices in country, sweet on the surface and trouble underneath. It opens with \"Damn Good Body\" and runs forty-two songs of flirting, teasing and walking away, to \"I'ma Be Naughty\".",
   "country-frsh-ladies-edition-vol-ii-country-frsh":
-    "Volume II is the night out with the girls: hot honey cider, no rules and the bartender buying. Good girls go bad, the moon gets loud and nobody is sorry for the mess, from \"Stop Playin' Hard To Get\" to \"Give It To Me\".",
+    "Volume II is the night out with the girls: hot honey cider, no rules and the bartender buying. Good girls go bad, the moon gets loud and nobody is sorry for the mess, from \"Hard To Get\" to \"Sassy Naughty\".",
   "country-frsh-ladies-edition-vol-iii-country-frsh":
-    "Volume III keeps the windows fogged up. Kisses at the stoplight, a side of bad with the heaven and a dress that fools nobody, from \"Keep It On The Low-Low\" to \"A Whole Lot Of Sassy\".",
+    "Volume III keeps the windows fogged up. Kisses at the stoplight, a side of bad with the heaven and a dress that fools nobody, from \"On The Low-Low\" to \"Catch Me\".",
   "japan-frsh-vol-i-world-frsh":
     "World FRSH lands in Tokyo. New Japanese pop voices, big-hearted and a little reckless, chasing a smile across the city and refusing to say goodbye, from \"Ikiru Akashi\" to \"Meguriatta Kiseki\", forty songs of first love and second chances.",
   "japan-frsh-vol-ii-world-frsh":
@@ -231,25 +231,25 @@ export const RELEASE_LINES: Record<string, string> = {
   "lebanon-frsh-vol-i-world-frsh":
     "World FRSH lands in Beirut. New Lebanese voices, homesick and lovestruck, with coffee going cold on the table and a wish to turn back time, from \"Albi Elak Byerjaa\" to \"Khodni Aa Hawaya\", forty songs sung straight from the heart.",
   "lebanon-frsh-vol-ii-world-frsh":
-    "Volume II takes the coast road north to Tripoli. A goodbye at the bus, a breeze that steals your scent and eyes that stole all sleep, from \"Min Ghadr El Layali\" to \"Ya Habibi Kent\".",
+    "Volume II takes the coast road north to Tripoli. A goodbye at the bus, a breeze that steals your scent and eyes that stole all sleep, from \"Ghadr El Layali\" to \"Ya Habibi Kent\".",
   "lebanon-frsh-vol-iii-world-frsh":
     "Volume III ends by the sea in Saida. A clean new page, a thousand nights between two people and a love that won't take no for an answer, from \"Albi Elak Ektafa\" to \"La Tqouli La\".",
   "turkiye-frsh-vol-i-world-frsh":
-    "World FRSH lands in İstanbul. New Turkish pop voices, flirty and up all night, with a knock at midnight and a name nobody asked for, from \"Bir Bakışın Yeter Bana\" to \"Söz Veriyorum\", thirty-one songs where one look is all it takes.",
+    "World FRSH lands in İstanbul. New Turkish pop voices, flirty and up all night, with a knock at midnight and a name nobody asked for, from \"Bir Bakışın Yeter\" to \"Söz Veriyorum\", thirty-one songs where one look is all it takes.",
   "turkiye-frsh-vol-ii-world-frsh":
     "Volume II takes the coast road to İzmir. Hands that won't let go, a night half-drunk and a sweet little crime, from \"Ellerini Çekme\" to \"Sus Diyorum Kendime\".",
   "turkiye-frsh-vol-iii-world-frsh":
     "Volume III ends in the Antalya heat. Red lipstick on the glass, a dress cut far too tight and a rule to talk less and touch more, from \"Bırakma Sakın Yarıda\" to \"Ellerim Boş Değil\".",
   "france-frsh-vol-i-world-frsh":
-    "The first stop on the World FRSH tour is Paris. New French pop voices, cheeky and never quite sage, from \"Pas du Tout Sage\" to \"T'as Pas Vu Ma Copine\", thirty-seven songs of flirting that goes a little too far.",
+    "The first stop on the World FRSH tour is Paris. New French pop voices, cheeky and never quite sage, from \"C'est Trop Bon\" to \"Ma Copine\", thirty-seven songs of flirting that goes a little too far.",
   "france-frsh-vol-ii-world-frsh":
     "Volume II heads south to Marseille. A missed call, a last dance and a last cocktail, secrets told in the car and roses thrown from the balcony, from \"Appel Masqué\" to \"Qu'elle Vienne Là\".",
   "france-frsh-vol-iii-world-frsh":
-    "Volume III ends on the Riviera in Nice. Coquette, coquine and not one bit shy, with kisses, flowers and dancing until the lights go out, from \"Je Veux Tout de Toi\" to \"T'as Mangé Mon Cous-Cous\".",
+    "Volume III ends on the Riviera in Nice. Coquette, coquine and not one bit shy, with kisses, flowers and dancing until the lights go out, from \"Tout de Toi\" to \"Mangé Mon Cous-Cous\".",
   "dancehall-frsh-vol-i-dancehall-frsh":
-    "New dancehall voices with swagger to spare. Real steppas, bad gyals and money inna pocket, from \"Mi Lovin' Arms\" to \"Out Of The Ghetto\", with the bass loud enough to give you goosebumps.",
+    "New dancehall voices with swagger to spare. Real steppas, bad gyals and money inna pocket, from \"You're My Drug\" to \"Out Of The Ghetto\", with the bass loud enough to give you goosebumps.",
   "dancehall-frsh-vol-ii-dancehall-frsh":
-    "Volume II belongs to the dance floor and the late-night call. Whine up, lose control and come through when they're calling: forty songs of heat, from \"Top Level\" to \"She Outside\".",
+    "Volume II belongs to the dance floor and the late-night call. Whine up, lose control and come through when they're calling: forty songs of heat, from \"Waste My Time\" to \"The Whole Thing\".",
   "dancehall-frsh-vol-iii-dancehall-frsh":
     "Volume III is the boldest of the three, all curves and confidence. It rides it like a pro from the first song and doesn't slow down until somebody deserves a trophy.",
   "matchbook-waltz-temba-marisol":

@@ -228,6 +228,14 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume II heads east to Santiago. Congas in the street, a blessing on the dance floor and one more song before anyone goes home, from \"Báilale, Bebé\" to \"Quédate un Ratico\".",
   "cuba-frsh-vol-iii-world-frsh":
     "Volume III ends on the sand at Varadero. More candela, slow hips and a night that refuses to end, from \"Estás Pa' Esto\" to \"Cuerpo Tumbao\", forty-two songs to close the trip.",
+  "uk-frsh-vol-i-world-frsh":
+    "World FRSH lands in London. New British voices across pop, R&B, garage, Afrobeats and dancehall, last trains and bad decisions included, from \"Closer to Her\" to \"Childish\", forty songs of the city after dark.",
+  "uk-frsh-vol-ii-world-frsh":
+    "Volume II takes the train up to Manchester. Rainy nights, slow dances and somebody worth staying out for, from \"Kiss Me Like\" to \"Through and Through\".",
+  "uk-frsh-vol-iii-world-frsh":
+    "Volume III heads to Birmingham. Two-step on the dance floor, a phone on silent and a love that keeps you on the sidelines, from \"All That Often\" to \"Sidelines\".",
+  "uk-frsh-vol-iv-world-frsh":
+    "Volume IV ends the trip in Bristol. Twenty-four more songs for the late shift and the long way home, from \"Job Interview\" to \"All of Me\".",
   "japan-frsh-vol-i-world-frsh":
     "World FRSH lands in Tokyo. New Japanese pop voices, big-hearted and a little reckless, chasing a smile across the city and refusing to say goodbye, from \"Ikiru Akashi\" to \"Meguriatta Kiseki\", forty songs of first love and second chances.",
   "japan-frsh-vol-ii-world-frsh":

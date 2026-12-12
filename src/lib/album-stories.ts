@@ -236,6 +236,10 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume III heads to Birmingham. Two-step on the dance floor, a phone on silent and a love that keeps you on the sidelines, from \"All That Often\" to \"Sidelines\".",
   "uk-frsh-vol-iv-world-frsh":
     "Volume IV ends the trip in Bristol. Twenty-four more songs for the late shift and the long way home, from \"Job Interview\" to \"All of Me\".",
+  "senegal-frsh-vol-i-world-frsh":
+    "World FRSH lands in Dakar. New Senegalese voices on mbalax, sung in Wolof over sabar drums and talking guitar, from \"Ba Bët Set\" to \"Sabar Bi Dafa Woy\", forty-four songs for the dance circle.",
+  "senegal-frsh-vol-ii-world-frsh":
+    "Volume II heads north to Saint-Louis. Galsen rap, drill, Afrobeats, amapiano, afro-zouk and taasu in Wolof and French, from \"Xoolleen Ma\" to \"Ba Paré Na\", forty-seven songs of Senegal now.",
   "japan-frsh-vol-i-world-frsh":
     "World FRSH lands in Tokyo. New Japanese pop voices, big-hearted and a little reckless, chasing a smile across the city and refusing to say goodbye, from \"Ikiru Akashi\" to \"Meguriatta Kiseki\", forty songs of first love and second chances.",
   "japan-frsh-vol-ii-world-frsh":

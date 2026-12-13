@@ -237,9 +237,9 @@ export const RELEASE_LINES: Record<string, string> = {
   "uk-frsh-vol-iv-world-frsh":
     "Volume IV ends the trip in Bristol. Twenty-four more songs for the late shift and the long way home, from \"Job Interview\" to \"All of Me\".",
   "senegal-frsh-vol-i-world-frsh":
-    "World FRSH lands in Dakar. New Senegalese voices on mbalax, sung in Wolof and French over sabar drums and talking guitar, from \"Ba Léeg\" to \"Ndeye Sama Xol Bi La\", thirty-three songs for the dance circle.",
+    "World FRSH lands in Dakar. New Senegalese voices on mbalax, sung in Wolof and French over sabar drums and talking guitar, from \"Ba Léeg\" to \"Step By Step\", thirty-nine songs for the dance circle.",
   "senegal-frsh-vol-ii-world-frsh":
-    "Volume II heads north to Saint-Louis. Mbalax that leans into Afrobeats and afro-zouk, in Wolof and French, from \"Move Like Water\" to \"Ñëw Na\", thirty-two songs of Senegal now.",
+    "Volume II heads north to Saint-Louis. Mbalax that leans into Afrobeats and afro-zouk, in Wolof and French, from \"Move Like Water\" to \"Jëf Jëf\", thirty-eight songs of Senegal now.",
   "japan-frsh-vol-i-world-frsh":
     "World FRSH lands in Tokyo. New Japanese pop voices, big-hearted and a little reckless, chasing a smile across the city and refusing to say goodbye, from \"Ikiru Akashi\" to \"Meguriatta Kiseki\", forty songs of first love and second chances.",
   "japan-frsh-vol-ii-world-frsh":

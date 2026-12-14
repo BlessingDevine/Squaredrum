@@ -4,6 +4,7 @@ import { ReleaseSearch, Shelf } from "@/components/release-browser";
 import { ArtistStackCard, PageHead, ReleaseCard } from "@/components/sections";
 import { type Album, getCatalog, sized } from "@/lib/catalog";
 import { seededShuffle } from "@/lib/seeded";
+import { RecordStore } from "@/components/record-store";
 import { DrumrollForm } from "@/components/forms";
 
 export const metadata: Metadata = { title: "Releases", description: "Every Squaredrum album and collection, across eighteen imprints." };
@@ -95,6 +96,7 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
       : `${all.length} albums and collections across ${imprints.length} imprints. Tap any cover to listen.`;
 
   return (
+    <RecordStore>
     <main>
       <PageHead
         eyebrow="Discography"
@@ -127,14 +129,14 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
           {fresh.length > 0 && (
             <Shelf title="New releases" href="/releases?view=all" count={all.length}>
               {fresh.map((al) => (
-                <ReleaseCard key={al.slug} album={al} c={c} />
+                <ReleaseCard key={al.slug} album={al} c={c} store />
               ))}
             </Shelf>
           )}
           {labelShelves.map((s) => (
             <Shelf key={s.imprint.slug} title={s.imprint.name} href={`/releases?imprint=${s.imprint.slug}`} count={s.total} sameLabel>
               {byArtist(s.albums).map((g) =>
-                g.length > 1 ? <ArtistStackCard key={g[0].slug} albums={g} c={c} showLabel={false} /> : <ReleaseCard key={g[0].slug} album={g[0]} c={c} />,
+                g.length > 1 ? <ArtistStackCard key={g[0].slug} albums={g} c={c} showLabel={false} store /> : <ReleaseCard key={g[0].slug} album={g[0]} c={c} store />,
               )}
             </Shelf>
           ))}
@@ -142,9 +144,9 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
             <Shelf title="Compilations" href="/releases?kind=compilations" count={comps.length}>
               {bySeries(comps).map((g) =>
                 g.albums.length > 1 ? (
-                  <ArtistStackCard key={g.albums[0].slug} albums={g.albums} c={c} name={g.name} />
+                  <ArtistStackCard key={g.albums[0].slug} albums={g.albums} c={c} name={g.name} store />
                 ) : (
-                  <ReleaseCard key={g.albums[0].slug} album={g.albums[0]} c={c} />
+                  <ReleaseCard key={g.albums[0].slug} album={g.albums[0]} c={c} store />
                 ),
               )}
             </Shelf>
@@ -158,9 +160,9 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
             <div className="grid-albums grid-stacks">
               {stackedGroups.map((g) =>
                 g.albums.length > 1 ? (
-                  <ArtistStackCard key={g.albums[0].slug} albums={g.albums} c={c} name={g.name} showLabel={!active} />
+                  <ArtistStackCard key={g.albums[0].slug} albums={g.albums} c={c} name={g.name} showLabel={!active} store />
                 ) : (
-                  <ReleaseCard key={g.albums[0].slug} album={g.albums[0]} c={c} />
+                  <ReleaseCard key={g.albums[0].slug} album={g.albums[0]} c={c} store />
                 ),
               )}
             </div>
@@ -171,7 +173,7 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
       <section className="sec wrap rel-results" hidden={!filtered || stackedGroups.length > 0}>
         <div className="grid-albums">
           {shown.map((al) => (
-            <ReleaseCard key={al.slug} album={al} c={c} />
+            <ReleaseCard key={al.slug} album={al} c={c} store />
           ))}
         </div>
         <p className="artist-none mono" hidden>
@@ -192,5 +194,6 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
         </div>
       </section>
     </main>
+    </RecordStore>
   );
 }

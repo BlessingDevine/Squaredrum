@@ -1581,3 +1581,124 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .topbar-search{display:inline-flex;align-items:center}
 .topbar-search svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media (max-width:640px){.srch-artists{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.srch-albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+
+/* ── Releases as a record store (components/record-store.tsx) ─────────────────────────────── */
+:root{
+  /* Springs, written out as curves: a soft settle with a ~2% overshoot, nothing bouncy. */
+  --spring:linear(0,.009 1%,.037 2.1%,.142 4.5%,.29 7%,.47 10%,.64 13.3%,.78 16.8%,.88 20.4%,.95 24.4%,.99 28.7%,1.012 33.5%,1.02 38.9%,1.017 45%,1.008 53%,1.002 63%,1);
+  --spring-fast:linear(0,.06 2.4%,.24 6%,.5 11%,.74 17%,.9 23%,.99 30%,1.02 37%,1.016 46%,1.004 60%,1);
+}
+.store-card{position:relative;container-type:inline-size}
+.store-card>a{display:block;color:inherit}
+.store-card>a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* Play ↔ pause: the two shapes swap with a quick scale and blur, so it reads as one icon turning into the other. */
+.pp{position:relative;display:inline-grid;width:1em;height:1em}
+.pp svg{grid-area:1/1;width:100%;height:100%;fill:currentColor;transition:opacity .2s ease,transform .32s var(--spring-fast),filter .2s ease}
+.pp .pp-pause{opacity:0;transform:scale(.4) rotate(-90deg);filter:blur(2px)}
+.pp[data-playing] .pp-play{opacity:0;transform:scale(.4) rotate(90deg);filter:blur(2px)}
+.pp[data-playing] .pp-pause{opacity:1;transform:none;filter:none}
+
+/* The cover's play button: comes up on hover (always there on touch screens and while the album plays). */
+.store-play{position:absolute;z-index:4;right:10px;top:calc(100cqw - 56px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold);color:var(--ink);font-size:18px;box-shadow:0 10px 24px -8px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(8px) scale(.9);transition:opacity .2s ease,transform .35s var(--spring-fast),background .2s}
+.store-play:hover{background:var(--gold-hi)}
+.store-play:active{transform:scale(.94)}
+.store-play[aria-busy]{cursor:progress;opacity:.7}
+.store-play .pp-play{transform:translateX(1px)}
+.store-card .pp{color:inherit;font-size:inherit}
+.store-card:hover .store-play,.store-card:focus-within .store-play,.store-card.is-here .store-play{opacity:1;transform:none}
+@media (hover:none){.store-play{opacity:1;transform:none;width:40px;height:40px;top:calc(100cqw - 50px);font-size:16px}}
+.rel-stack.store-card .store-play{display:none}
+
+/* The gold equalizer on the album (or stack) that's playing. */
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;height:100%;background:var(--gold);border-radius:1px;transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-duration:.72s;animation-delay:-.3s}
+.eq i:nth-child(3){animation-duration:.9s;animation-delay:-.55s}
+.eq i:nth-child(4){animation-duration:.64s;animation-delay:-.15s}
+.eq-still i{animation-play-state:paused}
+@keyframes eq{0%{transform:scaleY(.22)}50%{transform:scaleY(.85)}100%{transform:scaleY(.45)}}
+.store-card>.eq{position:absolute;z-index:4;top:10px;left:10px;height:22px;padding:5px 7px;gap:3px;background:rgba(11,11,12,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:6px;pointer-events:none;box-sizing:border-box;animation:eq-in .4s var(--spring-fast)}
+.store-card>.eq i{width:3px}
+@keyframes eq-in{from{opacity:0;transform:scale(.6)}}
+.store-card.is-here b{color:var(--gold-deep)}
+
+/* Stacks fan out on hover with a spring: the covers behind slide further out. */
+.rel-stack.store-card .stack .behind{transition:transform .6s var(--spring),filter .5s}
+.rel-stack.store-card:hover .stack .behind{transform:translate(10px,-10px) rotate(3deg)}
+.rel-stack.store-card:hover .stack .behind:nth-last-child(2){transform:translate(4px,-5px) rotate(1.5deg)}
+.rel-stack.store-card .stack img:not(.behind){transition:transform .6s var(--spring)}
+
+/* The panel: from the right on computers, a sheet from the bottom on phones. It sits under the player bar (z 120). */
+.store-layer{position:fixed;inset:0;z-index:110;pointer-events:none}
+.store-layer.is-open{pointer-events:auto}
+.store-backdrop{position:absolute;inset:0;background:rgba(8,8,9,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .3s ease}
+.store-layer.is-open .store-backdrop{opacity:1}
+.store-panel{position:absolute;top:0;right:0;bottom:0;width:min(540px,100vw);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);
+  border-left:3px solid var(--gold);box-shadow:-30px 0 60px -30px rgba(0,0,0,.5);transform:translateX(104%);transition:transform .38s cubic-bezier(.4,0,.6,1)}
+.store-layer.is-open .store-panel{transform:none;transition:transform .62s var(--spring)}
+.store-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:28px 28px 120px}
+.store-x{position:absolute;z-index:2;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-light);background:var(--paper);font-size:22px;line-height:1;display:grid;place-items:center;transition:border-color .2s,color .2s}
+.store-x:hover,.store-x:focus-visible{border-color:var(--gold);color:var(--gold-deep)}
+.store-grab{display:none}
+.store-head{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:end;margin:8px 44px 26px 0}
+.store-head img,.store-head-blank{width:150px;aspect-ratio:1;object-fit:cover;display:block;background:var(--ink);box-shadow:0 18px 36px -20px rgba(0,0,0,.6)}
+.store-head h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.4vw,40px);line-height:.95;margin:4px 0 6px}
+.store-head .eyebrow{margin-bottom:6px}
+.store-head p{font-size:14px}
+.store-head p a:hover{color:var(--gold-deep)}
+.store-meta{color:var(--mute-ink);margin-top:6px}
+.store-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.store-actions .chip,.store-head-col .chip{height:40px}
+.store-play-wide{height:40px;padding:0 18px;font-size:16px}
+.store-play-wide span:last-child{font-size:12px}
+.store-head-col{grid-template-columns:1fr}
+.store-head-col .chip{margin-top:10px}
+.store-loading{color:var(--mute-ink);padding:18px 4px}
+/* The panel's tracklist: number, title, actions, length. */
+.store-panel .tracklist li{grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;padding:10px 6px}
+.store-panel .tracklist .cv,.store-panel .tracklist .al{display:none}
+.store-panel .tracklist .n{display:block}
+.store-panel .tracklist .d{display:block}
+
+/* A collection's albums, each unfolding its songs with a spring. */
+.folds{list-style:none;border-top:1px solid var(--line-light)}
+.fold{border-bottom:1px solid var(--line-light)}
+.fold-row{display:flex;align-items:center;gap:8px;container-type:normal}
+.fold-head{flex:1;min-width:0;display:grid;grid-template-columns:64px minmax(0,1fr) 24px;align-items:center;gap:14px;padding:10px 4px;text-align:left}
+.fold-head:hover .fold-text b,.fold.is-here .fold-text b{color:var(--gold-deep)}
+.fold-cover{position:relative;display:block;width:64px;height:64px}
+.fold-cover img,.fold-cover .store-head-blank{width:64px;height:64px;object-fit:cover;display:block}
+.fold-cover .eq{position:absolute;left:6px;bottom:6px;height:16px;padding:3px 5px;background:rgba(11,11,12,.78);border-radius:4px;box-sizing:content-box}
+.fold-text b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.fold-text .mono{color:var(--mute-ink)}
+.fold-chev{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--spring)}
+.fold.is-open .fold-chev{transform:rotate(180deg)}
+.store-play-sm{position:static;opacity:1;transform:none;width:40px;height:40px;font-size:15px;flex:none;box-shadow:none}
+.fold-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--spring)}
+.fold.is-open .fold-body{grid-template-rows:1fr}
+.fold-body>div{overflow:hidden;min-height:0;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .5s var(--spring)}
+.fold.is-open .fold-body>div{opacity:1;transform:none;transition-delay:.06s}
+.fold-body .tracklist{border-top:0;margin-bottom:4px}
+.fold-link{display:inline-block;margin:6px 6px 16px;color:var(--gold-deep)}
+
+@media (max-width:760px){
+  .store-panel{top:auto;left:0;width:100%;height:min(88dvh,820px);border-left:0;border-top:3px solid var(--gold);border-radius:16px 16px 0 0;box-shadow:0 -30px 60px -30px rgba(0,0,0,.5);transform:translateY(104%)}
+  .store-grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--line-light);margin:10px auto 0;flex:none}
+  .store-scroll{padding:18px 18px 120px}
+  .store-x{top:12px;right:12px}
+  .store-head{grid-template-columns:104px minmax(0,1fr);gap:16px;margin-right:40px;align-items:start}
+  .store-head img,.store-head-blank{width:104px}
+  .store-panel .tracklist li{grid-template-columns:24px minmax(0,1fr) auto;gap:10px}
+  .store-panel .tracklist .d{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .store-panel,.store-layer.is-open .store-panel{transition:opacity .2s ease;transform:none;opacity:0}
+  .store-layer.is-open .store-panel{opacity:1}
+  .fold-body,.fold-body>div,.fold-chev,.rel-stack.store-card .stack .behind,.rel-stack.store-card .stack img:not(.behind),.pp svg{transition:none}
+  .rel-stack.store-card:hover .stack .behind{transform:none}
+  .eq i{animation:none;transform:scaleY(.6)}
+  .store-card>.eq{animation:none}
+}

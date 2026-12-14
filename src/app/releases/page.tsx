@@ -27,6 +27,9 @@ function seriesName(title: string) {
 }
 const seriesSlug = (al: Album) => `${al.imprintSlug}-${seriesName(al.title)}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
+/** Collections that hold several series, each shown as its own stack: World FRSH = one stack per country (Robert, Dec 2026). */
+const SPLIT_BY_SERIES = new Set(["world-frsh"]);
+
 /**
  * Fold the compilations by series. A collection with several albums under one
  * artist (R&B Square, which includes Love in Paris) folds by that artist; the
@@ -37,11 +40,13 @@ function bySeries(albums: Album[]): { albums: Album[]; name?: string }[] {
   for (const al of albums) if (al.artistSlug) perArtist.set(al.artistSlug, (perArtist.get(al.artistSlug) ?? 0) + 1);
   const groups = new Map<string, Album[]>();
   for (const al of albums) {
-    const key = al.artistSlug && perArtist.get(al.artistSlug)! > 1 ? `artist:${al.artistSlug}` : `series:${seriesSlug(al)}`;
+    const byArtist = al.artistSlug && perArtist.get(al.artistSlug)! > 1 && !SPLIT_BY_SERIES.has(al.artistSlug);
+    const key = byArtist ? `artist:${al.artistSlug}` : `series:${seriesSlug(al)}`;
     groups.set(key, [...(groups.get(key) ?? []), al]);
   }
   return [...groups.entries()].map(([key, g]) => {
-    const oneArtist = key.startsWith("artist:") || (g[0].artistSlug && g.every((al) => al.artistSlug === g[0].artistSlug));
+    const oneArtist =
+      key.startsWith("artist:") || (g[0].artistSlug && !SPLIT_BY_SERIES.has(g[0].artistSlug) && g.every((al) => al.artistSlug === g[0].artistSlug));
     return oneArtist ? { albums: g } : { albums: g, name: seriesName(g[0].title) };
   });
 }

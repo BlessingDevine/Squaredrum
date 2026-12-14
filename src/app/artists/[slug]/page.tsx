@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BackLink } from "@/components/back-link";
 import { notFound, redirect } from "next/navigation";
 import { Gallery } from "@/components/gallery";
 import { DownloadsChip, FollowButton } from "@/components/account";
@@ -114,6 +115,9 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[slug]"
         <div className="ahead-dark" />
         <div className="ahead-in wrap">
           <div className="ahead-copy">
+            <nav className="crumbs mono artist-back" aria-label="Back">
+              <BackLink fallback="/artists" onlyFromSite />
+            </nav>
             <h1 className="display">{a.name}</h1>
             <div className="phead-meta">
               <PlayButton items={all} label="Play all" />
@@ -222,6 +226,9 @@ function MiniSite({ a, c, media, albums, all, lyrics }: MiniProps) {
         </picture>
         {canvas && <ArtistCanvas slug={a.slug} src={canvas} />}
         <div className="mini-hero-copy wrap">
+          <nav className="crumbs mono artist-back" aria-label="Back">
+            <BackLink fallback="/artists" onlyFromSite />
+          </nav>
           <h1 className="display">{a.name}</h1>
           <div className="phead-meta">
             <PlayButton items={all} label="Play all" />

@@ -43,13 +43,17 @@ export default async function AppPage() {
             with you.
           </>
         }
-        lede="GoSquare is the free music app from SQUAREDRUM, out now on the App Store for iPhone and on Google Play for Android. Everything is playing here on squaredrum.com too."
+        lede="GoSquare is the free music app from SQUAREDRUM, out now on the App Store for iPhone and on Google Play for Android. On a computer, listen right here on squaredrum.com with the same account, likes and playlists."
         collage={SHOTS.map(([n]) => `/gosquare/${n}-800.jpg`)}
       >
         {/* The QR cards are the store links: tap one on a phone, scan it from a computer. */}
         <div className="phead-meta">
           <AppStoreQR />
           <GooglePlayQR />
+          {/* gosquare.app forwards here, so this is how a computer user finds the browser version. */}
+          <a className="btn btn-ink" href="/releases">
+            Listen in your browser &rarr;
+          </a>
         </div>
       </PageHead>
 

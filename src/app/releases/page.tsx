@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ReleaseSearch, Shelf } from "@/components/release-browser";
+import type { ReactNode } from "react";
+import { ReleaseStore, type StoreEntry } from "@/components/release-store";
 import { ArtistStackCard, PageHead, ReleaseCard } from "@/components/sections";
 import { type Album, getCatalog, sized } from "@/lib/catalog";
 import { seededShuffle } from "@/lib/seeded";
@@ -8,22 +8,20 @@ import { DrumrollForm } from "@/components/forms";
 
 export const metadata: Metadata = { title: "Releases", description: "Every Squaredrum album and collection, across eighteen imprints." };
 
-const NEW_SHELF = 14;
 const newestFirst = (a: Album, b: Album) => b.released.localeCompare(a.released) || b.arrived.localeCompare(a.arrived) || a.title.localeCompare(b.title, undefined, { numeric: true });
-
-/** Fold a shelf's albums (newest first) by artist: one group per artist, in the order of their newest album. */
-function byArtist(albums: Album[]): Album[][] {
-  const groups = new Map<string, Album[]>();
-  for (const al of albums) {
-    const key = al.artistSlug ?? `album:${al.slug}`; // label-credited compilations have no artist page to fold into
-    groups.set(key, [...(groups.get(key) ?? []), al]);
-  }
-  return [...groups.values()];
-}
 
 /** A compilation's series name: "Dance Square Vol 2" → "Dance Square", "Easy Sunday II" → "Easy Sunday". */
 function seriesName(title: string) {
   return title.replace(/\s+(vol\.?\s*)?([ivx]+|\d+)$/i, "").trim();
+}
+/** A volume's number from its title: "UK FRSH Vol IV" → 4, "Dance Square Vol 2" → 2, no number → 0. */
+function volNum(title: string) {
+  const m = title.match(/\s(?:vol\.?\s*)?([ivx]+|\d+)$/i);
+  if (!m) return 0;
+  if (/^\d+$/.test(m[1])) return Number(m[1]);
+  const v: Record<string, number> = { i: 1, v: 5, x: 10 };
+  const d = m[1].toLowerCase().split("").map((ch) => v[ch]);
+  return d.reduce((n, x, i) => n + (x < (d[i + 1] ?? 0) ? -x : x), 0);
 }
 const seriesSlug = (al: Album) => `${al.imprintSlug}-${seriesName(al.title)}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
@@ -59,124 +57,65 @@ function headerCovers(albums: Album[]) {
 }
 
 export default async function Releases({ searchParams }: PageProps<"/releases">) {
-  const { imprint, kind, view } = await searchParams;
+  const sp = await searchParams;
+  const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const c = await getCatalog();
   const all = c.albums.filter((a) => a.cover).sort(newestFirst);
-  const active = typeof imprint === "string" ? c.imprintBySlug.get(imprint) : undefined;
-  const compilations = kind === "compilations";
-  const everything = view === "all";
-  const filtered = !!active || compilations || everything;
-  const shown = active ? all.filter((a) => a.imprintSlug === active.slug) : compilations ? all.filter((a) => a.compilation) : all;
   const imprints = c.imprints.filter((i) => all.some((a) => a.imprintSlug === i.slug));
 
-  // Shelves: what's new (album by album), then each label's own artist albums folded by artist (labels with the
-  // newest work first), then the compilations folded by series. "See all" and search show every album.
-  const fresh = all.filter((a) => a.released.startsWith("2026")).slice(0, NEW_SHELF);
-  const labelShelves = imprints
-    .map((i) => ({ imprint: i, albums: all.filter((a) => a.imprintSlug === i.slug && !a.compilation), total: all.filter((a) => a.imprintSlug === i.slug).length }))
-    .filter((s) => s.albums.length > 0)
-    .sort((x, y) => newestFirst(x.albums[0], y.albums[0]));
-  const comps = all.filter((a) => a.compilation);
-  // A label's page or Compilations folds series and artists into stacks too (newest group first);
-  // "See all" and search still list every album on its own.
-  const stackedGroups =
-    active || compilations
-      ? [...byArtist(shown.filter((a) => !a.compilation)).map((g) => ({ albums: g, name: undefined as string | undefined })), ...bySeries(shown.filter((a) => a.compilation))].sort((x, y) =>
-          newestFirst(x.albums[0], y.albums[0]),
-        )
-      : [];
+  // One entry per artist album, and one per compilation series (its volumes in a menu), newest first.
+  const groups = [...all.filter((a) => !a.compilation).map((al) => ({ albums: [al], name: undefined as string | undefined })), ...bySeries(all.filter((a) => a.compilation))].sort((x, y) =>
+    newestFirst(x.albums[0], y.albums[0]),
+  );
+  const entries: StoreEntry[] = [];
+  const grid: Record<string, ReactNode> = {};
+  groups.forEach((g, rank) => {
+    const vols = g.albums.length > 1 ? [...g.albums].sort((a, b) => volNum(a.title) - volNum(b.title) || a.title.localeCompare(b.title, undefined, { numeric: true })) : g.albums;
+    const first = vols[0];
+    const imp = first.imprintSlug ? c.imprintBySlug.get(first.imprintSlug) : undefined;
+    const key = first.slug;
+    entries.push({
+      key,
+      title: g.albums.length > 1 ? (g.name ?? first.artist) : first.title,
+      artist: first.artist,
+      artistHref: first.artistSlug && c.artistBySlug.has(first.artistSlug) ? `/artists/${first.artistSlug}` : null,
+      slug: first.slug,
+      cover: sized(first.cover, 300),
+      genre: imp?.genre ?? "",
+      imprintSlug: first.imprintSlug,
+      imprintName: imp?.name ?? null,
+      compilation: first.compilation,
+      year: g.albums.map((a) => a.released.slice(0, 4)).sort().at(-1)!,
+      songs: g.albums.reduce((n, a) => n + a.songIds.length, 0),
+      rank,
+      added: g.albums.map((a) => a.added).sort().at(-1)!,
+      volumes: g.albums.length > 1 ? vols.map((a) => ({ slug: a.slug, title: a.title, songs: a.songIds.length })) : [],
+    });
+    grid[key] = g.albums.length > 1 ? <ArtistStackCard albums={g.albums} c={c} name={g.name} /> : <ReleaseCard album={first} c={c} />;
+  });
 
-  const collage = headerCovers(shown);
-  const title = active ? active.name : compilations ? "Compilations." : "Releases.";
-  const lede = active
-    ? `${shown.length} albums and collections from ${active.name}, newest first.`
-    : compilations
-      ? `${shown.length} compilations from across our labels, newest first.`
-      : `${all.length} albums and collections across ${imprints.length} imprints. Tap any cover to listen.`;
+  const genres = imprints.map((i) => ({ value: i.slug, genre: i.genre, label: i.name })).sort((a, b) => a.genre.localeCompare(b.genre));
+  const genreOf = (v: string) => (imprints.some((i) => i.slug === v) ? v : "");
+  const initial = {
+    genre: genreOf(one("imprint")) || genreOf(one("genre")),
+    format: one("kind") === "compilations" ? "compilations" : ["albums", "compilations"].includes(one("format")) ? one("format") : "all",
+    sort: ["az", "artist"].includes(one("sort")) ? one("sort") : "newest",
+    view: one("view") === "grid" ? "grid" : "list",
+    fresh: one("new") === "1",
+    q: one("q").slice(0, 100),
+  };
 
   return (
     <main>
       <PageHead
         eyebrow="Discography"
-        title={title}
-        lede={lede}
-        crumbs={filtered ? [{ href: "/releases", label: "Releases" }] : undefined}
-        collage={collage}
+        title="Releases."
+        lede={`${all.length} albums and collections across ${imprints.length} imprints. Pick a genre, press play.`}
+        collage={headerCovers(all)}
       />
       <section className="sec wrap rel-top">
-        <div className="artist-tools">
-          <ReleaseSearch />
-        </div>
-        <nav className="filters" aria-label="Filter releases">
-          <Link className={`chip${active || compilations ? "" : " on"}`} href="/releases">
-            All
-          </Link>
-          <Link className={`chip${compilations ? " on" : ""}`} href="/releases?kind=compilations">
-            Compilations
-          </Link>
-          {imprints.map((i) => (
-            <Link key={i.slug} className={`chip${active?.slug === i.slug ? " on" : ""}`} href={`/releases?imprint=${i.slug}`}>
-              {i.name}
-            </Link>
-          ))}
-        </nav>
-      </section>
-
-      {!filtered && (
-        <div className="shelves">
-          {fresh.length > 0 && (
-            <Shelf title="New releases" href="/releases?view=all" count={all.length}>
-              {fresh.map((al) => (
-                <ReleaseCard key={al.slug} album={al} c={c} />
-              ))}
-            </Shelf>
-          )}
-          {labelShelves.map((s) => (
-            <Shelf key={s.imprint.slug} title={s.imprint.name} href={`/releases?imprint=${s.imprint.slug}`} count={s.total} sameLabel>
-              {byArtist(s.albums).map((g) =>
-                g.length > 1 ? <ArtistStackCard key={g[0].slug} albums={g} c={c} showLabel={false} /> : <ReleaseCard key={g[0].slug} album={g[0]} c={c} />,
-              )}
-            </Shelf>
-          ))}
-          {comps.length > 0 && (
-            <Shelf title="Compilations" href="/releases?kind=compilations" count={comps.length}>
-              {bySeries(comps).map((g) =>
-                g.albums.length > 1 ? (
-                  <ArtistStackCard key={g.albums[0].slug} albums={g.albums} c={c} name={g.name} />
-                ) : (
-                  <ReleaseCard key={g.albums[0].slug} album={g.albums[0]} c={c} />
-                ),
-              )}
-            </Shelf>
-          )}
-        </div>
-      )}
-
-      {stackedGroups.length > 0 && (
-        <div className="shelves">
-          <section className="sec wrap">
-            <div className="grid-albums grid-stacks">
-              {stackedGroups.map((g) =>
-                g.albums.length > 1 ? (
-                  <ArtistStackCard key={g.albums[0].slug} albums={g.albums} c={c} name={g.name} showLabel={!active} />
-                ) : (
-                  <ReleaseCard key={g.albums[0].slug} album={g.albums[0]} c={c} />
-                ),
-              )}
-            </div>
-          </section>
-        </div>
-      )}
-
-      <section className="sec wrap rel-results" hidden={!filtered || stackedGroups.length > 0}>
-        <div className="grid-albums">
-          {shown.map((al) => (
-            <ReleaseCard key={al.slug} album={al} c={c} />
-          ))}
-        </div>
-        <p className="artist-none mono" hidden>
-          No releases match that search.
-        </p>
+        {/* eslint-disable-next-line react-hooks/purity -- server render: "new this month" is measured from request time */}
+        <ReleaseStore entries={entries} grid={grid} genres={genres} initial={initial} now={Date.now()} />
       </section>
 
       <section className="sec wrap" style={{ paddingTop: 0 }}>

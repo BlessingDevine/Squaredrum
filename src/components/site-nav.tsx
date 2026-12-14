@@ -18,6 +18,7 @@ const MENU = [
   { href: "/work-with-us", label: "Work with us" },
   { href: "/news", label: "Off the Square" },
   { href: "/contact", label: "Contact" },
+  { href: "/search", label: "Search" },
 ];
 
 /** The black bar at the top of every page, the home page included (since the Swiss poster hero, Dec 2026). */
@@ -85,6 +86,12 @@ export function SiteNav() {
             </Link>
             <Link href="/work-with-us" className="hide-t" aria-current={here("/work-with-us")}>
               Work with us
+            </Link>
+            <Link href="/search" className="topbar-search" aria-label="Search" aria-current={here("/search")}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" />
+              </svg>
             </Link>
             <AccountLink className="acct-nav mono" />
             <button className="menu-btn" onClick={() => setOpen(true)} aria-label="Open menu">

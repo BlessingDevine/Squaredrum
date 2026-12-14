@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { DrumrollForm } from "@/components/forms";
 import { AppStoreQR, GooglePlayQR, PageHead } from "@/components/sections";
+import { getCatalog, songsLabel } from "@/lib/catalog";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "GoSquare — the free music app",
@@ -18,7 +21,7 @@ const SHOTS = [
 ] as const;
 
 const FEATURES = [
-  ["Every album, free", "Over 3,200 songs from our independent labels. Play anything, any time. No ads, no subscription."],
+  ["Every album, free", "Over {songs} songs from our independent labels. Play anything, any time. No ads, no subscription."],
   ["Live radio, all day", "Every Musicsquare Radio channel, from Amapiano to Country. Everyone hears the same song at the same moment."],
   ["Canvas and lyrics", "Songs play with a moving Canvas made for the music, and lyrics that scroll in time. Tap a line to jump to it."],
   ["Your library", "Like songs, follow artists, build playlists. Sign in with just your email, and your library follows you to squaredrum.com."],
@@ -26,7 +29,9 @@ const FEATURES = [
   ["Keeps playing", "Lock your phone or switch apps and the music carries on, with controls on the lock screen."],
 ];
 
-export default function AppPage() {
+export default async function AppPage() {
+  // The song count follows the catalogue ("6,000+" → "Over 6,000 songs").
+  const songs = songsLabel(await getCatalog()).replace(/\+$/, "");
   return (
     <main>
       <PageHead
@@ -72,7 +77,7 @@ export default function AppPage() {
             <div key={t} className="step">
               <span className="mono">0{i + 1}</span>
               <b>{t}</b>
-              <p>{d}</p>
+              <p>{d.replace("{songs}", songs)}</p>
             </div>
           ))}
         </div>

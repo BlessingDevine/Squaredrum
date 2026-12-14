@@ -78,7 +78,8 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
       key,
       title: g.albums.length > 1 ? (g.name ?? first.artist) : first.title,
       artist: first.artist,
-      artistHref: first.artistSlug && c.artistBySlug.has(first.artistSlug) ? `/artists/${first.artistSlug}` : null,
+      // Only real artists link; collections and series (World FRSH, Lounge Square…) are plain text (Robert, Dec 2026).
+      artistHref: first.artistSlug && c.artistBySlug.get(first.artistSlug)?.collection === false ? `/artists/${first.artistSlug}` : null,
       slug: first.slug,
       cover: sized(first.cover, 300),
       genre: imp?.genre ?? "",

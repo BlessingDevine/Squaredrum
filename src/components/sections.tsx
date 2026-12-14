@@ -8,7 +8,6 @@ import { ChannelChips } from "./channel-chips";
 import { CountUp } from "./count-up";
 import { CoverCanvas } from "./cover-canvas";
 import { LevelMeter } from "./level-meter";
-import { type StoreAlbum, StoreCard, StoreStack } from "./record-store";
 import { RotatingStack } from "./rotating-stack";
 import { StackPicker } from "./stack-picker";
 import type { RosterCard } from "./roster-row";
@@ -68,27 +67,10 @@ export function ImprintGrid({ imprints, intro = true }: { imprints: Imprint[]; i
   );
 }
 
-/** An album as the Releases page's record store needs it (components/record-store.tsx). */
-function storeAlbum(al: Album, c: Catalog): StoreAlbum {
-  const imp = al.imprintSlug ? c.imprintBySlug.get(al.imprintSlug) : undefined;
-  return {
-    slug: al.slug,
-    title: al.title,
-    artist: al.artist,
-    artistHref: al.artistSlug && c.artistBySlug.has(al.artistSlug) ? `/artists/${al.artistSlug}` : null,
-    cover: sized(al.cover, 600),
-    label: imp?.name ?? null,
-    year: al.released.slice(0, 4),
-    songs: al.songIds.length,
-    durationMs: al.durationMs,
-  };
-}
-
-/** An album card. `store`: the Releases page's version, with play/pause, the equalizer and the tracklist panel. */
-export function ReleaseCard({ album, c, store = false }: { album: Album; c: Catalog; store?: boolean }) {
+export function ReleaseCard({ album, c }: { album: Album; c: Catalog }) {
   const imp = album.imprintSlug ? c.imprintBySlug.get(album.imprintSlug) : undefined;
-  const inner = (
-    <>
+  return (
+    <Link className="rel" href={`/releases/${album.slug}`}>
       {album.cover ? (
         <TiltCover>
           <img src={sized(album.cover, 600)!} alt={album.title} loading="lazy" />
@@ -100,12 +82,6 @@ export function ReleaseCard({ album, c, store = false }: { album: Album; c: Cata
       <b>{album.title}</b>
       <span>{album.artist}</span>
       {imp && <span className="mono imp-name">{imp.name}</span>}
-    </>
-  );
-  if (store) return <StoreCard album={storeAlbum(album, c)}>{inner}</StoreCard>;
-  return (
-    <Link className="rel" href={`/releases/${album.slug}`}>
-      {inner}
     </Link>
   );
 }
@@ -121,13 +97,10 @@ export function ArtistStackCard({
   c,
   showLabel = true,
   name,
-  store = false,
 }: {
   albums: Album[];
   c: Catalog;
   showLabel?: boolean;
-  /** The Releases page's version: opens the albums in the record store's panel instead of the picker. */
-  store?: boolean;
   /** For a series with no single artist (Dance Square Vol 1 & 2): its name. */
   name?: string;
 }) {
@@ -137,9 +110,13 @@ export function ArtistStackCard({
   const imp = top.imprintSlug ? c.imprintBySlug.get(top.imprintSlug) : undefined;
   const ordered = [top, ...rest];
   const owner = top.artistSlug && c.artistBySlug.get(top.artistSlug);
-  const more = owner && ordered.every((al) => al.artistSlug === owner.slug) ? { href: `/artists/${owner.slug}`, label: `${owner.collection ? "Collection" : "Artist"} page` } : undefined;
-  const inner = (
-    <>
+  return (
+    <StackPicker
+      className="rel rel-stack"
+      href={`/releases/${top.slug}`}
+      title={name ?? top.artist}
+      albums={ordered.map((al) => ({ slug: al.slug, title: al.title, cover: sized(al.cover, 300)!, songs: al.songIds.length }))}
+      more={owner && ordered.every((al) => al.artistSlug === owner.slug) ? { href: `/artists/${owner.slug}`, label: `${owner.collection ? "Collection" : "Artist"} page` } : undefined}>
       <RotatingStack
         alt={name ?? top.artist}
         faces={ordered.map((al) => ({ slug: al.slug, front: sized(al.cover, 600)!, behind: sized(al.cover, 300)!, canvas: al.canvas }))}
@@ -147,19 +124,6 @@ export function ArtistStackCard({
       <b>{name ?? top.artist}</b>
       <span>{albums.length} albums</span>
       {showLabel && imp && <span className="mono imp-name">{imp.name}</span>}
-    </>
-  );
-  if (store) {
-    return <StoreStack collection={{ title: name ?? top.artist, albums: ordered.map((al) => ({ ...storeAlbum(al, c), cover: sized(al.cover, 300) })), more }}>{inner}</StoreStack>;
-  }
-  return (
-    <StackPicker
-      className="rel rel-stack"
-      href={`/releases/${top.slug}`}
-      title={name ?? top.artist}
-      albums={ordered.map((al) => ({ slug: al.slug, title: al.title, cover: sized(al.cover, 300)!, songs: al.songIds.length }))}
-      more={more}>
-      {inner}
     </StackPicker>
   );
 }

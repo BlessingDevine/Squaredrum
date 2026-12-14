@@ -1543,3 +1543,12 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
   .eco-a,.eco-b{padding-top:56px;padding-bottom:56px}
   .fw-room{padding-top:56px;padding-bottom:56px}
 }
+
+/* ── Section backgrounds: gradient B (Robert picked it from samples, 2026-12-13) ─────────────────────────
+   Light sections fade from white to a faint warm grey, with a soft gold glow top right; dark sections and the
+   footer fade from ink to warm charcoal, with the glow top right. A fine grain (baked into the first layer)
+   keeps the fades from banding on phones. Heroes, page heads, the album hero (own cover glow) and the FRSH
+   room keep their own backgrounds. */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sec:not(.dark){background:var(--grain),radial-gradient(110% 80% at 100% 0%,rgba(212,162,76,.12),rgba(212,162,76,0) 60%),linear-gradient(180deg,#ffffff 0%,#eeeae0 100%)}
+.sec.dark:not(.album-hero),footer{background:var(--grain),radial-gradient(90% 70% at 100% 0%,rgba(212,162,76,.15),rgba(212,162,76,0) 60%),linear-gradient(180deg,#0b0b0c 0%,#1b1812 100%)}

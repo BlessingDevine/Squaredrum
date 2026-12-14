@@ -14,7 +14,7 @@ import { usePlayer } from "./player";
  * choices (?genre=&format=&sort=&view=&new=1&q=), so a filtered view can be shared or reloaded.
  */
 
-export type StoreVolume = { slug: string; title: string; songs: number };
+export type StoreVolume = { slug: string; title: string; songs: number; cover: string | null };
 export type StoreEntry = {
   key: string;
   title: string;
@@ -281,11 +281,14 @@ function VolumeItem({ v }: { v: StoreVolume }) {
   const { here, playing } = useHere([v.slug]);
   return (
     <li className={here ? "is-here" : undefined}>
+      <Link href={albumHref(v.slug)} className="rs-vol-cover" tabIndex={-1} aria-hidden="true">
+        {v.cover && <img src={v.cover} alt="" loading="lazy" />}
+        {here && <Equalizer playing={playing} />}
+      </Link>
       <Link href={albumHref(v.slug)}>
         <b>{v.title}</b>
         <span className="mono">{v.songs} songs</span>
       </Link>
-      {here && <Equalizer playing={playing} />}
       <PlayButton slug={v.slug} slugs={[v.slug]} title={v.title} small />
     </li>
   );

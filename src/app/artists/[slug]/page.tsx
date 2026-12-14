@@ -114,10 +114,6 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[slug]"
         <div className="ahead-dark" />
         <div className="ahead-in wrap">
           <div className="ahead-copy">
-            <nav className="crumbs mono" aria-label="Breadcrumb">
-              <Link href="/artists">Artists</Link> /
-            </nav>
-            <div className="eyebrow mono imp-line">{[imp?.name, a.genre].filter(Boolean).join(" · ")}</div>
             <h1 className="display">{a.name}</h1>
             <div className="phead-meta">
               <PlayButton items={all} label="Play all" />
@@ -226,10 +222,6 @@ function MiniSite({ a, c, media, albums, all, lyrics }: MiniProps) {
         </picture>
         {canvas && <ArtistCanvas slug={a.slug} src={canvas} />}
         <div className="mini-hero-copy wrap">
-          <nav className="crumbs mono" aria-label="Breadcrumb">
-            <Link href="/artists">Artists</Link> /
-          </nav>
-          <div className="eyebrow mono">{[imp?.name, a.genre].filter(Boolean).join(" · ")}</div>
           <h1 className="display">{a.name}</h1>
           <div className="phead-meta">
             <PlayButton items={all} label="Play all" />

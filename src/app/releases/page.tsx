@@ -89,7 +89,7 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
       songs: g.albums.reduce((n, a) => n + a.songIds.length, 0),
       rank,
       added: g.albums.map((a) => a.added).sort().at(-1)!,
-      volumes: g.albums.length > 1 ? vols.map((a) => ({ slug: a.slug, title: a.title, songs: a.songIds.length })) : [],
+      volumes: g.albums.length > 1 ? vols.map((a) => ({ slug: a.slug, title: a.title, songs: a.songIds.length, cover: sized(a.cover, 300) })) : [],
     });
     grid[key] = g.albums.length > 1 ? <ArtistStackCard albums={g.albums} c={c} name={g.name} /> : <ReleaseCard album={first} c={c} />;
   });

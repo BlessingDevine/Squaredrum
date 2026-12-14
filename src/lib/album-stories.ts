@@ -240,6 +240,8 @@ export const RELEASE_LINES: Record<string, string> = {
     "World FRSH lands in Dakar. New Senegalese voices on mbalax, sung in Wolof and French over sabar drums and talking guitar, from \"Ba Léeg\" to \"Step By Step\", thirty-nine songs for the dance circle.",
   "senegal-frsh-vol-ii-world-frsh":
     "Volume II heads north to Saint-Louis. Mbalax that leans into Afrobeats and afro-zouk, in Wolof and French, from \"Move Like Water\" to \"Jëf Jëf\", thirty-eight songs of Senegal now.",
+  "senegal-frsh-vol-iii-world-frsh":
+    "Volume III goes south to Ziguinchor. Galsen rap, Dakar drill, amapiano, afro-zouk and sabar, sung in Wolof, from \"Xoolleen Ma\" to \"Ba Ci Suba\", forty songs of Senegal's young sound.",
   "japan-frsh-vol-i-world-frsh":
     "World FRSH lands in Tokyo. New Japanese pop voices, big-hearted and a little reckless, chasing a smile across the city and refusing to say goodbye, from \"Ikiru Akashi\" to \"Meguriatta Kiseki\", forty songs of first love and second chances.",
   "japan-frsh-vol-ii-world-frsh":

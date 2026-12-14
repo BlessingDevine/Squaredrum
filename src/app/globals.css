@@ -1437,6 +1437,14 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
   .home-releases .rel-grid::-webkit-scrollbar{display:none}
   .home-releases .rel-grid .rel{flex:0 0 68vw;max-width:300px;scroll-snap-align:start;animation:none}
 }
+/* /artists "The collections" on phones: the same swipe carousel instead of one collection per row (54 rows
+   ran ~13,000px). The top padding leaves room for the covers stacked behind, which peek up and right. */
+@media (max-width:760px){
+  #collections .grid-collections{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin:0 calc(-1 * var(--gutter));padding:16px var(--gutter) 10px;scroll-padding-inline:var(--gutter);-webkit-overflow-scrolling:touch}
+  #collections .grid-collections::-webkit-scrollbar{display:none}
+  #collections .grid-collections .artist{flex:0 0 68vw;max-width:300px;scroll-snap-align:start}
+}
 
 /* ── Home hero: Swiss poster (poster-hero.tsx) ─────────────────────────────────────────────
    White paper, 12-column grid, title set huge, the photo beside a gold block (never covered), artist index at the foot. */

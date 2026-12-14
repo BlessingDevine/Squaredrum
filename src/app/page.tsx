@@ -128,7 +128,7 @@ export default async function Home() {
                     Series.
                   </>
                 ),
-                blurb: `Fresh voices, one genre at a time — ${frsh.reduce((n, s) => n + s.albums.length, 0)} volumes and ${frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Pull a record off the shelf to play it, or tap a brass plate to play a whole series.`,
+                blurb: `Fresh voices, one genre at a time — ${frsh.reduce((n, s) => n + s.albums.length, 0)} volumes and ${frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Pull a record off the shelf to play it, or tap a series name to play the whole series.`,
                 records: frsh.flatMap((s) =>
                   s.albums.map((al, i) => ({
                     slug: al.slug,
@@ -154,7 +154,7 @@ export default async function Home() {
                           Series.
                         </>
                       ),
-                      blurb: `${square.length} collections, ${square.reduce((n, s) => n + s.albums.length, 0)} albums and ${square.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs, from Lounge to Kingston. Pull a record off the shelf to play it, or tap a brass plate to play a whole collection.`,
+                      blurb: `${square.length} collections, ${square.reduce((n, s) => n + s.albums.length, 0)} albums and ${square.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs, from Lounge to Kingston. Pull a record off the shelf to play it, or tap a collection name to play the whole collection.`,
                       records: square.flatMap((s) =>
                         s.albums.map((al, i) => ({
                           slug: al.slug,

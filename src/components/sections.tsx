@@ -168,7 +168,7 @@ export function Ecosystem({ channelNames }: { channelNames: string[] }) {
             on air.
           </h3>
           <p style={{ marginTop: 18 }}>
-            One channel per imprint, crossfaded and never-ending. Everyone hears the same song at the same moment — tune in from anywhere.
+            One channel per genre, crossfaded and never-ending. Everyone hears the same song at the same moment — tune in from anywhere.
           </p>
         </div>
         <ChannelChips names={channelNames} />

@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { type Slide, useShow } from "./poster-hero";
 import { usePlayer, useProgress } from "./player";
 import { heroSrcSet } from "@/lib/hero-photos";
+import "./stage-hero.css";
 
 /**
  * "Stage" hero sample (Dec 2026, after a reference Robert liked): dark stage, the title set huge in Anton with
@@ -131,7 +132,7 @@ function Wave({ id, active }: { id: string; active: boolean }) {
       <span>{clock(active ? time : 0)}</span>
       <div className="sg-bars" onClick={seek} role="presentation">
         {bars.map((b, k) => (
-          <i key={k} className={k / bars.length < pct ? "on" : ""} style={{ height: `${b * 100}%` }} />
+          <i key={k} className={k / bars.length < pct ? "on" : ""} style={{ height: `${Math.round(b * 1000) / 10}%` }} />
         ))}
       </div>
       <span>{active && duration ? clock(duration) : "--:--"}</span>

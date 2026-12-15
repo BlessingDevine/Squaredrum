@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PosterHero } from "@/components/poster-hero";
+import { StageHero } from "@/components/stage-hero";
 import { heroSlides } from "@/lib/hero-slides";
 import { RELEASE_LINES, storyFor, storyOpening } from "@/lib/album-stories";
 import { OnAirDeck } from "@/components/on-air";
@@ -20,7 +20,7 @@ export const revalidate = 60;
 export default async function Home() {
   const [c, { at, channels: onAir }] = await Promise.all([getCatalog(), getOnAirSnapshot()]);
 
-  const slides = heroSlides(c);
+  const slides = heroSlides(c, { all: true });
 
   // New releases: every album with a cover, newest first, by the day it reached the catalogue (or its set
   // release date). Automatic, so each new release shows up on its own (Robert, Nov 2026: no hand-picked list).
@@ -51,7 +51,7 @@ export default async function Home() {
 
   return (
     <main>
-      <PosterHero slides={slides} />
+      <StageHero slides={slides} />
 
       <div className="ticker mono" aria-hidden="true">
         <div className="ticker-track">

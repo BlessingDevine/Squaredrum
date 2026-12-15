@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { StageHero } from "@/components/stage-hero";
 import { getCatalog } from "@/lib/catalog";
 import { heroSlides } from "@/lib/hero-slides";
-import "./hero-stage.css";
 
 /** Sample for Robert (Dec 2026): the "stage" hero after his reference. Private: not linked, not indexed. */
 export const revalidate = 60;

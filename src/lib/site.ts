@@ -19,7 +19,7 @@ export const IMPRINTS: ImprintInfo[] = [
   { slug: "redwood-records", name: "Redwood Records", genre: "Country", blurb: "Country stories with dust on their boots." },
   { slug: "riot-temple", name: "Riot Temple", genre: "Rock", blurb: "Loud guitars, raw voices — rock with nothing to prove." },
   { slug: "sembora", name: "Sembora", genre: "Zouk · Kompa · Kizomba", blurb: "Zouk, kompa and kizomba for close dancing." },
-  { slug: "serenity-soundz", name: "Serenity Soundz", genre: "Healing Music", blurb: "Healing music for rest, focus and calm." },
+  { slug: "serenity-soundz", name: "Serenity Soundz", genre: "Healing Music · Jazz", blurb: "Healing music and jazz for rest, focus and calm." },
   { slug: "sol-de-oro-music", name: "Sol de Oro Music", genre: "Latin Pop", blurb: "Golden Latin pop with a romantic streak." },
   { slug: "sunflag-africa", name: "Sunflag Africa", genre: "Afrobeats", blurb: "Afrobeats from Lagos to Kinshasa and back." },
   { slug: "velvet-noir-records", name: "Velvet Noir Records", genre: "R&B · Soul", blurb: "Smooth R&B and soul, after dark." },

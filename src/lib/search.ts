@@ -115,6 +115,7 @@ export const LABEL_GENRES: Record<string, string[]> = {
   "island-fyah-ent": ["Dancehall", "Reggae"],
   "piano-nation": ["Amapiano", "Afro House"],
   sembora: ["Zouk", "Kompa", "Kizomba", "Afro-Caribbean"],
+  "serenity-soundz": ["Healing Music", "Jazz"],
   "velvet-noir-records": ["R&B", "Soul"],
   "waivy-records": ["EDM", "House"],
 };

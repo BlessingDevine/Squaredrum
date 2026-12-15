@@ -196,6 +196,10 @@ export function storyOpening(story: string, max = 230): string {
 export const RELEASE_LINES: Record<string, string> = {
   "pop-frsh-ladies-edition-vol-i-pop-frsh":
     "Pop FRSH starts with the ladies. Sunshine, butterflies and a few bad choices, walked off in their own heels, from \"Come Runnin' Back\" to \"Good Comes Tragic\", thirty-five songs made to pop.",
+  "pop-frsh-ladies-edition-vol-ii-pop-frsh":
+    "Volume II brings receipts. Left on read, delulu and unbothered, the ladies keep the proof and the punchlines, from \"Screenshots\" to \"Weather Girl\", thirty-nine songs with a wink.",
+  "pop-frsh-ladies-edition-vol-iii-pop-frsh":
+    "Volume III is a night out with the group chat. Bridesmaid duty, bottomless brunch and a cheeky thirst trap, from \"Cardio\" to \"Lunch Break\", forty songs that never stay in.",
   "r-and-b-unlckd":
     "R&B with the door left open. Men and women take turns at the mic, eighty-eight songs to match your mood, from \"Tell Me Why\" to \"Hold Ya Tight\", with \"Too Sassy\" and \"My Weakest Subject\" on the way.",
   "r-and-b-frsh-ladies-edition-vol-i-r-and-b-frsh":

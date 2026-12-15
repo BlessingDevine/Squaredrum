@@ -280,6 +280,8 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume II belongs to the dance floor and the late-night call. Whine up, lose control and come through when they're calling: forty songs of heat, from \"Waste My Time\" to \"The Whole Thing\".",
   "dancehall-frsh-vol-iii-dancehall-frsh":
     "Volume III is the boldest of the three, all curves and confidence. It rides it like a pro from the first song and doesn't slow down until somebody deserves a trophy.",
+  "dibango-memories-blaq-habitat":
+    "Blaq Habitat's debut is a day in the bush told on trumpet, drums and guitar. From \"Hornbill Answer\" at first light to \"Owl Hour\" after dark, thirty Afro Jazz tunes with one quick trip into town for \"City Habitat\".",
   "matchbook-waltz-temba-marisol":
     "Temba Marisol's second album takes her nylon-string guitar out to the porch and lets the afternoon go slow. Waltzes, bossa and quiet shuffles like \"Lemonade Hour\", \"Tea Gone Cold\" and \"Late Ferry\", played by quiet hands with nowhere to be.",
   "soothing-piano-i-soothing-piano":

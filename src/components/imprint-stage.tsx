@@ -18,7 +18,10 @@ export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
   // Start on a random imprint once in the browser (the server always renders the first, so nothing mismatches).
-  useEffect(() => setI(Math.floor(Math.random() * n)), [n]);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setI(Math.floor(Math.random() * n)));
+    return () => cancelAnimationFrame(id);
+  }, [n]);
   useEffect(() => {
     if (hold || n < 2) return;
     const t = setTimeout(() => setI((x) => (x + 1) % n), 6000);

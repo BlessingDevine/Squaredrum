@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { ArtistTools } from "@/components/artist-tools";
 import { CollectionGrid, RosterRow } from "@/components/roster-row";
-import { PageHead, SectionHead, rosterCard } from "@/components/sections";
+import { SectionHead, rosterCard } from "@/components/sections";
+import { ArtistStage, type StageArtist } from "@/components/artist-stage";
+import { HERO_PHOTOS } from "@/lib/hero-photos";
 import { getCatalog, sized } from "@/lib/catalog";
 import { img } from "@/lib/img";
 import { MOODS } from "@/lib/moods";
@@ -15,7 +17,6 @@ export default async function Artists() {
   const c = await getCatalog();
   // Real artists first; the house collections (Country Square, Lofi Square…) get their own section.
   const extras = new Map(c.voices.map((a) => [a.slug, rosterExtras(a, c)]));
-  const cards = c.voices.flatMap((a) => rosterCard(a, c) ?? []);
   // A collection with several albums stacks its other covers behind the lead one.
   const collections = c.collections.flatMap((a) => {
     const card = rosterCard(a, c);
@@ -48,23 +49,23 @@ export default async function Artists() {
     const start = extras.get(a.slug)!.start;
     return start ? [{ slug: a.slug, start }] : [];
   });
+  // The hero's photo strips: real artists with a large hero photo, through Next's resizer.
+  const heroUrl = (slug: string, w: number) => `/_next/image?url=${encodeURIComponent(`/roster/hero/${slug}.jpg`)}&w=${w}&q=85`;
+  const stage: StageArtist[] = c.voices
+    .filter((a) => HERO_PHOTOS.has(a.slug))
+    .map((a) => ({
+      slug: a.slug,
+      name: a.name,
+      genre: a.genre ?? (a.imprintSlug ? (c.imprintBySlug.get(a.imprintSlug)?.genre ?? "") : ""),
+      photo: heroUrl(a.slug, 1200),
+      srcSet: [640, 828, 1200].map((w) => `${heroUrl(a.slug, w)} ${w}w`).join(", "),
+    }));
   return (
     <main>
-      <PageHead
-        eyebrow="The roster"
-        title={
-          <>
-            Voices of
-            <br />
-            the house.
-          </>
-        }
-        collage={cards.filter((a) => a.isPortrait).slice(0, 3).map((a) => a.image)}
-        lede={`${c.voices.length} artists across ${c.imprints.length} imprints — from R&B and Afrobeats to rock, country and healing music.`}
-      />
+      <ArtistStage artists={stage} />
       {/* The roster as a curved wall: one artist at a time comes forward to the front with a line in their own
           words, then the next (Robert, Dec 2026). Every name sits under it; the search and moods narrow both. */}
-      <section className="artists-wall" aria-label="All artists">
+      <section className="artists-wall" id="all-artists" aria-label="All artists">
         <div className="wrap">
           <ArtistTools hasCollections={collections.length > 0} moods={MOODS} surprise={surprise} />
         </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { type Slide, useShow } from "./poster-hero";
 import { usePlayer, useProgress } from "./player";
+import { heroSrcSet } from "@/lib/hero-photos";
 
 /**
  * "Stage" hero sample (Dec 2026, after a reference Robert liked): dark stage, the title set huge in Anton with
@@ -22,8 +23,8 @@ export function StageHero({ slides }: { slides: Slide[] }) {
   return (
     <header className={`sg${h.on ? " is-playing" : ""}`}>
       <div className="sg-photo" aria-hidden="true">
-        {h.last !== null && h.last !== i && slides[h.last] && <img className="sg-under" src={slides[h.last].portrait} alt="" />}
-        <img key={i} className="sg-in" src={s.portrait} alt="" fetchPriority="high" />
+        {h.last !== null && h.last !== i && slides[h.last] && <HeroImg slide={slides[h.last]} className="sg-under" />}
+        <HeroImg key={i} slide={s} className="sg-in" priority />
       </div>
 
       <div className="sg-main">
@@ -86,6 +87,22 @@ export function StageHero({ slides }: { slides: Slide[] }) {
         </div>
       </div>
     </header>
+  );
+}
+
+/** The artist photo at full quality: the large hero copy where one exists (the browser picks 828/1200/1920px). */
+function HeroImg({ slide, className, priority }: { slide: Slide; className: string; priority?: boolean }) {
+  const { src, srcSet } = heroSrcSet(slide.slug ?? "", slide.portrait);
+  return (
+    <img
+      className={className}
+      src={src}
+      srcSet={srcSet}
+      sizes="(max-width: 760px) 100vw, 58vw"
+      alt=""
+      decoding="async"
+      fetchPriority={priority ? "high" : undefined}
+    />
   );
 }
 

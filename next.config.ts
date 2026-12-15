@@ -11,6 +11,8 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // 85 is for the full-height hero photos (lib/hero-photos.ts); everything else stays at the default 75.
+  images: { qualities: [75, 85] },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },

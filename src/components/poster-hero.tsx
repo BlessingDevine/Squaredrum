@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type PlayItem, usePlayer, useProgress } from "./player";
 
 export type Slide = {
+  slug?: string;
   name: string;
   line: string;
   portrait: string;

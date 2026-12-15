@@ -19,6 +19,7 @@ export function heroSlides(c: Catalog): Slide[] {
     if (!al) return [];
     return [
       {
+        slug: a.slug,
         name: a.name,
         line: [a.imprintName, a.genre].filter(Boolean).join(" · "),
         portrait: img(a.portrait!, 1080),

@@ -59,7 +59,6 @@ export function StageHero({ slides }: { slides: Slide[] }) {
         </div>
 
         <div className="sg-feature">
-          <small>Featured artist</small>
           {s.items[0]?.artistHref ? <Link href={s.items[0].artistHref}>{s.name}</Link> : <span>{s.name}</span>}
           <em>{s.line}</em>
         </div>

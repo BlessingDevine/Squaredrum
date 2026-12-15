@@ -26,21 +26,27 @@
 .rx-nav button:hover{border-color:var(--rx-paper)}
 .rx-count{margin-left:10px;font:400 11px var(--mono);letter-spacing:.12em;color:var(--rx-gold)}
 
-/* The CD: case and disc turned together; the disc slides out of the case's right side. */
-.rx-case{position:relative;display:block;justify-self:start;width:min(calc(100% - clamp(110px,14vw,220px)),clamp(260px,34vw,540px),60vh);aspect-ratio:1;margin-right:clamp(110px,14vw,220px);transform:rotate(4deg)}
-.rx-front{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:4px;background:#1c1718;box-shadow:0 34px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14);animation:rx-in .6s cubic-bezier(.2,.7,.2,1) both}
-.rx-front img{display:block;width:100%;height:100%;object-fit:cover}
-/* Hinge spine on the left and a sheen across the plastic. */
-.rx-spine{position:absolute;inset:0 auto 0 0;width:6.5%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.22) 0 2px,rgba(0,0,0,.35) 2px 5px),linear-gradient(90deg,#141414,#2b2b2b);box-shadow:1px 0 0 rgba(255,255,255,.25)}
-.rx-front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 28%,transparent 62%,rgba(255,255,255,.07) 80%,transparent);pointer-events:none}
-.rx-disc{position:absolute;z-index:1;top:4%;bottom:4%;right:3%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,#0b0809 0 6.5%,rgba(255,255,255,.85) 6.5% 7.5%,#c9ccd2 7.5% 15%,transparent 15%),
-    conic-gradient(from 20deg,#d9dce1,#f5f6f8 10%,#b8c4d6 18%,#e8d9ee 26%,#cfd3d9 36%,#f7f7f9 48%,#c3cfdf 60%,#eadfd0 70%,#d2d5db 82%,#f4f5f7 92%,#d9dce1);
-  box-shadow:0 24px 50px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.6),inset 0 0 0 5px rgba(160,165,175,.35);
-  transition:right .45s cubic-bezier(.2,.7,.2,1);animation:rx-disc .9s cubic-bezier(.2,.7,.2,1) .25s both;right:-34%}
-.rx-case:hover .rx-disc{right:-40%}
+/* The CD (after the reference): a jewel case — silver ridged edge, ribbed black hinge spine with a highlight line,
+   the cover beside the spine, glare on the plastic — and an iridescent disc that slides out of its right side.
+   Case and disc turn together; the case is always solid, so the disc is only seen once it is out. */
+.rx-case{position:relative;display:block;justify-self:center;width:min(100%,clamp(300px,44vw,720px),78vh);aspect-ratio:1.23;transform:rotate(6deg);filter:drop-shadow(4px 22px 22px rgba(0,0,0,.6))}
+.rx-front{position:absolute;z-index:2;inset:0 12.2% 0 0;overflow:hidden;border:3px ridge #d3d3d3;border-radius:5px;
+  background:repeating-linear-gradient(90deg,#131313,#464646 1px,#000 3px);box-shadow:4px 5px 5px rgba(0,0,0,.73),0 4px 0 #777;animation:rx-in .6s cubic-bezier(.2,.7,.2,1) both}
+.rx-front img{position:absolute;top:0;bottom:0;left:7.4%;right:0;width:auto;height:100%;object-fit:cover;background:#1c1718}
+/* Hinge highlight where the spine meets the cover. */
+.rx-spine{position:absolute;z-index:1;top:0;bottom:0;left:6.6%;width:1%;background:rgba(221,221,221,.33)}
+.rx-front::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.13),transparent 22%,transparent 66%,rgba(255,255,255,.13) 68%,transparent 80%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 0 9px rgba(0,0,0,.6)}
+.rx-disc{position:absolute;z-index:1;top:2%;bottom:2%;right:0;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.6);
+  background:radial-gradient(circle,transparent 0 7%,rgba(255,255,255,.75) 7% 7.6%,rgba(200,205,215,.55) 7.6% 16%,rgba(255,255,255,.5) 16% 16.6%,transparent 16.6%),
+    repeating-radial-gradient(closest-side,transparent 0,transparent 94%,rgba(255,255,255,.88) 94.2%,rgba(255,255,255,.21) 95%,rgba(17,17,17,.53) 96%,rgba(255,255,255,.53) 97%,rgba(0,0,0,.13) 99%,#fff),
+    conic-gradient(#aaa,#eee 25deg,#8c99be 40deg,#b4fff5 53deg,#fceaa5 61deg,#ffb092 67deg,#b49bc5 71deg,#737688 79deg,#e9ebef 99deg,#999392 121deg,#fff 139deg,#cfdffd 150deg,#888 188deg,#aaa);
+  -webkit-mask:radial-gradient(circle,transparent 0 6.5%,#000 6.6%);mask:radial-gradient(circle,transparent 0 6.5%,#000 6.6%);
+  box-shadow:0 2px 1px #666;transition:right .45s cubic-bezier(.2,.7,.2,1);animation:rx-disc .9s cubic-bezier(.2,.7,.2,1) .25s both}
+.rx-case:hover .rx-disc{right:-7%}
 @keyframes rx-in{from{transform:scale(.97)}}
-@keyframes rx-disc{from{right:3%}}
+@keyframes rx-disc{from{right:14%}}
 @media (prefers-reduced-motion:reduce){.rx-copy,.rx-front,.rx-disc{animation:none}}
 
 /* The store below on the dark page. */
@@ -56,7 +62,7 @@
 
 @media (max-width:860px){
   .rx-stage{grid-template-columns:1fr;min-height:0;gap:28px}
-  .rx-case{order:-1;width:min(60vw,340px);margin:6px auto 0 8px}
+  .rx-case{order:-1;justify-self:start;width:min(86vw,460px);margin:10px 0 0 6px}
   .rx-title{font-size:clamp(48px,14vw,84px)}
   .rx-title.rx-long{font-size:clamp(40px,11vw,68px)}
 }

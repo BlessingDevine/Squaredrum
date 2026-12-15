@@ -12,14 +12,15 @@
 
 /* The record: the cover as a slightly turned sleeve, the disc sliding out to the right behind it. */
 .is-deck{display:flex;flex-direction:column;gap:clamp(16px,2.5vh,26px);min-width:0}
-.is-record{position:relative;display:block;width:min(calc(100% - clamp(150px,19vw,300px)),clamp(260px,31vw,480px),56vh);aspect-ratio:1;margin-right:clamp(150px,19vw,300px)}
-.is-sleeve{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:3px;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);animation:is-in .7s cubic-bezier(.2,.7,.2,1) both}
+.is-record{position:relative;display:block;width:min(calc(100% - clamp(150px,19vw,300px)),clamp(260px,31vw,480px),56vh);aspect-ratio:1;margin-right:clamp(150px,19vw,300px);transform:rotate(-4deg)}
+.is-sleeve{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:3px;background:#1c1718;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);animation:is-in .6s cubic-bezier(.2,.7,.2,1) both}
+.is-sleeve img{display:block;width:100%;height:100%;object-fit:cover}
 .is-blank{background:#1c1718}
-.is-disc{position:absolute;z-index:1;top:3%;bottom:3%;right:-52%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#101012 0 2px,#1d1d20 2px 3px);box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 7px #0c0c0d;display:grid;place-items:center;transition:right .4s cubic-bezier(.2,.7,.2,1);animation:is-disc .9s cubic-bezier(.2,.7,.2,1) both}
+.is-disc{position:absolute;z-index:1;top:3%;bottom:3%;right:-52%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#101012 0 2px,#1d1d20 2px 3px);box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 7px #0c0c0d;display:grid;place-items:center;transition:right .4s cubic-bezier(.2,.7,.2,1);animation:is-disc .9s cubic-bezier(.2,.7,.2,1) .25s both}
 .is-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 8%,rgba(255,255,255,.13) 12%,transparent 18% 50%,rgba(255,255,255,.1) 58%,transparent 64%)}
 .is-disc img{position:relative;z-index:1;width:36%;aspect-ratio:1;padding:9%;border-radius:50%;background:var(--is-gold);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
 .is-record:hover .is-disc{right:-58%}
-@keyframes is-in{from{opacity:0;transform:rotate(-7deg) translateY(10px)}}
+@keyframes is-in{from{transform:scale(.97)}}
 @keyframes is-disc{from{right:0}}
 .is-record .is-disc img{transition:transform .8s}
 .is-record:hover .is-disc img{transform:rotate(90deg)}
@@ -71,7 +72,7 @@
 @media (max-width:860px){
   .is-stage{grid-template-columns:1fr;min-height:0}
   .is-deck{order:-1}
-  .is-record{width:min(66vw,380px);margin:0 auto 0 0}
+  .is-record{width:min(62vw,360px);margin:8px auto 0 8px}
   .is-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:520px){

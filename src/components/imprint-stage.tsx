@@ -47,7 +47,10 @@ export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
           <span key={`d${i}`} className="is-disc" aria-hidden="true">
             <img src="/brand/squaredrum-icon-metallic.svg" alt="" />
           </span>
-          {imp.big ? <img key={i} className="is-sleeve" src={imp.big} alt="" /> : <span key={i} className="is-sleeve is-blank" />}
+          {/* Solid sleeve (dark until the picture loads) so the disc is only ever seen once it is out of it. */}
+          <span key={i} className="is-sleeve">
+            {imp.big && <img src={imp.big} alt="" />}
+          </span>
         </Link>
         <div className="is-cap">
           <span className="is-count">

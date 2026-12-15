@@ -3,7 +3,6 @@ import { ArtistTools } from "@/components/artist-tools";
 import { CollectionGrid, RosterRow } from "@/components/roster-row";
 import { SectionHead, rosterCard } from "@/components/sections";
 import { ArtistStage, type StageArtist } from "@/components/artist-stage";
-import { HERO_PHOTOS } from "@/lib/hero-photos";
 import { getCatalog, sized } from "@/lib/catalog";
 import { img } from "@/lib/img";
 import { MOODS } from "@/lib/moods";
@@ -49,17 +48,20 @@ export default async function Artists() {
     const start = extras.get(a.slug)!.start;
     return start ? [{ slug: a.slug, start }] : [];
   });
-  // The hero's photo strips: real artists with a large hero photo, through Next's resizer.
-  const heroUrl = (slug: string, w: number) => `/_next/image?url=${encodeURIComponent(`/roster/hero/${slug}.jpg`)}&w=${w}&q=85`;
-  const stage: StageArtist[] = c.voices
-    .filter((a) => HERO_PHOTOS.has(a.slug))
-    .map((a) => ({
-      slug: a.slug,
-      name: a.name,
-      genre: a.genre ?? (a.imprintSlug ? (c.imprintBySlug.get(a.imprintSlug)?.genre ?? "") : ""),
-      photo: heroUrl(a.slug, 1200),
-      srcSet: [640, 828, 1200].map((w) => `${heroUrl(a.slug, w)} ${w}w`).join(", "),
-    }));
+  // The hero's photo strips: real artists' 4:5 card portraits (tight on the face, as in the reference).
+  const stage: StageArtist[] = c.voices.flatMap((a) =>
+    a.portrait
+      ? [
+          {
+            slug: a.slug,
+            name: a.name,
+            genre: a.genre ?? (a.imprintSlug ? (c.imprintBySlug.get(a.imprintSlug)?.genre ?? "") : ""),
+            photo: img(a.portrait, 1080),
+            srcSet: ([640, 828, 1080] as const).map((w) => `${img(a.portrait!, w)} ${w}w`).join(", "),
+          },
+        ]
+      : [],
+  );
   return (
     <main>
       <ArtistStage artists={stage} />

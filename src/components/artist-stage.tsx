@@ -45,7 +45,7 @@ export function ArtistStage({ artists }: { artists: StageArtist[] }) {
       <div className={`as-stage${ready ? " is-ready" : ""}`}>
         {three.map((a) => (
           <Link key={a.slug} className="as-strip" href={`/artists/${a.slug}`}>
-            <img src={a.photo} srcSet={a.srcSet} sizes="(max-width: 740px) 50vw, 34vw" alt="" />
+            <img src={a.photo} srcSet={a.srcSet} sizes="(max-width: 740px) 60vw, 44vw" alt="" />
             <span>
               {a.name}
               <small>{a.genre}</small>

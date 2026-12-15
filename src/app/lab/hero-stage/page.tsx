@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = { title: "Hero sample · stage", robots: { index: false, follow: false } };
 
 export default async function HeroStageSample() {
-  const slides = heroSlides(await getCatalog());
+  const slides = heroSlides(await getCatalog(), { all: true });
   return (
     <main>
       <StageHero slides={slides} />

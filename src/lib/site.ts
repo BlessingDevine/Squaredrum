@@ -40,6 +40,10 @@ export const HERO_ALBUMS: Record<string, string> = {
   "ash-revenant": "Afterheat",
   "bantan": "Wine & Smile",
   "alina-carisma": "Coqueteo",
+  // Collections in the stage hero play Vol I; these two have a Ladies and a Gentlemen Vol I, so name the one
+  // that matches the hero picture.
+  "country-frsh": "Country FRSH Gentlemen Edition Vol I",
+  "r-and-b-frsh": "R&B FRSH Ladies Edition Vol I",
 };
 
 /** Today's date in Los Angeles, e.g. "2026-10-08" — the hero's order changes at midnight PT. */

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ReleaseStore, type StoreEntry } from "@/components/release-store";
-import { ArtistStackCard, PageHead, ReleaseCard } from "@/components/sections";
+import { ArtistStackCard, ReleaseCard } from "@/components/sections";
+import { ReleaseStage, type StageRelease } from "@/components/release-stage";
 import { type Album, getCatalog, sized } from "@/lib/catalog";
-import { seededShuffle } from "@/lib/seeded";
 import { DrumrollForm } from "@/components/forms";
 
 export const metadata: Metadata = { title: "Releases", description: "Every Squaredrum album and collection, across eighteen imprints." };
@@ -49,12 +49,6 @@ function bySeries(albums: Album[]): { albums: Album[]; name?: string }[] {
   });
 }
 
-/** Three covers for the header, different on every visit (the page renders per request). */
-function headerCovers(albums: Album[]) {
-  return seededShuffle(albums, String(Math.random()))
-    .slice(0, 3)
-    .map((a) => sized(a.cover, 600)!);
-}
 
 export default async function Releases({ searchParams }: PageProps<"/releases">) {
   const sp = await searchParams;
@@ -68,6 +62,7 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
     newestFirst(x.albums[0], y.albums[0]),
   );
   const entries: StoreEntry[] = [];
+  const featured: StageRelease[] = [];
   const grid: Record<string, ReactNode> = {};
   groups.forEach((g, rank) => {
     const vols = g.albums.length > 1 ? [...g.albums].sort((a, b) => volNum(a.title) - volNum(b.title) || a.title.localeCompare(b.title, undefined, { numeric: true })) : g.albums;
@@ -92,6 +87,18 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
       added: g.albums.map((a) => a.added).sort().at(-1)!,
       volumes: g.albums.length > 1 ? vols.map((a) => ({ slug: a.slug, title: a.title, songs: a.songIds.length, cover: sized(a.cover, 300) })) : [],
     });
+    // The stage at the top: the five newest releases, full-size covers.
+    if (rank < 5) {
+      const songs = g.albums.reduce((n, a) => n + a.songIds.length, 0);
+      featured.push({
+        slug: first.slug,
+        title: g.albums.length > 1 ? (g.name ?? first.artist) : first.title,
+        artist: g.albums.length > 1 && g.name ? (imp?.name ?? first.artist) : first.artist,
+        artistHref: first.artistSlug && c.artistBySlug.get(first.artistSlug)?.collection === false ? `/artists/${first.artistSlug}` : null,
+        facts: [imp?.genre, g.albums.map((a) => a.released.slice(0, 4)).sort().at(-1), `${songs} songs`, g.albums.length > 1 ? `${g.albums.length} volumes` : ""].filter(Boolean).join(" · "),
+        cover: sized(first.cover, "full"),
+      });
+    }
     grid[key] = g.albums.length > 1 ? <ArtistStackCard albums={g.albums} c={c} name={g.name} /> : <ReleaseCard album={first} c={c} />;
   });
 
@@ -107,13 +114,8 @@ export default async function Releases({ searchParams }: PageProps<"/releases">)
   };
 
   return (
-    <main>
-      <PageHead
-        eyebrow="Discography"
-        title="Releases."
-        lede={`${all.length} albums and collections across ${imprints.length} imprints. Pick a genre, press play.`}
-        collage={headerCovers(all)}
-      />
+    <main className="rx-page">
+      <ReleaseStage releases={featured} />
       <section className="sec wrap rel-top">
         {/* eslint-disable-next-line react-hooks/purity -- server render: "new this month" is measured from request time */}
         <ReleaseStore entries={entries} grid={grid} genres={genres} initial={initial} now={Date.now()} />

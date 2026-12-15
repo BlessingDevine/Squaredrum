@@ -40,7 +40,7 @@ export function SiteNav() {
     <div className="menu" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="menu-top">
         <Link href="/">
-          <img src="/brand/squaredrum-horizontal-dark.svg" alt="SQUAREDRUM" />
+          <img className="sd-logo" src="/brand/squaredrum-horizontal-dark.svg" alt="SQUAREDRUM" />
         </Link>
         <button className="menu-close" onClick={() => setOpen(false)} aria-label="Close menu">
           ✕
@@ -73,7 +73,7 @@ export function SiteNav() {
       <header className="topbar">
         <div className="topbar-in wrap">
           <Link href="/">
-            <img src="/brand/squaredrum-horizontal-dark.svg" alt="SQUAREDRUM" />
+            <img className="sd-logo" src="/brand/squaredrum-horizontal-dark.svg" alt="SQUAREDRUM" />
           </Link>
           <nav className="topbar-links mono" aria-label="Main">
             {LINKS.map((l) => (

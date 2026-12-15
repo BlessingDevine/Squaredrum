@@ -62,7 +62,8 @@ const PlayIcon = ({ on }: { on: boolean }) =>
     </svg>
   );
 
-export function PosterHero({ slides }: { slides: Slide[] }) {
+/** `logo`: the Dec 2026 logo sample (lab only): the wordmark heads the poster and the logo's square drum takes the gold block's place. */
+export function PosterHero({ slides, logo = false }: { slides: Slide[]; logo?: boolean }) {
   const h = useShow(slides);
   const [kick, setKick] = useState(0);
   if (!h.s) return null;
@@ -75,9 +76,9 @@ export function PosterHero({ slides }: { slides: Slide[] }) {
     h.play();
   };
   return (
-    <header className={`hp${h.on ? " is-playing" : ""}${kick ? ` hp-kick${kick}` : ""}`}>
+    <header className={`hp${logo ? " hp--logo" : ""}${h.on ? " is-playing" : ""}${kick ? ` hp-kick${kick}` : ""}`}>
       <div className="hp-rule">
-        <span>Squaredrum</span>
+        {logo ? <img className="hp-wordmark" src="/brand/squaredrum-horizontal-light.svg" alt="SQUAREDRUM" /> : <span>Squaredrum</span>}
         <span>Eighteen imprints · One house</span>
         <span>
           N° {pad(i + 1)} / {pad(h.n)}
@@ -121,7 +122,7 @@ export function PosterHero({ slides }: { slides: Slide[] }) {
           <span className="hp-num" aria-hidden="true">
             {pad(i + 1)}
           </span>
-          <span className="hp-block" aria-hidden="true" />
+          {logo ? <img className="hp-block hp-mark" src="/brand/squaredrum-icon-metallic.svg" alt="" aria-hidden="true" /> : <span className="hp-block" aria-hidden="true" />}
           <div className="hp-shot">
             {h.last !== null && h.last !== i && slides[h.last] && <img className="hp-under" src={slides[h.last].portrait} alt="" aria-hidden="true" />}
             <div className="hp-layer" key={i}>

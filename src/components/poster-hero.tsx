@@ -18,7 +18,7 @@ export type Slide = {
  * with a portrait (see heroSlides); rotation holds once the shown artist's album is in the player. The photo
  * is black and white until hovered or playing.
  */
-function useShow(slides: Slide[]) {
+export function useShow(slides: Slide[]) {
   const [i, setI] = useState(0);
   const [last, setLast] = useState<number | null>(null);
   const p = usePlayer();

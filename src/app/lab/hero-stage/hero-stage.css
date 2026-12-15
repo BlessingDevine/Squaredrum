@@ -1,0 +1,64 @@
+/* "Stage" hero sample (stage-hero.tsx): Anton title, Space Mono labels, dark stage, photo filling the right half. */
+.sg{--sg-gold:#efbc66;--sg-paper:#fffaf3;position:relative;overflow:hidden;background:#0b0809;color:var(--sg-paper);min-height:max(640px,calc(100svh - 72px));display:flex;flex-direction:column;isolation:isolate}
+.sg-photo{position:absolute;inset:0 0 0 auto;width:58%;z-index:-1}
+.sg-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.sg-photo .sg-in{animation:sg-fade .8s ease both}
+@keyframes sg-fade{from{opacity:0}}
+/* The stage light: the photo melts into the dark on the left and at the foot, with a warm red glow behind the title. */
+/* Masked rather than painted over, so the photo melts into the red glow behind it with no seam. */
+.sg-photo{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(0deg,transparent 0%,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(0deg,transparent 0%,#000 30%);mask-composite:intersect}
+.sg::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 80% at 38% 40%,rgba(140,30,24,.38),transparent 70%)}
+
+.sg-main{flex:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(28px,5vh,64px) var(--gutter) clamp(24px,4vh,48px)}
+.sg-copy{max-width:min(640px,46vw)}
+.sg-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 clamp(20px,3.5vh,36px);font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sg-gold)}
+.sg-eyebrow::before{content:"";width:30px;height:1px;background:currentColor}
+.sg-title{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(72px,min(13.5vw,16.5vh),190px);line-height:.98;letter-spacing:-.027em}
+.sg-title span{color:var(--sg-gold)}
+.sg-sub{margin:clamp(20px,3.5vh,34px) 0 0;font:400 clamp(18px,1.7vw,24px)/1.45 var(--body)}
+.sg-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(20px,3.5vh,34px)}
+.sg-play,.sg-ghost{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font:600 14px var(--body);cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.sg-play{border:0;background:var(--sg-gold);color:#1a1206}
+.sg-play svg{width:15px;height:15px;fill:currentColor}
+.sg-play:hover{background:#f6cf86}
+.sg-play:active,.sg-ghost:active{transform:scale(.96)}
+.sg-ghost{border:1px solid rgba(255,250,243,.35);color:var(--sg-paper)}
+.sg-ghost:hover{border-color:var(--sg-paper)}
+
+.sg-feature{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:4px;padding-bottom:4px}
+.sg-feature small{font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sg-gold)}
+.sg-feature a,.sg-feature span{font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,5.6vw,84px);line-height:1.05;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.sg-feature a:hover{color:var(--sg-gold)}
+.sg-feature em{font:400 12px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,250,243,.7)}
+
+.sg-bar{display:grid;grid-template-columns:minmax(0,220px) 1fr auto auto;align-items:center;gap:clamp(16px,2.4vw,36px);margin:0 var(--gutter);padding:22px 0 26px;border-top:1px solid rgba(255,250,243,.16)}
+.sg-now{display:flex;align-items:center;gap:12px;min-width:0}
+.sg-now img,.sg-cover-empty{width:44px;height:44px;flex:none;border-radius:4px;object-fit:cover;background:#221a1b}
+.sg-now>span{display:flex;flex-direction:column;min-width:0}
+.sg-now b{font:600 15px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-now>span>span{font-size:12.5px;color:rgba(255,250,243,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-wave{display:flex;align-items:center;gap:14px;min-width:0;font:400 11px var(--mono);color:rgba(255,250,243,.75)}
+.sg-bars{flex:1;display:flex;align-items:center;gap:2px;height:30px;min-width:0;cursor:pointer}
+.sg-bars i{flex:1;min-width:1px;background:rgba(255,250,243,.55);border-radius:1px;transition:background .2s}
+.sg-bars i.on{background:var(--sg-gold)}
+.sg-count{font:400 12px var(--mono);letter-spacing:.1em;color:rgba(255,250,243,.6);white-space:nowrap}
+.sg-count b{color:var(--sg-gold)}
+.sg-arrows{display:flex;gap:10px}
+.sg-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,250,243,.4);background:none;color:var(--sg-paper);font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+.sg-arrows button:hover{background:var(--sg-paper);color:#0b0809}
+
+/* Phones: the photo on top (square), the title under it, the featured name over the foot of the photo. */
+@media (max-width:760px){
+  .sg{min-height:0}
+  .sg-photo{position:relative;inset:auto;width:100%;aspect-ratio:1/1;z-index:0}
+  .sg-photo{-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 42%);mask-image:linear-gradient(0deg,transparent 0%,#000 42%)}
+  .sg-main{flex-direction:column-reverse;align-items:stretch;gap:28px;padding:0 var(--gutter) 28px;margin-top:-92px;position:relative}
+  .sg-feature{align-items:flex-start;text-align:left}
+  .sg-feature a,.sg-feature span{font-size:46px}
+  .sg-copy{max-width:none}
+  .sg-title{font-size:clamp(64px,22vw,104px)}
+  .sg-bar{grid-template-columns:1fr auto;row-gap:14px;padding:18px 0 22px}
+  .sg-wave{grid-column:1/-1;grid-row:2}
+  .sg-count{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sg-photo .sg-in{animation:none}}

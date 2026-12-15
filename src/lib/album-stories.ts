@@ -244,6 +244,8 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume III goes south to Ziguinchor. Galsen rap, Dakar drill, amapiano, afro-zouk and sabar, sung in Wolof, from \"Xoolleen Ma\" to \"Ba Ci Suba\", forty songs of Senegal's young sound.",
   "mbalax-unlckd":
     "Mbalax with the door left open. Sabar drums, quick guitars and Wolof voices, men and women trading the mic across forty songs, from \"Ba Bët Set\" to \"Ëllëg\", with \"Attaya\" and \"Teranga\" on the way.",
+  "bongo-flava-unlckd":
+    "Bongo Flava with the door left open. Dar es Salaam love songs in Swahili, men and women taking turns across sixty-two songs, from \"Nakuja Mwenyewe\" to \"Sahani ya Bluu\", with \"Supu ya Asubuhi\" and \"Mama Kubwa\" on the way.",
   "japan-frsh-vol-i-world-frsh":
     "World FRSH lands in Tokyo. New Japanese pop voices, big-hearted and a little reckless, chasing a smile across the city and refusing to say goodbye, from \"Ikiru Akashi\" to \"Meguriatta Kiseki\", forty songs of first love and second chances.",
   "japan-frsh-vol-ii-world-frsh":

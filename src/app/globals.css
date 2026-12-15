@@ -28,7 +28,8 @@ img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .wide{font-family:var(--wide);font-size:10px;letter-spacing:.32em;text-transform:uppercase}
-.display{font-family:var(--display);text-transform:uppercase;line-height:.88;letter-spacing:-.005em;font-weight:400}
+/* Headline type matches the stage hero (Dec 2026): Anton, uppercase, tight tracking. */
+.display{font-family:var(--display);text-transform:uppercase;line-height:.98;letter-spacing:-.027em;font-weight:400}
 .wrap{padding-left:var(--gutter);padding-right:var(--gutter)}
 .gold{color:var(--gold)}
 .btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:transform .2s,background .2s,color .2s}
@@ -66,7 +67,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sec{padding-top:clamp(72px,8vw,112px);padding-bottom:clamp(72px,8vw,112px)}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(32px,4vw,56px);flex-wrap:wrap}
 /* Section headlines in Bagel Fat One, like the home hero title (Robert, Dec 2026). It runs about twice as wide as Anton, hence the smaller size. */
-.sec-head h2{font-family:var(--font-bagel),var(--display);font-size:clamp(38px,5vw,84px);line-height:.92;letter-spacing:-.01em}
+.sec-head h2{font-size:clamp(38px,5vw,84px)}
 .sec-head p{max-width:360px;font-size:15px;line-height:1.55;color:#4a4842}
 .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--gold-deep)}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}

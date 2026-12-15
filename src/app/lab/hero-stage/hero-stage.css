@@ -11,8 +11,6 @@
 
 .sg-main{flex:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(28px,5vh,64px) var(--gutter) clamp(24px,4vh,48px)}
 .sg-copy{max-width:min(640px,46vw)}
-.sg-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 clamp(20px,3.5vh,36px);font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sg-gold)}
-.sg-eyebrow::before{content:"";width:30px;height:1px;background:currentColor}
 .sg-title{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(72px,min(13.5vw,16.5vh),190px);line-height:.98;letter-spacing:-.027em}
 .sg-title span{color:var(--sg-gold)}
 .sg-sub{margin:clamp(20px,3.5vh,34px) 0 0;font:400 clamp(18px,1.7vw,24px)/1.45 var(--body)}

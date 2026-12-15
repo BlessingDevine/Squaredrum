@@ -29,7 +29,6 @@ export function StageHero({ slides }: { slides: Slide[] }) {
 
       <div className="sg-main">
         <div className="sg-copy">
-          <p className="sg-eyebrow">18 Imprints · One house</p>
           <h1 className="sg-title">
             Music
             <br />

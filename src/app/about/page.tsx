@@ -105,8 +105,7 @@ export default async function About() {
       <section className="ab-studio wrap" id="studio">
         <div>
           <h2 className="ab-h2">
-            Inside
-            <br />
+            Inside <br className="br-d" />
             the studio.
           </h2>
           <p>
@@ -167,8 +166,7 @@ export default async function About() {
         <div className="ab-app-in wrap">
           <div>
             <h2 className="ab-h2">
-              Take the house
-              <br />
+              Take the house <br className="br-d" />
               <span>with you.</span>
             </h2>
             <p>Take the whole catalogue with you, including every new release and all {c.channels.length} live channels.</p>

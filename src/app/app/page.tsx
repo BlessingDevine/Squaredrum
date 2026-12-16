@@ -7,7 +7,8 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "GoSquare — the free music app",
-  description: "GoSquare, the free music app from SQUAREDRUM, is out now on iPhone and Android: every album, live radio channels, Canvas and lyrics. No ads, no subscription.",
+  description:
+    "GoSquare, the free music app from SQUAREDRUM, is out now on iPhone and Android: every album, live radio channels, Canvas and lyrics. No ads, no subscription.",
   openGraph: { images: ["/gosquare/player-800.jpg"] },
 };
 
@@ -21,12 +22,30 @@ const SHOTS = [
 ] as const;
 
 const FEATURES = [
-  ["Every album, free", "Over {songs} songs from our independent labels. Play anything, any time. No ads, no subscription."],
-  ["Live radio, all day", "Every Musicsquare Radio channel, from Amapiano to Country. Everyone hears the same song at the same moment."],
-  ["Canvas and lyrics", "Songs play with a moving Canvas made for the music, and lyrics that scroll in time. Tap a line to jump to it."],
-  ["Your library", "Like songs, follow artists, build playlists. Sign in with just your email, and your library follows you to squaredrum.com."],
-  ["Free downloads", "Keep up to 20 songs a week on your phone, to play without a connection."],
-  ["Keeps playing", "Lock your phone or switch apps and the music carries on, with controls on the lock screen."],
+  [
+    "Every album, free",
+    "Over {songs} songs from our independent labels. Play anything, any time. No ads, no subscription.",
+  ],
+  [
+    "Live radio, all day",
+    "Every Musicsquare Radio channel, from Amapiano to Country. Everyone hears the same song at the same moment.",
+  ],
+  [
+    "Canvas and lyrics",
+    "Songs play with a moving Canvas made for the music, and lyrics that scroll in time. Tap a line to jump to it.",
+  ],
+  [
+    "Your library",
+    "Like songs, follow artists, build playlists. Sign in with just your email, and your library follows you to squaredrum.com.",
+  ],
+  [
+    "Free downloads",
+    "Keep up to 20 songs a week on your phone, to play without a connection.",
+  ],
+  [
+    "Keeps playing",
+    "Lock your phone or switch apps and the music carries on, with controls on the lock screen.",
+  ],
 ];
 
 export default async function AppPage() {
@@ -38,8 +57,7 @@ export default async function AppPage() {
         eyebrow="GoSquare · Out now on iPhone and Android"
         title={
           <>
-            Take the house
-            <br />
+            Take the house <br className="br-d" />
             with you.
           </>
         }
@@ -68,7 +86,15 @@ export default async function AppPage() {
         <div className="app-shots">
           {SHOTS.map(([n, alt]) => (
             <figure key={n}>
-              <img src={`/gosquare/${n}-400.jpg`} srcSet={`/gosquare/${n}-400.jpg 400w, /gosquare/${n}-800.jpg 800w`} sizes="(max-width:760px) 45vw, 22vw" alt={alt} width={400} height={800} loading="lazy" />
+              <img
+                src={`/gosquare/${n}-400.jpg`}
+                srcSet={`/gosquare/${n}-400.jpg 400w, /gosquare/${n}-800.jpg 800w`}
+                sizes="(max-width:760px) 45vw, 22vw"
+                alt={alt}
+                width={400}
+                height={800}
+                loading="lazy"
+              />
               <figcaption className="mono">{alt}</figcaption>
             </figure>
           ))}
@@ -93,7 +119,8 @@ export default async function AppPage() {
             <div className="eyebrow mono">Every Friday</div>
             <h2 className="display">Hear it first on Friday.</h2>
             <p className="lede">
-              Join Drumroll, our Friday email: every week&rsquo;s new albums, the artist spotlight and what&rsquo;s happening around Squaredrum.
+              Join Drumroll, our Friday email: every week&rsquo;s new albums,
+              the artist spotlight and what&rsquo;s happening around Squaredrum.
             </p>
           </div>
           <div>

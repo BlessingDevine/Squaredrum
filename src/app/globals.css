@@ -1701,3 +1701,7 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 
 /* Hero arrows (arrow-icon.tsx): same drawing on every platform. */
 .arw{display:block;margin:auto;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* A line break in a section title that only applies on computers: on phones short titles sit on one line
+   and longer ones wrap where they fall (Robert, Dec 2026). */
+@media (max-width:760px){.br-d{display:none}}

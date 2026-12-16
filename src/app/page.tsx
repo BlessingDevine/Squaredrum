@@ -7,8 +7,21 @@ import { ImprintCarousel } from "@/components/imprint-carousel";
 import { ReleaseBook } from "@/components/release-book";
 import { SeriesRoom } from "@/components/series-room";
 import { RosterArrows, RosterRow } from "@/components/roster-row";
-import { Ecosystem, SectionHead, ServiceCards, Stats, Story, rosterCard } from "@/components/sections";
-import { type Album, type Imprint, getCatalog, getOnAirSnapshot, sized } from "@/lib/catalog";
+import {
+  Ecosystem,
+  SectionHead,
+  ServiceCards,
+  Stats,
+  Story,
+  rosterCard,
+} from "@/components/sections";
+import {
+  type Album,
+  type Imprint,
+  getCatalog,
+  getOnAirSnapshot,
+  sized,
+} from "@/lib/catalog";
 import { frshSeries, squareSeries } from "@/lib/frsh";
 import { seededShuffle } from "@/lib/seeded";
 import { IMPRINTS, dayKey } from "@/lib/site";
@@ -18,7 +31,10 @@ import { IMPRINTS, dayKey } from "@/lib/site";
 export const revalidate = 60;
 
 export default async function Home() {
-  const [c, { at, channels: onAir }] = await Promise.all([getCatalog(), getOnAirSnapshot()]);
+  const [c, { at, channels: onAir }] = await Promise.all([
+    getCatalog(),
+    getOnAirSnapshot(),
+  ]);
 
   const slides = heroSlides(c, { all: true });
 
@@ -39,7 +55,10 @@ export default async function Home() {
   const frsh = frshSeries(c);
   const square = squareSeries(c);
   // Every artist with a photo (not the house collections), in a new order each day.
-  const roster = seededShuffle(c.voices.filter((a) => a.portrait), `roster:${dayKey()}`).flatMap((a) => rosterCard(a, c) ?? []);
+  const roster = seededShuffle(
+    c.voices.filter((a) => a.portrait),
+    `roster:${dayKey()}`,
+  ).flatMap((a) => rosterCard(a, c) ?? []);
   const ticker = [
     `Musicsquare Radio · ${c.channels.length} live channels`,
     `${(Math.floor(c.songs.length / 100) * 100).toLocaleString("en-US")}+ songs`,
@@ -69,7 +88,9 @@ export default async function Home() {
         </SectionHead>
         <ReleaseBook
           releases={releases.map((al) => {
-            const imp = al.imprintSlug ? c.imprintBySlug.get(al.imprintSlug) : undefined;
+            const imp = al.imprintSlug
+              ? c.imprintBySlug.get(al.imprintSlug)
+              : undefined;
             return {
               slug: al.slug,
               title: al.title,
@@ -85,9 +106,18 @@ export default async function Home() {
 
       <section className="sec wrap" id="onair">
         <SectionHead eyebrow="On air now" title="Press play.">
-          <p>What&apos;s playing on every Musicsquare Radio channel at this very moment. Pick a channel and join everyone listening.</p>
+          <p>
+            What&apos;s playing on every Musicsquare Radio channel at this very
+            moment. Pick a channel and join everyone listening.
+          </p>
         </SectionHead>
-        <OnAirDeck initial={onAir} at={at} imprintNames={Object.fromEntries(IMPRINTS.map((i) => [i.slug, i.name]))} />
+        <OnAirDeck
+          initial={onAir}
+          at={at}
+          imprintNames={Object.fromEntries(
+            IMPRINTS.map((i) => [i.slug, i.name]),
+          )}
+        />
       </section>
 
       <section className="sec dark roster-head" id="roster">
@@ -96,8 +126,7 @@ export default async function Home() {
             eyebrow="The roster"
             title={
               <>
-                Voices of
-                <br />
+                Voices of <br className="br-d" />
                 the house.
               </>
             }
@@ -123,12 +152,11 @@ export default async function Home() {
                 eyebrow: "New series",
                 title: (
                   <>
-                    The FRSH
-                    <br />
+                    The FRSH <br className="br-d" />
                     Series.
                   </>
                 ),
-                blurb: `Fresh voices, one genre at a time — ${frsh.reduce((n, s) => n + s.albums.length, 0)} volumes and ${frsh.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs so far. Pull a record off the shelf to play it, or tap a series name to play the whole series.`,
+                blurb: `Pull a record off the shelf to play it, or tap a series name to play the whole series.`,
                 records: frsh.flatMap((s) =>
                   s.albums.map((al, i) => ({
                     slug: al.slug,
@@ -149,12 +177,11 @@ export default async function Home() {
                       eyebrow: "The house compilations",
                       title: (
                         <>
-                          The Square
-                          <br />
+                          The Square <br className="br-d" />
                           Series.
                         </>
                       ),
-                      blurb: `${square.length} collections, ${square.reduce((n, s) => n + s.albums.length, 0)} albums and ${square.reduce((n, s) => n + s.songs, 0).toLocaleString("en-US")} songs, from Lounge to Kingston. Pull a record off the shelf to play it, or tap a collection name to play the whole collection.`,
+                      blurb: `Pull a record off the shelf to play it, or tap a collection name to play the whole collection.`,
                       records: square.flatMap((s) =>
                         s.albums.map((al, i) => ({
                           slug: al.slug,
@@ -179,13 +206,16 @@ export default async function Home() {
           eyebrow="The family"
           title={
             <>
-              {c.imprints.length} imprints.
-              <br />
+              {c.imprints.length} imprints. <br className="br-d" />
               One house.
             </>
           }
         >
-          <p>Every sound has a home. Each imprint is its own label — its own artists, its own identity, its own live channel on Musicsquare Radio.</p>
+          <p>
+            Every sound has a home. Each imprint is its own label — its own
+            artists, its own identity, its own live channel on Musicsquare
+            Radio.
+          </p>
         </SectionHead>
         <ImprintCarousel
           imprints={c.imprints.map((i) => ({
@@ -209,13 +239,15 @@ export default async function Home() {
           eyebrow="Work with us"
           title={
             <>
-              Let&apos;s make
-              <br />
+              Let&apos;s make <br className="br-d" />
               noise together.
             </>
           }
         >
-          <p>Our artists promote, hype, educate and entertain — openly AI personas with real audiences, ready to work with your brand.</p>
+          <p>
+            Our artists promote, hype, educate and entertain — openly AI
+            personas with real audiences, ready to work with your brand.
+          </p>
         </SectionHead>
         <ServiceCards />
       </section>

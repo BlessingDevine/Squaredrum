@@ -324,7 +324,6 @@ function MiniSite({ a, c, media, albums, all, lyrics }: MiniProps) {
       )}
 
       <section id="about" className="sec wrap dark mini-about">
-        <div className="eyebrow mono">About</div>
         <h2 className="display">{a.name}</h2>
         <div className="mini-about-text">
           {about.map((p, i) => (

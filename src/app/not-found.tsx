@@ -4,7 +4,7 @@ import { PageHead } from "@/components/sections";
 export default function NotFound() {
   return (
     <main>
-      <PageHead eyebrow="404" title="Off the record." lede="That page isn't here — it may have moved when the site was rebuilt.">
+      <PageHead title="Off the record." lede="That page isn't here — it may have moved when the site was rebuilt.">
         <Link className="btn btn-ink" href="/">
           Home
         </Link>

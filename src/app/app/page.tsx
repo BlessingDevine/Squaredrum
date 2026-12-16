@@ -54,7 +54,6 @@ export default async function AppPage() {
   return (
     <main>
       <PageHead
-        eyebrow="GoSquare · Out now on iPhone and Android"
         title={
           <>
             Take the house <br className="br-d" />
@@ -78,7 +77,6 @@ export default async function AppPage() {
       <section className="sec wrap">
         <div className="sec-head">
           <div>
-            <div className="eyebrow mono">Inside the app</div>
             <h2 className="display">Built for listening.</h2>
           </div>
           <p>Screens from GoSquare. It looks the same on iPhone and Android.</p>
@@ -116,7 +114,6 @@ export default async function AppPage() {
       <section className="sec wrap">
         <div className="drumroll-band">
           <div>
-            <div className="eyebrow mono">Every Friday</div>
             <h2 className="display">Hear it first on Friday.</h2>
             <p className="lede">
               Join Drumroll, our Friday email: every week&rsquo;s new albums,

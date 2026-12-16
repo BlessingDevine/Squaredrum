@@ -81,7 +81,7 @@ export default async function Home() {
       </div>
 
       <section className="sec wrap home-releases" id="releases">
-        <SectionHead eyebrow="Discography" title="New releases.">
+        <SectionHead title="New releases.">
           <Link className="btn btn-ink" href="/releases">
             All releases →
           </Link>
@@ -105,7 +105,7 @@ export default async function Home() {
       </section>
 
       <section className="sec wrap" id="onair">
-        <SectionHead eyebrow="On air now" title="Press play.">
+        <SectionHead title="Press play.">
           <p>
             What&apos;s playing on every Musicsquare Radio channel at this very
             moment. Pick a channel and join everyone listening.
@@ -123,7 +123,6 @@ export default async function Home() {
       <section className="sec dark roster-head" id="roster">
         <div className="wrap">
           <SectionHead
-            eyebrow="The roster"
             title={
               <>
                 Voices of <br className="br-d" />
@@ -191,7 +190,6 @@ export default async function Home() {
 
       <section className="sec wrap imprints" id="imprints">
         <SectionHead
-          eyebrow="The family"
           title={
             <>
               {c.imprints.length} imprints. <br className="br-d" />
@@ -224,7 +222,6 @@ export default async function Home() {
       <section className="sec wrap dark" id="work">
         <Stats c={c} />
         <SectionHead
-          eyebrow="Work with us"
           title={
             <>
               Let&apos;s make <br className="br-d" />

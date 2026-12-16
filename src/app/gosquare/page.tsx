@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main>
-      <PageHead eyebrow="GoSquare" title="Support" />
+      <PageHead title="Support" />
       <section className="sec wrap">
         <div className="prose">
           <p>GoSquare is the free music app from SQUAREDRUM: every song from our labels, live radio channels, lyrics and Canvas loops.</p>

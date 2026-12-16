@@ -78,7 +78,7 @@ export default async function Artists() {
       </section>
       {collections.length > 0 && (
         <section className="sec wrap light-artists artist-results" id="collections">
-          <SectionHead eyebrow="House collections" title="The collections.">
+          <SectionHead title="The collections.">
             <p>Themed series from our labels — Country Square, Lofi Square, Easy Sunday and more.</p>
           </SectionHead>
           <CollectionGrid series={collections} />

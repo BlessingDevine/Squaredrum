@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 export default function Page() {
   return (
     <main>
-      <PageHead eyebrow="Legal" title="Privacy Policy" />
+      <PageHead title="Privacy Policy" />
       <section className="sec wrap">
         <Legal blocks={PRIVACY} />
       </section>

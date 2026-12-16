@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "GoSquare Privacy Policy" };
 export default function Page() {
   return (
     <main>
-      <PageHead eyebrow="GoSquare" title="Privacy Policy" />
+      <PageHead title="Privacy Policy" />
       <section className="sec wrap">
         <Legal blocks={GOSQUARE_PRIVACY} />
       </section>

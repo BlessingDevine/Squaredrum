@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main>
-      <PageHead eyebrow="GoSquare" title="Delete your account" />
+      <PageHead title="Delete your account" />
       <section className="sec wrap">
         <div className="prose">
           <p>

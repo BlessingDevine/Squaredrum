@@ -11,7 +11,7 @@ export default async function Contact({ searchParams }: PageProps<"/contact">) {
   const preset = typeof topic === "string" && TOPICS.includes(topic) ? topic : undefined;
   return (
     <main>
-      <PageHead eyebrow="Contact" title="Say hello." lede="Collaborations with our artists, press or just a question — send a message and the team will get back to you." />
+      <PageHead title="Say hello." lede="Collaborations with our artists, press or just a question — send a message and the team will get back to you." />
       <section className="sec wrap">
         <div className="contact-grid">
           <div>

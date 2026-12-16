@@ -22,11 +22,10 @@ export function Stick({ from = [58, 0], to = [46, 100], className = "stick stick
   );
 }
 
-export function SectionHead({ eyebrow, title, children }: { eyebrow: string; title: React.ReactNode; children?: React.ReactNode }) {
+export function SectionHead({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) {
   return (
     <div className="sec-head">
       <div>
-        <div className="eyebrow mono">{eyebrow}</div>
         <h2 className="display">{title}</h2>
       </div>
       {children}
@@ -161,7 +160,6 @@ export function Ecosystem({ channelNames }: { channelNames: string[] }) {
           <img className="brand-logo" src="/brand/musicsquare-radio-logo.svg" alt="Musicsquare Radio" />
         </div>
         <div>
-          <div className="eyebrow mono">24/7 · Live</div>
           <h3 className="display">
             Always
             <br />
@@ -181,7 +179,6 @@ export function Ecosystem({ channelNames }: { channelNames: string[] }) {
           <img className="gs-word" src="/brand/gosquare-wordmark.png" alt="GoSquare" style={{ filter: "invert(1) hue-rotate(180deg)" }} />
         </div>
         <div className="eco-copy">
-          <div className="eyebrow mono">The app · Out now on iPhone and Android</div>
           <h3 className="display">
             Take the
             <br />
@@ -265,7 +262,6 @@ export function Story({ id = "story" }: { id?: string }) {
     <section className="sec wrap story" id={id}>
       <div className="story-top">
         <div>
-          <div className="eyebrow mono">Our story</div>
           <h2 className="display">
             Sound that moves.
             <br />
@@ -375,7 +371,6 @@ export function ServiceCards() {
 
 /** The inner-page header: white, cut by the same diagonal as the home hero. */
 export function PageHead({
-  eyebrow,
   title,
   lede,
   art,
@@ -385,7 +380,6 @@ export function PageHead({
   collage,
   children,
 }: {
-  eyebrow: string;
   title: React.ReactNode;
   lede?: React.ReactNode;
   art?: string | null;
@@ -414,7 +408,6 @@ export function PageHead({
               ))}
             </nav>
           )}
-          <div className="eyebrow mono">{eyebrow}</div>
           <h1 className="display">{title}</h1>
           {lede && <p className="lede">{lede}</p>}
           {children && <div className="phead-meta">{children}</div>}

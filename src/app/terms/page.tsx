@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Terms of Service" };
 export default function Page() {
   return (
     <main>
-      <PageHead eyebrow="Legal" title="Terms of Service" />
+      <PageHead title="Terms of Service" />
       <section className="sec wrap">
         <Legal blocks={TERMS} />
       </section>

@@ -14,7 +14,6 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
     <main>
       {/* No big page header here: on a phone it would push the box a screen down. */}
       <section className="sec wrap srch">
-        <div className="eyebrow mono">Search</div>
         <h1 className="display srch-title">Find it.</h1>
         <p className="srch-lede">
           Artists, songs, albums and genres: {c.songs.length.toLocaleString("en-US")} songs from {c.artists.length} voices and collections.

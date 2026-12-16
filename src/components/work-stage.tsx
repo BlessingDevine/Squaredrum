@@ -1,5 +1,6 @@
 "use client";
 
+import { Arrow } from "./arrow-icon";
 import Link from "next/link";
 import { type Slide, useShow } from "./poster-hero";
 import { HeroImg } from "./stage-hero";
@@ -13,13 +14,18 @@ import "./work-page.css";
  */
 export function WorkHero({ slides }: { slides: Slide[] }) {
   const h = useShow(slides);
-  const swipe = useSwipe(() => h.go(h.i - 1), () => h.go(h.i + 1));
+  const swipe = useSwipe(
+    () => h.go(h.i - 1),
+    () => h.go(h.i + 1),
+  );
   if (!h.s) return null;
   const { s, i } = h;
   return (
     <header className={`wk-hero${h.on ? " is-playing" : ""}`}>
       <div className="wk-photo" aria-hidden="true" {...swipe}>
-        {h.last !== null && h.last !== i && slides[h.last] && <HeroImg slide={slides[h.last]} className="wk-under" />}
+        {h.last !== null && h.last !== i && slides[h.last] && (
+          <HeroImg slide={slides[h.last]} className="wk-under" />
+        )}
         <HeroImg key={i} slide={s} className="wk-in" priority />
       </div>
       <div className="wk-copy">
@@ -29,8 +35,8 @@ export function WorkHero({ slides }: { slides: Slide[] }) {
           <span>noise.</span>
         </h1>
         <p className="wk-lede">
-          Bring a Squaredrum AI artist into your next campaign, launch, lesson or show. Our team writes the music and creates the visuals
-          with you.
+          Bring a Squaredrum AI artist into your next campaign, launch, lesson
+          or show. Our team writes the music and creates the visuals with you.
         </p>
         <div className="wk-btns">
           <Link className="wk-btn" href="/contact?topic=Brand%20campaign">
@@ -42,7 +48,11 @@ export function WorkHero({ slides }: { slides: Slide[] }) {
         </div>
       </div>
       <div className="wk-now">
-        <button className="wk-play" onClick={h.play} aria-label={`${h.on ? "Pause" : "Play"} ${s.drop}`}>
+        <button
+          className="wk-play"
+          onClick={h.play}
+          aria-label={`${h.on ? "Pause" : "Play"} ${s.drop}`}
+        >
           {h.on ? (
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="6" y="5" width="4" height="14" rx="1" />
@@ -55,15 +65,19 @@ export function WorkHero({ slides }: { slides: Slide[] }) {
           )}
         </button>
         <span className="wk-who">
-          {s.slug ? <Link href={`/artists/${s.slug}`}>{s.name}</Link> : <b>{s.name}</b>}
+          {s.slug ? (
+            <Link href={`/artists/${s.slug}`}>{s.name}</Link>
+          ) : (
+            <b>{s.name}</b>
+          )}
           <em>{s.line}</em>
         </span>
         <span className="wk-arrows">
           <button onClick={() => h.go(i - 1)} aria-label="Previous artist">
-            ←
+            <Arrow dir="left" />
           </button>
           <button onClick={() => h.go(i + 1)} aria-label="Next artist">
-            →
+            <Arrow dir="right" />
           </button>
         </span>
       </div>

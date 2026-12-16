@@ -1,5 +1,6 @@
 "use client";
 
+import { Arrow } from "./arrow-icon";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Row } from "./play";
@@ -21,7 +22,6 @@ export type StageRelease = {
   cover: string | null;
 };
 
-
 /** "Dibango Memories" → ["Dibango", "Memories"]; one word stays whole. */
 function split(title: string): [string, string] {
   const w = title.split(" ");
@@ -41,7 +41,10 @@ export function ReleaseStage({ releases }: { releases: StageRelease[] }) {
     const t = setTimeout(() => setI((x) => (x + 1) % n), 7000);
     return () => clearTimeout(t);
   }, [i, hold, n]);
-  const swipe = useSwipe(() => setI((x) => (x - 1 + n) % n), () => setI((x) => (x + 1) % n));
+  const swipe = useSwipe(
+    () => setI((x) => (x - 1 + n) % n),
+    () => setI((x) => (x + 1) % n),
+  );
   const r = releases[i];
   if (!r) return null;
   const go = (k: number) => setI(((k % n) + n) % n);
@@ -60,7 +63,11 @@ export function ReleaseStage({ releases }: { releases: StageRelease[] }) {
   };
 
   return (
-    <header className="rx-stage" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+    <header
+      className="rx-stage"
+      onMouseEnter={() => setHold(true)}
+      onMouseLeave={() => setHold(false)}
+    >
       <div className="rx-copy" key={`c${i}`}>
         <h1 className={`rx-title${long ? " rx-long" : ""}`}>
           {a}
@@ -71,10 +78,21 @@ export function ReleaseStage({ releases }: { releases: StageRelease[] }) {
             </>
           )}
         </h1>
-        <p className="rx-artist">{r.artistHref ? <Link href={r.artistHref}>{r.artist}</Link> : r.artist}</p>
+        <p className="rx-artist">
+          {r.artistHref ? (
+            <Link href={r.artistHref}>{r.artist}</Link>
+          ) : (
+            r.artist
+          )}
+        </p>
         <p className="rx-facts">{r.facts}</p>
         <div className="rx-actions">
-          <button type="button" className="rx-btn rx-play" onClick={play} aria-busy={busy || undefined}>
+          <button
+            type="button"
+            className="rx-btn rx-play"
+            onClick={play}
+            aria-busy={busy || undefined}
+          >
             <span aria-hidden="true">▶</span> Play
           </button>
           <Link className="rx-btn rx-open" href={`/releases/${r.slug}`}>
@@ -82,16 +100,29 @@ export function ReleaseStage({ releases }: { releases: StageRelease[] }) {
           </Link>
         </div>
         <div className="rx-nav">
-          <button type="button" onClick={() => go(i - 1)} aria-label="Previous release">
-            ←
+          <button
+            type="button"
+            onClick={() => go(i - 1)}
+            aria-label="Previous release"
+          >
+            <Arrow dir="left" />
           </button>
-          <button type="button" onClick={() => go(i + 1)} aria-label="Next release">
-            →
+          <button
+            type="button"
+            onClick={() => go(i + 1)}
+            aria-label="Next release"
+          >
+            <Arrow dir="right" />
           </button>
         </div>
       </div>
 
-      <Link className="rx-case" href={`/releases/${r.slug}`} aria-label={r.title} {...swipe}>
+      <Link
+        className="rx-case"
+        href={`/releases/${r.slug}`}
+        aria-label={r.title}
+        {...swipe}
+      >
         <span key={`d${i}`} className="rx-disc" aria-hidden="true" />
         {/* Solid case (dark until the picture loads), so the disc is only seen once it is out of it. */}
         <span key={i} className="rx-front">

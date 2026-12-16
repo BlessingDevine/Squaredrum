@@ -1698,3 +1698,6 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 /* Artist pages: the back arrow is for phones only (Robert, Dec 2026). */
 @media (min-width:761px){.artist-back{display:none}}
 .artist-back .back-float{top:118px;width:40px;height:40px;border-radius:50%;background:rgba(11,11,12,.78);font-size:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* Hero arrows (arrow-icon.tsx): same drawing on every platform. */
+.arw{display:block;margin:auto;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}

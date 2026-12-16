@@ -1,5 +1,6 @@
 "use client";
 
+import { Arrow } from "./arrow-icon";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import "./imprint-stage.css";
@@ -11,8 +12,13 @@ import { useRouter } from "next/navigation";
  * Anton and one imprint's cover as a record sleeve, the disc sliding out beside it, stepping through every imprint;
  * then the full list as a searchable grid of covers or a compact list.
  */
-export type StageImprint = { slug: string; name: string; genre: string; cover: string | null; big: string | null };
-
+export type StageImprint = {
+  slug: string;
+  name: string;
+  genre: string;
+  cover: string | null;
+  big: string | null;
+};
 
 export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
   const n = imprints.length;
@@ -29,7 +35,10 @@ export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
     return () => clearTimeout(t);
   }, [i, hold, n]);
   const go = (k: number) => setI(((k % n) + n) % n);
-  const swipe = useSwipe(() => setI((x) => (x - 1 + n) % n), () => setI((x) => (x + 1) % n));
+  const swipe = useSwipe(
+    () => setI((x) => (x - 1 + n) % n),
+    () => setI((x) => (x + 1) % n),
+  );
   const imp = imprints[i];
   if (!imp) return null;
 
@@ -41,14 +50,26 @@ export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
           <br />
           <span>One house.</span>
         </h1>
-        <p className="is-lede">Each label has its own artists, its own sound and a live channel on Musicsquare Radio.</p>
+        <p className="is-lede">
+          Each label has its own artists, its own sound and a live channel on
+          Musicsquare Radio.
+        </p>
         <a className="is-btn" href="#all-imprints">
           Explore imprints <span aria-hidden="true">↓</span>
         </a>
       </div>
 
-      <div className="is-deck" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-        <Link className="is-record" href={`/imprints/${imp.slug}`} aria-label={imp.name} {...swipe}>
+      <div
+        className="is-deck"
+        onMouseEnter={() => setHold(true)}
+        onMouseLeave={() => setHold(false)}
+      >
+        <Link
+          className="is-record"
+          href={`/imprints/${imp.slug}`}
+          aria-label={imp.name}
+          {...swipe}
+        >
           <span key={`d${i}`} className="is-disc" aria-hidden="true">
             <img src="/brand/squaredrum-icon-metallic.svg" alt="" />
           </span>
@@ -66,10 +87,10 @@ export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
           </span>
           <span className="is-arrows">
             <button onClick={() => go(i - 1)} aria-label="Previous imprint">
-              ←
+              <Arrow dir="left" />
             </button>
             <button onClick={() => go(i + 1)} aria-label="Next imprint">
-              →
+              <Arrow dir="right" />
             </button>
           </span>
         </div>
@@ -83,7 +104,9 @@ export function ImprintIndex({ imprints }: { imprints: StageImprint[] }) {
   const [list, setList] = useState(false);
   const shown = useMemo(() => {
     const k = q.trim().toLowerCase();
-    return k ? imprints.filter((m) => `${m.name} ${m.genre}`.toLowerCase().includes(k)) : imprints;
+    return k
+      ? imprints.filter((m) => `${m.name} ${m.genre}`.toLowerCase().includes(k))
+      : imprints;
   }, [q, imprints]);
 
   return (
@@ -98,9 +121,20 @@ export function ImprintIndex({ imprints }: { imprints: StageImprint[] }) {
               <circle cx="11" cy="11" r="6.5" />
               <path d="M16 16l4.5 4.5" />
             </svg>
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search label or genre" aria-label="Search label or genre" />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search label or genre"
+              aria-label="Search label or genre"
+            />
           </label>
-          <button className={list ? "" : "on"} onClick={() => setList(false)} aria-label="Show as grid" aria-pressed={!list}>
+          <button
+            className={list ? "" : "on"}
+            onClick={() => setList(false)}
+            aria-label="Show as grid"
+            aria-pressed={!list}
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="4" y="4" width="7" height="7" rx="1.5" />
               <rect x="13" y="4" width="7" height="7" rx="1.5" />
@@ -108,7 +142,12 @@ export function ImprintIndex({ imprints }: { imprints: StageImprint[] }) {
               <rect x="13" y="13" width="7" height="7" rx="1.5" />
             </svg>
           </button>
-          <button className={list ? "on" : ""} onClick={() => setList(true)} aria-label="Show as list" aria-pressed={list}>
+          <button
+            className={list ? "on" : ""}
+            onClick={() => setList(true)}
+            aria-label="Show as list"
+            aria-pressed={list}
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
@@ -116,12 +155,22 @@ export function ImprintIndex({ imprints }: { imprints: StageImprint[] }) {
         </div>
       </div>
 
-      {shown.length === 0 && <p className="is-none">No imprint matches “{q}”.</p>}
+      {shown.length === 0 && (
+        <p className="is-none">No imprint matches “{q}”.</p>
+      )}
       <div className={list ? "is-list" : "is-grid"}>
         {shown.map((m) => (
           <Link key={m.slug} className="is-item" href={`/imprints/${m.slug}`}>
             <span className="is-art">
-              {m.cover ? <img src={list ? `/imprint-logos/${m.slug}.webp` : m.cover} alt="" loading="lazy" /> : <span className="is-blank" />}
+              {m.cover ? (
+                <img
+                  src={list ? `/imprint-logos/${m.slug}.webp` : m.cover}
+                  alt=""
+                  loading="lazy"
+                />
+              ) : (
+                <span className="is-blank" />
+              )}
             </span>
             <span className="is-txt">
               <b>{m.name}</b>
@@ -160,7 +209,10 @@ export function ImprintHero({
   children?: React.ReactNode;
 }) {
   const router = useRouter();
-  const swipe = useSwipe(() => router.push(`/imprints/${prev.slug}`), () => router.push(`/imprints/${next.slug}`));
+  const swipe = useSwipe(
+    () => router.push(`/imprints/${prev.slug}`),
+    () => router.push(`/imprints/${next.slug}`),
+  );
   const words = name.split(" ");
   const last = words.pop();
   return (
@@ -187,18 +239,26 @@ export function ImprintHero({
           <span className="is-disc" aria-hidden="true">
             <img src="/brand/squaredrum-icon-metallic.svg" alt="" />
           </span>
-          <span className="is-sleeve">{big && <img src={big} alt={`${name} cover`} />}</span>
+          <span className="is-sleeve">
+            {big && <img src={big} alt={`${name} cover`} />}
+          </span>
         </div>
         <div className="is-cap">
           <span className="is-name">
             <b>{genre}</b>
           </span>
           <span className="is-arrows">
-            <Link href={`/imprints/${prev.slug}`} aria-label={`Previous imprint: ${prev.name}`}>
-              ←
+            <Link
+              href={`/imprints/${prev.slug}`}
+              aria-label={`Previous imprint: ${prev.name}`}
+            >
+              <Arrow dir="left" />
             </Link>
-            <Link href={`/imprints/${next.slug}`} aria-label={`Next imprint: ${next.name}`}>
-              →
+            <Link
+              href={`/imprints/${next.slug}`}
+              aria-label={`Next imprint: ${next.name}`}
+            >
+              <Arrow dir="right" />
             </Link>
           </span>
         </div>

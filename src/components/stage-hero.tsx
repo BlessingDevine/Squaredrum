@@ -98,7 +98,7 @@ export function StageHero({ slides }: { slides: Slide[] }) {
 }
 
 /** The artist photo at full quality: the large hero copy where one exists (the browser picks 828/1200/1920px). */
-function HeroImg({ slide, className, priority }: { slide: Slide; className: string; priority?: boolean }) {
+export function HeroImg({ slide, className, priority }: { slide: Slide; className: string; priority?: boolean }) {
   const { src, srcSet } = heroSrcSet(slide.slug ?? "", slide.portrait);
   return (
     <img

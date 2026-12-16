@@ -71,6 +71,14 @@ export function ContactForm({ topic }: { topic?: string }) {
         setStatus(await post("/api/contact", data));
       }}
     >
+      <div className="field">
+        <label htmlFor="c-topic">Topic</label>
+        <select id="c-topic" name="topic" defaultValue={topic ?? "General"}>
+          {TOPICS.map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+      </div>
       <div className="row">
         <div className="field">
           <label htmlFor="c-name">Name</label>
@@ -81,19 +89,9 @@ export function ContactForm({ topic }: { topic?: string }) {
           <input id="c-email" name="email" type="email" required autoComplete="email" />
         </div>
       </div>
-      <div className="row">
-        <div className="field">
-          <label htmlFor="c-company">Company (optional)</label>
-          <input id="c-company" name="company" autoComplete="organization" />
-        </div>
-        <div className="field">
-          <label htmlFor="c-topic">Topic</label>
-          <select id="c-topic" name="topic" defaultValue={topic ?? "General"}>
-            {TOPICS.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-        </div>
+      <div className="field">
+        <label htmlFor="c-company">Company (optional)</label>
+        <input id="c-company" name="company" autoComplete="organization" />
       </div>
       <div className="field">
         <label htmlFor="c-msg">Message</label>

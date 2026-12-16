@@ -12,12 +12,19 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
   const c = await getCatalog();
   return (
     <main>
-      {/* No big page header here: on a phone it would push the box a screen down. */}
+      {/* Dark band like the other rebuilt pages (Dec 2026); the box sits on its lower edge. Kept short so on a
+          phone the box is still on the first screen. */}
+      <header className="srch-hero">
+        <div className="wrap">
+          <h1 className="display srch-title">
+            Find <span>it.</span>
+          </h1>
+          <p className="srch-lede">
+            Artists, songs, albums and genres: {c.songs.length.toLocaleString("en-US")} songs from {c.artists.length} voices and collections.
+          </p>
+        </div>
+      </header>
       <section className="sec wrap srch">
-        <h1 className="display srch-title">Find it.</h1>
-        <p className="srch-lede">
-          Artists, songs, albums and genres: {c.songs.length.toLocaleString("en-US")} songs from {c.artists.length} voices and collections.
-        </p>
         <SiteSearch
           initialQuery={q}
           initial={q ? searchCatalog(c, q) : null}

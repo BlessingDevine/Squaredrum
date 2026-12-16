@@ -11,7 +11,6 @@ import "./imprint-stage.css";
  */
 export type StageImprint = { slug: string; name: string; genre: string; cover: string | null; big: string | null };
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
   const n = imprints.length;
@@ -56,9 +55,6 @@ export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
           </span>
         </Link>
         <div className="is-cap">
-          <span className="is-count">
-            {pad(i + 1)} / {pad(n)}
-          </span>
           <span className="is-name">
             <Link href={`/imprints/${imp.slug}`}>
               {imp.name} <span aria-hidden="true">↗</span>

@@ -27,7 +27,6 @@
 @media (prefers-reduced-motion:reduce){.is-sleeve,.is-disc{animation:none}}
 
 .is-cap{display:flex;align-items:center;gap:14px}
-.is-count{font:400 11px var(--mono);letter-spacing:.12em;color:var(--is-gold);white-space:nowrap}
 .is-name{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .is-name a{font:700 clamp(18px,1.6vw,24px)/1.15 var(--body);color:var(--is-paper)}
 .is-name a:hover{color:var(--is-gold)}

@@ -15,7 +15,7 @@ function coverLine(title: string) {
 }
 
 /** Off the Square hero, after the reference: the top stories as magazine covers, flipped with arrows. */
-export function NewsStage({ stories }: { stories: Article[] }) {
+export function NewsStage({ stories, backs }: { stories: Article[]; backs: string[] }) {
   const [i, setI] = useState(0);
   const [broken, setBroken] = useState<Record<string, true>>({});
   const n = stories.length;
@@ -47,12 +47,12 @@ export function NewsStage({ stories }: { stories: Article[] }) {
 
       <div className="ns-feature">
         <div className="ns-book">
-          <div className="ns-back ns-back-1" aria-hidden="true">
-            <span>Off the Square.</span>
-          </div>
-          <div className="ns-back ns-back-2" aria-hidden="true">
-            <span>Off the Square.</span>
-          </div>
+          {[0, 1].map((k) => (
+            <div key={k} className={`ns-back ns-back-${k + 1}`} aria-hidden="true">
+              {backs[k] && <img src={backs[k]} alt="" loading="lazy" />}
+              <span>Off the Square.</span>
+            </div>
+          ))}
           <a key={a.link} className="ns-cover" href={a.link} target="_blank" rel="noopener noreferrer" aria-label={`Read “${a.title}” on ${a.source}`}>
             {a.image && !broken[a.link] && (
               <img src={a.image} alt="" referrerPolicy="no-referrer" onError={() => setBroken((b) => ({ ...b, [a.link]: true }))} />
@@ -68,6 +68,7 @@ export function NewsStage({ stories }: { stories: Article[] }) {
             </span>
             <span className="ns-src">{a.source}</span>
             <span className="ns-code" aria-hidden="true" />
+            <span className="ns-gloss" aria-hidden="true" />
           </a>
         </div>
         {n > 1 && (

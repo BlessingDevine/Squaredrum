@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { NewsImage } from "@/components/news-image";
 import { NewsStage } from "@/components/news-stage";
+import { getCatalog } from "@/lib/catalog";
+import { img } from "@/lib/img";
 import { getNews, type Article } from "@/lib/news";
 
 export const revalidate = 21600;
@@ -50,7 +52,12 @@ function Story({ a, size }: { a: Article; size: "lead" | "side" | "card" | "brie
 }
 
 export default async function News() {
-  const news = await getNews();
+  const [news, c] = await Promise.all([getNews(), getCatalog()]);
+  // Two artists on the back issues of the magazine stack.
+  const backs = ["lea-babi", "litha-flow"].flatMap((slug) => {
+    const p = c.artistBySlug.get(slug)?.portrait;
+    return p ? [img(p, 640)] : [];
+  });
   // The newest story with a picture leads; everything else keeps its newest-first order.
   const leadAt = Math.max(0, news.findIndex((a) => a.image));
   const [lead, ...rest] = [news[leadAt], ...news.filter((_, i) => i !== leadAt)].filter(Boolean);
@@ -59,7 +66,7 @@ export default async function News() {
   const briefs = rest.slice(8);
   return (
     <main>
-      <NewsStage stories={news.filter((a) => a.image).slice(0, 3)} />
+      <NewsStage stories={news.filter((a) => a.image).slice(0, 3)} backs={backs} />
       <section className="sec wrap" id="stories">
         {lead ? (
           <>

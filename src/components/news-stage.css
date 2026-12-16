@@ -12,10 +12,12 @@
 
 .ns-feature{display:grid;justify-items:center;gap:clamp(28px,4vh,44px)}
 .ns-book{position:relative;width:min(430px,34vw);aspect-ratio:565/691;container-type:inline-size;transform:rotate(7deg)}
-.ns-back,.ns-cover{position:absolute;inset:0;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.ns-back span{position:absolute;left:8%;top:9%;font:400 13.4cqw/.95 var(--display);text-transform:uppercase}
-.ns-back-1{background:#c5773e;color:#ffefd6;transform:rotate(-17deg) translate(-6%,1%)}
-.ns-back-2{background:#efd5af;color:#161310;transform:rotate(-9deg) translate(1%,2%) scale(.92)}
+.ns-back,.ns-cover{position:absolute;inset:0;overflow:hidden;box-shadow:1px 1px 0 #efece0,2px 2px 0 #847e73,3px 3px 0 #e9dfce,5px 6px 0 #554d41,10px 13px 24px rgba(0,0,0,.53)}
+.ns-back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ns-back::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ns-tint) 0%,transparent 40%)}
+.ns-back span{position:absolute;z-index:1;left:8%;top:9%;font:400 13.4cqw/.95 var(--display);text-transform:uppercase}
+.ns-back-1{--ns-tint:rgba(150,40,30,.92);background:#9a2e22;color:#ffefd6;transform:rotate(-17deg) translate(-16%,4%)}
+.ns-back-2{--ns-tint:rgba(250,246,238,.95);background:#f6f1e7;color:#161310;transform:rotate(-8deg) translate(-7%,1%) scale(.96)}
 .ns-cover{display:block;background:linear-gradient(150deg,#16282a,#365a53 45%,#122427);color:#fff7e7;transition:transform .3s ease}
 .ns-cover:hover{transform:translateY(-6px)}
 .ns-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ns-in .45s ease}
@@ -28,6 +30,7 @@
 .ns-story small{font:400 2.9cqw var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ns-gold)}
 .ns-story b{font:400 9.6cqw/.98 var(--display);text-transform:uppercase}
 .ns-src{left:7%;bottom:6%;font:400 2.7cqw var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.ns-gloss{inset:0;z-index:2!important;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.4),transparent 1%,rgba(255,255,255,.22) 2%,rgba(0,0,0,.27) 3%,transparent 4%,transparent 98%,rgba(255,255,255,.13)),linear-gradient(130deg,rgba(255,255,255,.06),transparent 47%,rgba(255,255,255,.07) 68%,transparent 75%)}
 .ns-code{right:7%;bottom:5%;width:15cqw;height:7cqw;background:repeating-linear-gradient(90deg,#17120d 0 2px,#fff7e7 2px 3px,#17120d 3px 4px,#fff7e7 4px 6px);border:3px solid #fff7e7}
 @keyframes ns-in{from{opacity:0}to{opacity:1}}
 .ns-chooser{display:flex;gap:14px}

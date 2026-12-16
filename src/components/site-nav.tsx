@@ -7,16 +7,16 @@ import { RADIO_URL, SOCIAL } from "@/lib/config";
 import { AccountLink } from "./account";
 
 const LINKS = [
-  { href: "/imprints", label: "Imprints" },
-  { href: "/artists", label: "Artists" },
   { href: "/releases", label: "Releases" },
+  { href: "/artists", label: "Artists" },
+  { href: "/imprints", label: "Imprints" },
   { href: "/about", label: "About" },
 ];
 
 const MENU = [
   ...LINKS,
-  { href: "/work-with-us", label: "Work with us" },
   { href: "/news", label: "Off the Square" },
+  { href: "/work-with-us", label: "Work with us" },
   { href: "/contact", label: "Contact" },
   { href: "/search", label: "Search" },
 ];

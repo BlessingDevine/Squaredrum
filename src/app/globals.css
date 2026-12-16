@@ -568,7 +568,18 @@ body{position:relative}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--white);border-bottom:1px solid var(--line-dark)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
 .topbar img{height:30px;width:auto}
-.topbar .sd-logo{height:40px} /* Robert 2026-12-15: bigger logo */
+/* Robert 2026-12-16: big gold icon with a small wordmark; on desktop the icon hangs over the bar's bottom line, then tucks in once you scroll. */
+.sd-brand{display:flex;align-items:center;gap:6px;transition:transform .25s ease}
+.topbar .sd-brand img{width:auto}
+.topbar .sd-icon{height:32px;transition:height .25s ease}
+.topbar .sd-word{height:11px}
+@media (min-width:761px){
+  .topbar .sd-brand{transform:translateY(25px)}
+  .topbar .sd-icon{height:66px}
+  .topbar.is-scrolled .sd-brand{transform:none}
+  .topbar.is-scrolled .sd-icon{height:32px}
+}
+@media (prefers-reduced-motion:reduce){.sd-brand,.topbar .sd-icon{transition:none}}
 .topbar-links{display:flex;align-items:center;gap:24px}
 .topbar-links a{position:relative;padding:6px 0;white-space:nowrap}
 .topbar-links a:hover,.topbar-links a[aria-current="page"]{color:var(--gold)}
@@ -584,7 +595,7 @@ body{position:relative}
 .menu-foot a:hover{color:var(--gold)}
 .menu-close{width:42px;height:42px;border:1px solid var(--line-dark);border-radius:50%;font-size:18px}
 @media (max-width:1059px){.topbar-links .hide-t{display:none}}
-@media (max-width:760px){.topbar-in{height:60px}.topbar img{height:24px}.topbar .sd-logo{height:30px}.topbar-links>a:not(.acct-nav):not(.topbar-search){display:none}}
+@media (max-width:760px){.topbar-in{height:60px}.topbar img{height:24px}.topbar .sd-icon{height:24px}.topbar .sd-word{height:8.5px}.topbar-links>a:not(.acct-nav):not(.topbar-search){display:none}}
 
 /* ================= PLAYER BAR ================= */
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:120;background:rgba(17,17,18,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--white);border-top:1px solid var(--gold-deep)}

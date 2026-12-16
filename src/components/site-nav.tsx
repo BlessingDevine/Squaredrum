@@ -34,6 +34,14 @@ export function SiteNav() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
+  // Desktop: the logo hangs over the bar's bottom line at the top of a page and tucks back in once you scroll.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 
   const menu = open && (
@@ -70,10 +78,11 @@ export function SiteNav() {
 
   return (
     <>
-      <header className="topbar">
+      <header className={scrolled ? "topbar is-scrolled" : "topbar"}>
         <div className="topbar-in wrap">
-          <Link href="/">
-            <img className="sd-logo" src="/brand/squaredrum-horizontal-dark.svg" alt="SQUAREDRUM" />
+          <Link href="/" className="sd-brand" aria-label="SQUAREDRUM home">
+            <img className="sd-icon" src="/brand/squaredrum-icon-flat.svg" alt="" />
+            <img className="sd-word" src="/brand/squaredrum-wordmark-light.svg" alt="SQUAREDRUM" />
           </Link>
           <nav className="topbar-links mono" aria-label="Main">
             {LINKS.map((l) => (

@@ -595,6 +595,8 @@ body{position:relative}
 .menu-foot a:hover{color:var(--gold)}
 .menu-close{width:42px;height:42px;border:1px solid var(--line-dark);border-radius:50%;font-size:18px}
 @media (max-width:1059px){.topbar-links .hide-t{display:none}}
+/* Computers wide enough to show every page in the bar: no menu button, it only repeated the bar and the footer (Robert, Dec 2026). */
+@media (min-width:1060px){.menu-btn{display:none}}
 @media (max-width:760px){.topbar-in{height:60px}.topbar img{height:24px}.topbar .sd-icon{height:24px}.topbar .sd-word{height:8.5px}.topbar-links>a:not(.acct-nav):not(.topbar-search){display:none}}
 
 /* ================= PLAYER BAR ================= */

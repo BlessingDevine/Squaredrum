@@ -94,3 +94,4 @@
   .ab-phones{height:clamp(390px,117vw,546px)}
   .ab-phones img{width:clamp(156px,46vw,221px)}
 }
+@media (min-width:741px){.ab-phones{transform:translateX(-8%)}}

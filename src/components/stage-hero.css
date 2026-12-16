@@ -58,5 +58,9 @@
   .sg-bar{grid-template-columns:1fr auto;row-gap:14px;padding:18px 0 22px}
   .sg-wave{grid-column:1/-1;grid-row:2}
   .sg-count{display:none}
+  /* The arrows sit over the foot of the photo, right side, above the featured name. */
+  .sg-bar{grid-template-columns:1fr}
+  .sg-arrows{position:absolute;z-index:2;right:var(--gutter);top:calc(125vw - 150px)}
+  .sg-arrows button{background:rgba(11,8,9,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 }
 @media (prefers-reduced-motion:reduce){.sg-photo .sg-in{animation:none}}

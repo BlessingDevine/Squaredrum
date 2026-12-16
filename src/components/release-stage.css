@@ -61,7 +61,11 @@
 
 @media (max-width:860px){
   .rx-stage{grid-template-columns:1fr;min-height:0;gap:28px}
-  .rx-case{order:-1;justify-self:start;width:min(86vw,460px);margin:10px 0 0 6px}
+  /* The copy's pieces join the grid so the arrows can sit right under the CD case. */
+  .rx-stage{gap:0}
+  .rx-copy{display:contents}
+  .rx-case{order:-2;justify-self:start;width:min(86vw,460px);margin:10px 0 18px 6px}
+  .rx-nav{order:-1;margin:0 0 28px}
   .rx-title{font-size:clamp(48px,14vw,84px)}
   .rx-title.rx-long{font-size:clamp(40px,11vw,68px)}
 }

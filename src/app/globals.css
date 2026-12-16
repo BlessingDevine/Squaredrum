@@ -579,6 +579,16 @@ body{position:relative}
   .topbar.is-scrolled .sd-brand{transform:none}
   .topbar.is-scrolled .sd-icon{height:32px}
 }
+/* Phones the same way (Robert 2026-12-16): big icon hanging over the bar's line at the top, normal once you scroll. */
+@media (max-width:760px){
+  .topbar .sd-brand{transform:translateY(20px)}
+  .topbar .sd-icon{height:54px}
+  .topbar.is-scrolled .sd-brand{transform:none}
+  .topbar.is-scrolled .sd-icon{height:28px}
+  .topbar-in{gap:12px}
+  .topbar-links{gap:16px}
+  .topbar-links>*{flex:none}
+}
 @media (prefers-reduced-motion:reduce){.sd-brand,.topbar .sd-icon{transition:none}}
 .topbar-links{display:flex;align-items:center;gap:24px}
 .topbar-links a{position:relative;padding:6px 0;white-space:nowrap}
@@ -597,7 +607,7 @@ body{position:relative}
 @media (max-width:1059px){.topbar-links .hide-t{display:none}}
 /* Computers wide enough to show every page in the bar: no menu button, it only repeated the bar and the footer (Robert, Dec 2026). */
 @media (min-width:1060px){.menu-btn{display:none}}
-@media (max-width:760px){.topbar-in{height:60px}.topbar img{height:24px}.topbar .sd-icon{height:24px}.topbar .sd-word{height:8.5px}.topbar-links>a:not(.acct-nav):not(.topbar-search){display:none}}
+@media (max-width:760px){.topbar-in{height:60px}.topbar img{height:24px}.topbar .sd-word{height:8.5px}.topbar-links>a:not(.acct-nav):not(.topbar-search){display:none}}
 
 /* ================= PLAYER BAR ================= */
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:120;background:rgba(17,17,18,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--white);border-top:1px solid var(--gold-deep)}
@@ -808,7 +818,7 @@ body:has(.pbar) footer .legal{padding-bottom:110px}
 .acts button.on{color:var(--gold-deep)}
 .acts button:disabled{opacity:.4}
 .acts svg{width:18px;height:18px}
-.acct-nav{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 4px;color:inherit}
+.acct-nav{display:inline-flex;white-space:nowrap;flex:none;align-items:center;gap:6px;height:42px;padding:0 4px;color:inherit}
 .acct-nav:hover{color:var(--gold-deep)}
 .acct-dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-family:var(--mono);font-size:13px;font-weight:700}
 .chip-follow{cursor:pointer}

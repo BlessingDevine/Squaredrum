@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { AppPhones } from "@/components/app-stage";
 import { DrumrollForm } from "@/components/forms";
-import { AppStoreQR, GooglePlayQR, PageHead } from "@/components/sections";
 import { getCatalog, songsLabel } from "@/lib/catalog";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/config";
+import { img } from "@/lib/img";
+import { seededShuffle } from "@/lib/seeded";
+import { dayKey } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -14,114 +19,84 @@ export const metadata: Metadata = {
 
 // gosquare.app forwards here. Live on the App Store (since Nov 19, 2026) and Google Play. The App Store's
 // Support URL is /gosquare (a different page); leave that one where it is.
-const SHOTS = [
-  ["player", "Now playing, with the song's Canvas moving behind it"],
-  ["home", "Home: new releases, recently played and live channels"],
-  ["album", "An album page"],
-  ["radio", "Live radio channels"],
-] as const;
-
+// Rebuilt Dec 2026 after the reference Robert liked: fanned phones, a features list, Drumroll with three artists.
 const FEATURES = [
-  [
-    "Every album, free",
-    "Over {songs} songs from our independent labels. Play anything, any time. No ads, no subscription.",
-  ],
-  [
-    "Live radio, all day",
-    "Every Musicsquare Radio channel, from Amapiano to Country. Everyone hears the same song at the same moment.",
-  ],
-  [
-    "Canvas and lyrics",
-    "Songs play with a moving Canvas made for the music, and lyrics that scroll in time. Tap a line to jump to it.",
-  ],
-  [
-    "Your library",
-    "Like songs, follow artists, build playlists. Sign in with just your email, and your library follows you to squaredrum.com.",
-  ],
-  [
-    "Free downloads",
-    "Keep up to 20 songs a week on your phone, to play without a connection.",
-  ],
-  [
-    "Keeps playing",
-    "Lock your phone or switch apps and the music carries on, with controls on the lock screen.",
-  ],
+  ["Every album, free", "Play any song on demand. Start with the latest Friday releases or revisit an album from any SQUAREDRUM imprint."],
+  ["Live radio, all day", "Pick a Musicsquare Radio channel, from Amapiano to Country. Everyone tuned in hears the same song at the same time."],
+  ["Canvas and lyrics", "Watch the artwork move with the song. Follow the lyrics as they scroll, or tap a line to jump straight to it."],
+  ["One library across devices", "Sign in with your email to keep your likes and playlists in sync between the app and squaredrum.com."],
+  ["Offline listening", "Download up to 20 songs a week to your phone and play them without a connection."],
+  ["Lock screen controls", "Keep listening when you switch apps or lock your phone. Control playback from the lock screen."],
 ];
 
 export default async function AppPage() {
-  // The song count follows the catalogue ("6,000+" → "Over 6,000 songs").
-  const songs = songsLabel(await getCatalog()).replace(/\+$/, "");
+  const c = await getCatalog();
+  const faces = seededShuffle(c.voices.filter((a) => a.portrait), `app:${dayKey()}`).slice(0, 3);
   return (
     <main>
-      <PageHead
-        title={
-          <>
-            Take the house <br className="br-d" />
-            with you.
-          </>
-        }
-        lede="GoSquare is the free music app from SQUAREDRUM, out now on the App Store for iPhone and on Google Play for Android. On a computer, listen right here on squaredrum.com with the same account, likes and playlists."
-        collage={SHOTS.map(([n]) => `/gosquare/${n}-800.jpg`)}
-      >
-        {/* The QR cards are the store links: tap one on a phone, scan it from a computer. */}
-        <div className="phead-meta">
-          <AppStoreQR />
-          <GooglePlayQR />
-          {/* gosquare.app forwards here, so this is how a computer user finds the browser version. */}
-          <a className="btn btn-ink" href="/releases">
-            Listen in your browser &rarr;
-          </a>
-        </div>
-      </PageHead>
-
-      <section className="sec wrap">
-        <div className="sec-head">
+      <header className="ap-hero">
+        <div className="ap-hero-in wrap">
           <div>
-            <h2 className="display">Built for listening.</h2>
-          </div>
-          <p>Screens from GoSquare. It looks the same on iPhone and Android.</p>
-        </div>
-        <div className="app-shots">
-          {SHOTS.map(([n, alt]) => (
-            <figure key={n}>
-              <img
-                src={`/gosquare/${n}-400.jpg`}
-                srcSet={`/gosquare/${n}-400.jpg 400w, /gosquare/${n}-800.jpg 800w`}
-                sizes="(max-width:760px) 45vw, 22vw"
-                alt={alt}
-                width={400}
-                height={800}
-                loading="lazy"
-              />
-              <figcaption className="mono">{alt}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section className="sec wrap dark">
-        <div className="app-features">
-          {FEATURES.map(([t, d], i) => (
-            <div key={t} className="step">
-              <span className="mono">0{i + 1}</span>
-              <b>{t}</b>
-              <p>{d.replace("{songs}", songs)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="sec wrap">
-        <div className="drumroll-band">
-          <div>
-            <h2 className="display">Hear it first on Friday.</h2>
-            <p className="lede">
-              Join Drumroll, our Friday email: every week&rsquo;s new albums,
-              the artist spotlight and what&rsquo;s happening around Squaredrum.
+            <img className="ap-mark" src="/brand/gosquare-wordmark.png" alt="GoSquare" />
+            <h1 className="ap-title display">
+              Your music.<span>Anywhere.</span>
+            </h1>
+            <p className="ap-lede">
+              Take all {songsLabel(c)} SQUAREDRUM songs and {c.channels.length} live radio channels with you. Free on iPhone and
+              Android, with no ads or subscription.
             </p>
+            {/* Scan from a computer, tap on a phone. */}
+            <div className="ap-stores">
+              <a className="ap-store" href={APP_STORE_URL} target="_blank" rel="noopener">
+                <img src="/gosquare/app-store-qr.svg" alt="" width={72} height={72} />
+                <span>
+                  Download on the<b>App Store ↗</b>
+                </span>
+              </a>
+              <a className="ap-store" href={GOOGLE_PLAY_URL} target="_blank" rel="noopener">
+                <img src="/gosquare/google-play-qr.svg" alt="" width={72} height={72} />
+                <span>
+                  Get it on<b>Google Play ↗</b>
+                </span>
+              </a>
+            </div>
+            {/* gosquare.app forwards here, so this is how a computer user finds the browser version. */}
+            <Link className="ap-web" href="/releases">
+              Listen in your browser ↗
+            </Link>
           </div>
+          <AppPhones />
+        </div>
+      </header>
+
+      <section className="sec wrap">
+        <div className="ap-built">
+          <h2 className="display">
+            Built for <br className="br-d" />
+            listening.
+          </h2>
+          <div className="ap-list">
+            {FEATURES.map(([t, d], i) => (
+              <details key={t} name="features" open={i === 0}>
+                <summary>{t}</summary>
+                <p>{d}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec ap-drum">
+        <div className="ap-drum-in wrap">
           <div>
-            <DrumrollForm source="app" tone="light" />
+            <h2 className="display">Hear it first.</h2>
+            <p>Get new albums, an artist spotlight and SQUAREDRUM news in your inbox every Friday.</p>
+            <DrumrollForm source="app" tone="dark" />
+          </div>
+          <div className="ap-fanned" aria-hidden="true">
+            {faces.map((a) => (
+              <img key={a.slug} src={img(a.portrait!, 640)} alt="" loading="lazy" />
+            ))}
           </div>
         </div>
       </section>

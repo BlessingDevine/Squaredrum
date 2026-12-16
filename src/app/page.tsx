@@ -150,12 +150,7 @@ export default async function Home() {
                 key: "frsh",
                 label: "FRSH Series",
                 eyebrow: "New series",
-                title: (
-                  <>
-                    The FRSH <br className="br-d" />
-                    Series.
-                  </>
-                ),
+                title: <>The FRSH Series.</>,
                 blurb: `Pull a record off the shelf to play it, or tap a series name to play the whole series.`,
                 records: frsh.flatMap((s) =>
                   s.albums.map((al, i) => ({
@@ -175,12 +170,7 @@ export default async function Home() {
                       key: "square",
                       label: "Square Series",
                       eyebrow: "The house compilations",
-                      title: (
-                        <>
-                          The Square <br className="br-d" />
-                          Series.
-                        </>
-                      ),
+                      title: <>The Square Series.</>,
                       blurb: `Pull a record off the shelf to play it, or tap a collection name to play the whole collection.`,
                       records: square.flatMap((s) =>
                         s.albums.map((al, i) => ({

@@ -20,7 +20,6 @@ export type StageRelease = {
   cover: string | null;
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /** "Dibango Memories" → ["Dibango", "Memories"]; one word stays whole. */
 function split(title: string): [string, string] {
@@ -87,9 +86,6 @@ export function ReleaseStage({ releases }: { releases: StageRelease[] }) {
           <button type="button" onClick={() => go(i + 1)} aria-label="Next release">
             →
           </button>
-          <span className="rx-count">
-            {pad(i + 1)} / {pad(n)}
-          </span>
         </div>
       </div>
 

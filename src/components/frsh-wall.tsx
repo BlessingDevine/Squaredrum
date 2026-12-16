@@ -24,13 +24,20 @@ export type WallRecord = {
  */
 /** The brass plate under a series: its genre ("Afrobeats", "Dancehall"), with the edition when a genre has two ("R&B Ladies"). */
 const plateName = (r: WallRecord) => {
-  if (/\sSquare$/.test(r.series)) return r.series.replace(/\s+Square$/, "");
+  if (/\sSquare$/.test(r.series)) return r.series;
   const edition = r.series.match(/FRSH\s+(.+?)(?:\s+Edition)?$/)?.[1];
   const genre = r.series.split(/\s+FRSH\b/)[0] === "Afro" ? r.line : r.series.split(/\s+FRSH\b/)[0];
   return edition ? `${genre} ${edition}` : genre;
 };
 /** Spine lettering: "R&B FRSH Ladies Edition" → "R&B Ladies"; "Lounge Square" → "Lounge". */
-const spineName = (series: string) => series.replace(/\s+Edition\b/, "").replace(/\s+Square$/, "").replace(/\s*FRSH\s*/, " ").trim();
+const spineName = (series: string) => series.replace(/\s+Edition\b/, "").replace(/\s*FRSH\s*/, " ").trim();
+// The volume without the series' own words: "Trapsoul III" on Trapsoul Square → "III".
+const volName = (series: string, vol: string) => {
+  for (const base of [spineName(series), spineName(series).replace(/\s+Square$/, "")]) {
+    if (vol.startsWith(`${base} `)) return vol.slice(base.length + 1);
+  }
+  return vol;
+};
 
 export function FrshWall({ records }: { records: WallRecord[] }) {
   const p = usePlayer();
@@ -146,7 +153,7 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
   const trackNo = onWall ? p.queue.slice(0, p.index + 1).filter((q) => q.albumHref === href(rec)).length : 0;
   // No big title over the record any more (Robert, Dec 2026): the sleeve names it, and the pill says it once, without
   // "FRSH" or "Edition" — "Country Gentlemen · Vol III".
-  const name = `${spineName(rec.series)} · ${rec.vol}`;
+  const name = `${spineName(rec.series)} · ${volName(rec.series, rec.vol)}`;
   return (
     <div className={`fw${spinning ? " is-playing" : ""}`} ref={root}>
       <div className="fw-wall">
@@ -247,7 +254,7 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
                         title={`${r.series} ${r.vol}`}>
                         <span className="fw-spine-text">
                           <b>{spineName(r.series)}</b>
-                          <span>{r.vol.startsWith(`${spineName(r.series)} `) ? r.vol.slice(spineName(r.series).length + 1) : r.vol}</span>
+                          <span>{volName(r.series, r.vol)}</span>
                         </span>
                       </button>
                     );

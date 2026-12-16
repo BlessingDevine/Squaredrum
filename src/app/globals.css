@@ -1297,14 +1297,14 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .fw-tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:520px){.fw-tabs{padding-left:2px}.fw-tabs button{padding:12px 18px 10px;gap:6px;letter-spacing:.1em;font-size:11px;margin-right:-8px}}
 .fw-swap{animation:fw-fade .5s both}
-.fw{--s:clamp(210px,24vw,380px);position:relative;padding:clamp(10px,2vw,30px) var(--gutter) 0}
-.fw-wall{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,3vw,40px);min-height:calc(var(--s) * 1.1)}
+.fw{--s:clamp(240px,30vw,470px);position:relative;padding:clamp(10px,2vw,30px) var(--gutter) 0}
+.fw-wall{display:grid;grid-template-columns:auto 1fr;margin-top:calc(var(--s) * .14);align-items:center;gap:clamp(16px,3vw,40px);min-height:calc(var(--s) * 1.1)}
 .fw-title{grid-column:1;grid-row:1 / span 2;align-self:center;animation:fw-fade .6s both}
 .fw-title .mono{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7b7466}
 .fw-title h3{font-size:clamp(46px,6.4vw,96px);line-height:.88;margin-top:calc(12px + .16em);text-transform:uppercase;color:var(--ink)}
 .fw-title-sub{display:block;font-size:clamp(20px,2.3vw,34px);line-height:1;margin-top:8px;text-transform:uppercase;color:var(--gold-deep)}
 
-.fw-deck{grid-column:2;grid-row:1;position:relative;width:calc(var(--s) * 1.72);height:var(--s)}
+.fw-deck{grid-column:1;grid-row:1;position:relative;width:calc(var(--s) * 1.72);height:var(--s)}
 .fw-lamp{position:absolute;z-index:3;left:calc(var(--s) * .22);top:calc(var(--s) * -.17);width:calc(var(--s) * .56);height:12px;border-radius:6px;
   background:linear-gradient(#e8cf96,#b88d43 60%,#8a6427);box-shadow:0 2px 3px rgba(0,0,0,.25)}
 .fw-lamp::before{content:"";position:absolute;left:50%;top:10px;width:4px;height:calc(var(--s) * .08);margin-left:-2px;background:#9b7535}
@@ -1344,7 +1344,7 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
   filter:drop-shadow(0 10px 8px rgba(40,30,15,.25))}
 .fw.is-playing .fw-arm{transform:rotate(18deg)}
 
-.fw-now{grid-column:2;grid-row:2;justify-self:end;position:relative;z-index:4;margin:calc(var(--s) * -.3) calc(var(--s) * -.22) 0 0;display:flex;align-items:center;gap:14px;
+.fw-now{grid-column:1;grid-row:2;justify-self:end;position:relative;z-index:4;margin:calc(var(--s) * -.3) calc(var(--s) * -.22) 0 0;display:flex;align-items:center;gap:14px;
   border-radius:18px;padding:12px 18px 12px 12px;width:min(300px,100%);
   /* Frosted glass: the record and wall show through, blurred. */
   background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.18));
@@ -1366,7 +1366,7 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .fw.is-playing .fw-eq i:nth-child(4){animation-delay:-.15s}
 
 /* Floating oak record cabinet on the wall, right of the turntable (wide screens only). */
-.fw-cabinet{grid-column:3;grid-row:1 / span 2;justify-self:end;align-self:end;width:clamp(200px,19vw,320px);margin-bottom:calc(var(--s) * .02)}
+.fw-cabinet{grid-column:2;grid-row:1 / span 2;justify-self:end;align-self:end;width:clamp(200px,19vw,320px);margin-bottom:calc(var(--s) * .02)}
 .fw-cab-top{position:relative;height:calc(clamp(200px,19vw,320px) * .46)}
 .fw-lean{position:absolute;bottom:0;width:46%;aspect-ratio:1;border:0;padding:0;cursor:pointer;background:#222;
   box-shadow:0 10px 16px -10px rgba(40,30,15,.6);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -1433,7 +1433,7 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 /* Phones and narrow screens: title, record, now playing stacked; the shelf scrolls sideways. */
 @media (max-width:900px){
   .fw{--s:min(48vw,300px)}
-  .fw-wall{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px}
+  .fw-wall{margin-top:0;grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px}
   /* The picture light hangs above the sleeve: give it room so it never sits on the title. */
   .fw-deck{grid-column:1;grid-row:auto;margin-left:calc(var(--s) * -.1);margin-top:calc(var(--s) * .2 + 6px)}
   .fw-title,.fw-now{grid-column:1;grid-row:auto}

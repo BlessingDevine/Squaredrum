@@ -143,23 +143,13 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
   }, [p.current?.albumHref]);
 
   if (!rec) return null;
-  const vols = bundles.find((b) => b.series === rec.series)?.idx.length ?? 1;
-  const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
   const trackNo = onWall ? p.queue.slice(0, p.index + 1).filter((q) => q.albumHref === href(rec)).length : 0;
-  const [head, tail] = [rec.series.replace(/\s+(FRSH|Square)\b.*/, ""), rec.series.match(/\b(FRSH|Square)\b.*/)?.[0] ?? ""];
+  // No big title over the record any more (Robert, Dec 2026): the sleeve names it, and the pill says it once, without
+  // "FRSH" or "Edition" — "Country Gentlemen · Vol III".
+  const name = `${spineName(rec.series)} · ${rec.vol}`;
   return (
     <div className={`fw${spinning ? " is-playing" : ""}`} ref={root}>
       <div className="fw-wall">
-        <div className="fw-title" key={`t${swap}`}>
-          <span className="mono">
-            {rec.vol}
-            {vols > 1 && /^Vol\b/.test(rec.vol) ? ` of ${ROMAN[vols] ?? vols}` : ""}
-            {rec.vol.toLowerCase().startsWith(rec.line.toLowerCase()) ? "" : ` · ${rec.line}`}
-          </span>
-          <h3 className="display">{head}</h3>
-          <span className="fw-title-sub display">{tail}</span>
-        </div>
-
         <div className="fw-deck" key={`d${swap}`}>
           <span className="fw-lamp" aria-hidden="true" />
           <button className="fw-record" onClick={() => play(pick)} aria-label={`${spinning ? "Pause" : "Play"} ${rec.series} ${rec.vol}`}>
@@ -195,7 +185,7 @@ export function FrshWall({ records }: { records: WallRecord[] }) {
             )}
           </button>
           <span className="fw-now-text">
-            <b>{onWall && p.current ? p.current.title : `${rec.series} ${rec.vol}`}</b>
+            <b>{onWall && p.current ? p.current.title : name}</b>
             <span className="mono">{onWall ? `Track ${trackNo} of ${rec.songs}` : `${rec.songs} songs · tap to play`}</span>
           </span>
           <span className="fw-eq" aria-hidden="true">

@@ -3,7 +3,7 @@
 import { type ReactNode, useState } from "react";
 import { FrshWall, type WallRecord } from "./frsh-wall";
 
-export type RoomTab = { key: string; label: string; eyebrow: string; title: ReactNode; blurb: ReactNode; records: WallRecord[] };
+export type RoomTab = { key: string; label: string; title: ReactNode; blurb: ReactNode; records: WallRecord[] };
 
 /**
  * The home listening room with a tab per series line (FRSH, Square…): the tabs at the top swap the heading,
@@ -26,7 +26,6 @@ export function SeriesRoom({ tabs }: { tabs: RoomTab[] }) {
         </div>
         <div className="sec-head fw-swap" key={`h${t.key}`}>
           <div>
-            <div className="eyebrow mono">{t.eyebrow}</div>
             <h2 className="display">{t.title}</h2>
           </div>
           <p>{t.blurb}</p>

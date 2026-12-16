@@ -4,7 +4,6 @@ import { AboutPlay } from "@/components/about-play";
 import { CountUp } from "@/components/count-up";
 import { getCatalog, songsLabel, type Catalog } from "@/lib/catalog";
 import { APP_STORE_URL, GOOGLE_PLAY_URL, RADIO_URL } from "@/lib/config";
-import { img } from "@/lib/img";
 import { toRow } from "@/lib/rows";
 import "@/components/about-page.css";
 
@@ -30,14 +29,8 @@ const CRAFT = [
   ],
 ];
 
-// One song each from a spread of the roster; the first is also the hero preview.
-const PICKS: [string, string][] = [
-  ["lea-babi", "SOS"],
-  ["litha-flow", "Nna Ke Sharp!"],
-  ["sadie-colton", "Already Winning"],
-  ["knox-havoc", "Blame Me Later"],
-  ["deejay-zethu", "Ndim Lo!"],
-];
+// The hero preview song.
+const PICKS: [string, string][] = [["lea-babi", "SOS"]];
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -134,33 +127,6 @@ export default async function About() {
               </summary>
               <p>{d}</p>
             </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="ab-music wrap">
-        <div className="ab-head">
-          <h2 className="ab-h2">
-            Hear the <span>artists.</span>
-          </h2>
-          <Link className="ab-btn" href="/artists">
-            All artists ↗
-          </Link>
-        </div>
-        <div className="ab-cards">
-          {picks.map((p) => (
-            <div className="ab-card" key={p.slug}>
-              <div className="ab-card-media">
-                <Link href={`/artists/${p.slug}`} className="ab-card-photo" tabIndex={-1} aria-hidden="true">
-                  {p.portrait && <img src={img(p.portrait, 640)} alt="" loading="lazy" />}
-                </Link>
-                <AboutPlay row={p.row} className="ab-card-play" />
-              </div>
-              <Link href={`/artists/${p.slug}`} className="ab-card-name">
-                {p.name}
-              </Link>
-              <small>{p.row.title}</small>
-            </div>
           ))}
         </div>
       </section>

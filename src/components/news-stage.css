@@ -43,5 +43,5 @@
   .ns-feature{order:-1;padding-top:10px}
   .ns-book{width:min(300px,66vw)}
 }
-/* Phones: plain arrows, no circles (same as the home hero). */
-@media (max-width:860px){.ns-chooser{gap:4px}.ns-round{width:44px;height:40px;border:0;background:none;font-size:26px}.ns-round:active{color:var(--ns-gold)}}
+/* Plain arrows, no circles (Robert, Dec 2026). */
+.ns-chooser{gap:4px}.ns-round{width:44px;height:40px;border:0;background:none;font-size:26px}.ns-round:active{color:var(--ns-gold)}

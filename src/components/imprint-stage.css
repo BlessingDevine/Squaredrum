@@ -80,3 +80,18 @@
   .is-search input{width:100%}
   .is-txt b{font-size:15px}
 }
+
+/* A single imprint's page (ImprintHero): same stage, the imprint's own name and actions. */
+.is-solo{--is-gold:#efbc66;--is-paper:#fffaf3;background:#0b0809;color:var(--is-paper);border-bottom:0}
+.is-solo .is-title{font-size:clamp(54px,min(7.6vw,14vh),136px)}
+.is-back{display:inline-flex;gap:8px;margin-bottom:clamp(18px,3vh,28px);font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,250,243,.7)}
+.is-back:hover{color:var(--is-gold)}
+.is-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(20px,3.5vh,32px)}
+.is-actions .is-btn{margin-top:0;border:0;cursor:pointer}
+.is-pill{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,250,243,.3);color:var(--is-paper);font:600 14px var(--body);transition:border-color .2s}
+a.is-pill:hover{border-color:var(--is-paper)}
+.is-count{font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,250,243,.65)}
+.is-solo .is-name b{font:700 clamp(18px,1.6vw,24px)/1.15 var(--body)}
+.is-arrows a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,250,243,.3);color:var(--is-paper);display:grid;place-items:center;font-size:18px;transition:border-color .2s}
+.is-arrows a:hover{border-color:var(--is-paper)}
+.is-solo .is-record:hover .is-disc{right:-52%}

@@ -133,3 +133,71 @@ export function ImprintIndex({ imprints }: { imprints: StageImprint[] }) {
     </section>
   );
 }
+
+/**
+ * A single imprint's page opens with the same stage as /imprints: its name in Anton (last word gold), the blurb,
+ * its play / channel actions, and its cover as the record sleeve with the disc out; the arrows step to the
+ * neighbouring imprints.
+ */
+export function ImprintHero({
+  name,
+  genre,
+  blurb,
+  big,
+  prev,
+  next,
+  children,
+}: {
+  name: string;
+  genre: string;
+  blurb: string;
+  big: string | null;
+  prev: { slug: string; name: string };
+  next: { slug: string; name: string };
+  children?: React.ReactNode;
+}) {
+  const words = name.split(" ");
+  const last = words.pop();
+  return (
+    <header className="is-stage is-solo">
+      <div className="is-copy">
+        <Link className="is-back" href="/imprints">
+          <span aria-hidden="true">←</span> All imprints
+        </Link>
+        <h1 className="is-title">
+          {words.length > 0 && (
+            <>
+              {words.join(" ")}
+              <br />
+            </>
+          )}
+          <span>{last}.</span>
+        </h1>
+        <p className="is-lede">{blurb}</p>
+        <div className="is-actions">{children}</div>
+      </div>
+
+      <div className="is-deck">
+        <div className="is-record">
+          <span className="is-disc" aria-hidden="true">
+            <img src="/brand/squaredrum-icon-metallic.svg" alt="" />
+          </span>
+          <span className="is-sleeve">{big && <img src={big} alt={`${name} cover`} />}</span>
+        </div>
+        <div className="is-cap">
+          <span className="is-name">
+            <b>{genre}</b>
+          </span>
+          <span className="is-arrows">
+            <Link href={`/imprints/${prev.slug}`} aria-label={`Previous imprint: ${prev.name}`}>
+              ←
+            </Link>
+            <Link href={`/imprints/${next.slug}`} aria-label={`Next imprint: ${next.name}`}>
+              →
+            </Link>
+          </span>
+        </div>
+      </div>
+    </header>
+  );
+}

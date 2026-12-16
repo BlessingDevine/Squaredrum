@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PlayButton, TrackList } from "@/components/play";
 import { ArtistCard } from "@/components/roster-row";
-import { PageHead, ReleaseCard, rosterCard } from "@/components/sections";
-import { imprintLogo } from "@/lib/imprint-logos";
+import { ImprintHero } from "@/components/imprint-stage";
+import { ReleaseCard, rosterCard } from "@/components/sections";
 import { getCatalog, sized } from "@/lib/catalog";
 import { RADIO_URL } from "@/lib/config";
 import { toRow } from "@/lib/rows";
@@ -41,25 +41,28 @@ export default async function ImprintPage({ params }: PageProps<"/imprints/[slug
   const songs = c.songs.filter((s) => s.imprintSlug === imp.slug);
   const rows = songs.slice(0, 12).map((s) => toRow(s, c));
   const all = songs.map((s) => toRow(s, c));
+  const at = c.imprints.findIndex((m) => m.slug === imp.slug);
+  const prev = c.imprints[(at - 1 + c.imprints.length) % c.imprints.length];
+  const next = c.imprints[(at + 1) % c.imprints.length];
 
   return (
     <main>
-      <PageHead eyebrow={imp.genre} title={imp.name} lede={imp.blurb} art={sized(imp.cover, 600)} artLogo={imprintLogo(imp.slug)} crumbs={[{ href: "/imprints", label: "Imprints" }]}>
+      <ImprintHero name={imp.name} genre={imp.genre} blurb={imp.blurb} big={sized(imp.cover, "full")} prev={prev} next={next}>
         {songs.length > 0 ? (
           <>
-            <PlayButton items={all} label="Play imprint" className="btn btn-ink" />
-            <span className="chip">{songs.length} songs</span>
+            <PlayButton items={all} label="Play imprint" className="is-btn" />
             {imp.channelSlug && (
-              <a className="chip" href={`${RADIO_URL}/channels`} target="_blank" rel="noopener">
+              <a className="is-pill" href={`${RADIO_URL}/channels`} target="_blank" rel="noopener">
                 <span className="live-dot" />
                 Live channel ↗
               </a>
             )}
+            <span className="is-count">{songs.length} songs</span>
           </>
         ) : (
-          <span className="chip">Music coming soon</span>
+          <span className="is-count">Music coming soon</span>
         )}
-      </PageHead>
+      </ImprintHero>
 
       {artists.length > 0 && (
         <section className="sec wrap light-artists">

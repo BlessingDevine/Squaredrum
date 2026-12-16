@@ -15,7 +15,7 @@ function coverLine(title: string) {
 }
 
 /** Off the Square hero, after the reference: the top stories as magazine covers, flipped with arrows. */
-export function NewsStage({ stories, backs }: { stories: Article[]; backs: string[] }) {
+export function NewsStage({ stories, backs = [] }: { stories: Article[]; backs?: string[] }) {
   const [i, setI] = useState(0);
   const [broken, setBroken] = useState<Record<string, true>>({});
   const n = stories.length;

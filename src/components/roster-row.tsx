@@ -85,7 +85,8 @@ export function RosterRow({ artists, auto = false }: { artists: RosterCard[]; au
       const w = el.clientWidth;
       const phone = w < 700;
       STEP = ((phone ? 30 : 18) * Math.PI) / 180;
-      P = w * (phone ? 0.46 : 0.27);
+      // Home on computers: the whole wall 20% closer, so the cards settle 20% bigger (Robert, Dec 2026).
+      P = w * (phone ? 0.46 : auto ? 0.27 : 0.27 * 1.2);
       R = P / (phone ? 0.78 : 0.56);
       // How far a focused card comes forward: less on phones, where the front card would otherwise fill the screen.
       POP = auto ? (phone ? 0.6 : 0.74) : 0.58;

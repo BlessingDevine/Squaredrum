@@ -273,7 +273,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .artist b{display:block;font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;margin-top:14px;line-height:1}
 .artist span{color:#9c998f}
 /* Home roster as a curved wall: cards on the inside of a ring around you (roster-row.tsx places each one). */
-.rw{--card:160px;position:relative;height:clamp(340px,40vw,640px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:clamp(8px,2vw,24px)}
+.rw{--card:160px;position:relative;height:clamp(408px,48vw,768px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:clamp(8px,2vw,24px)}
 .rw:active{cursor:grabbing}
 .rw-card{position:absolute;top:50%;left:50%;width:var(--card);height:var(--card);margin:calc(var(--card) / -2) 0 0 calc(var(--card) / -2);visibility:hidden;
   border-radius:12px;overflow:hidden;clip-path:inset(0 round 12px);background:#1a1a1c;color:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/sections";
 import { NewsImage } from "@/components/news-image";
+import { NewsStage } from "@/components/news-stage";
 import { getNews, type Article } from "@/lib/news";
 
 export const revalidate = 21600;
@@ -59,8 +59,8 @@ export default async function News() {
   const briefs = rest.slice(8);
   return (
     <main>
-      <PageHead eyebrow="News · The wire" title="Off the Square." lede="What's happening beyond the Square, where AI meets music. The latest stories from the music press, refreshed through the day." />
-      <section className="sec wrap">
+      <NewsStage stories={news.filter((a) => a.image).slice(0, 3)} />
+      <section className="sec wrap" id="stories">
         {lead ? (
           <>
             <div className="news-front">

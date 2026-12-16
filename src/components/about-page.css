@@ -75,7 +75,7 @@
   .ab-preview{position:relative;right:auto;bottom:auto;margin:0 var(--gutter) 28px}
   .ab-stats{grid-template-columns:1fr 1fr;row-gap:24px}
   .ab-three{grid-template-columns:1fr}
-  .ab-phones{height:clamp(390px,117vw,546px)}
-  .ab-phones img{width:clamp(156px,46vw,221px)}
+  .ab-phones{height:clamp(300px,90vw,420px)}
+  .ab-phones img{width:clamp(120px,36vw,170px)}
 }
 @media (min-width:741px){.ab-phones{transform:translateX(-8%)}}

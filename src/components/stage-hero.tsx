@@ -84,9 +84,6 @@ export function StageHero({ slides }: { slides: Slide[] }) {
           </span>
         </div>
         <Wave id={song?.id ?? s.name} active={h.isThis} />
-        <div className="sg-count">
-          <b>{pad(i + 1)}</b> / {pad(h.n)}
-        </div>
         <div className="sg-arrows">
           <button onClick={() => h.go(i - 1)} aria-label="Previous artist">
             ←

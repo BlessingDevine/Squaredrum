@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Article } from "@/lib/news";
 import "./news-stage.css";
+import { useSwipe } from "./use-swipe";
 
 const day = (d: string) => (d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "");
 const longDay = (d: string) => (d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
@@ -19,6 +20,7 @@ export function NewsStage({ stories, backs = [] }: { stories: Article[]; backs?:
   const [i, setI] = useState(0);
   const [broken, setBroken] = useState<Record<string, true>>({});
   const n = stories.length;
+  const swipe = useSwipe(() => setI((v) => (v - 1 + n) % n), () => setI((v) => (v + 1) % n));
   const a = stories[i];
   if (!a) return null;
   const go = (d: number) => setI((v) => (v + d + n) % n);
@@ -46,7 +48,7 @@ export function NewsStage({ stories, backs = [] }: { stories: Article[]; backs?:
       </div>
 
       <div className="ns-feature">
-        <div className="ns-book">
+        <div className="ns-book" {...swipe}>
           {[0, 1].map((k) => (
             <div key={k} className={`ns-back ns-back-${k + 1}`} aria-hidden="true">
               {backs[k] && <img src={backs[k]} alt="" loading="lazy" />}

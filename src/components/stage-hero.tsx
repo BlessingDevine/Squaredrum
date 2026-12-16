@@ -6,6 +6,7 @@ import { type Slide, useShow } from "./poster-hero";
 import { usePlayer, useProgress } from "./player";
 import { heroSrcSet } from "@/lib/hero-photos";
 import "./stage-hero.css";
+import { useSwipe } from "./use-swipe";
 
 /**
  * "Stage" hero sample (Dec 2026, after a reference Robert liked): dark stage, the title set huge in Anton with
@@ -18,12 +19,13 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}`;
 
 export function StageHero({ slides }: { slides: Slide[] }) {
   const h = useShow(slides);
+  const swipe = useSwipe(() => h.go(h.i - 1), () => h.go(h.i + 1));
   if (!h.s) return null;
   const { s, i } = h;
   const song = h.isThis && h.now ? h.now : s.items[0];
   return (
     <header className={`sg${h.on ? " is-playing" : ""}`}>
-      <div className="sg-photo" aria-hidden="true">
+      <div className="sg-photo" aria-hidden="true" {...swipe}>
         {h.last !== null && h.last !== i && slides[h.last] && <HeroImg slide={slides[h.last]} className="sg-under" />}
         <HeroImg key={i} slide={s} className="sg-in" priority />
       </div>

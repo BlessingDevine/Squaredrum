@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import "./imprint-stage.css";
+import { useSwipe } from "./use-swipe";
+import { useRouter } from "next/navigation";
 
 /**
  * The Imprints page (Dec 2026, after the reference Robert liked): a dark stage with "N imprints. One house." in
@@ -27,6 +29,7 @@ export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
     return () => clearTimeout(t);
   }, [i, hold, n]);
   const go = (k: number) => setI(((k % n) + n) % n);
+  const swipe = useSwipe(() => setI((x) => (x - 1 + n) % n), () => setI((x) => (x + 1) % n));
   const imp = imprints[i];
   if (!imp) return null;
 
@@ -45,7 +48,7 @@ export function ImprintStage({ imprints }: { imprints: StageImprint[] }) {
       </div>
 
       <div className="is-deck" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-        <Link className="is-record" href={`/imprints/${imp.slug}`} aria-label={imp.name}>
+        <Link className="is-record" href={`/imprints/${imp.slug}`} aria-label={imp.name} {...swipe}>
           <span key={`d${i}`} className="is-disc" aria-hidden="true">
             <img src="/brand/squaredrum-icon-metallic.svg" alt="" />
           </span>
@@ -156,6 +159,8 @@ export function ImprintHero({
   next: { slug: string; name: string };
   children?: React.ReactNode;
 }) {
+  const router = useRouter();
+  const swipe = useSwipe(() => router.push(`/imprints/${prev.slug}`), () => router.push(`/imprints/${next.slug}`));
   const words = name.split(" ");
   const last = words.pop();
   return (
@@ -178,7 +183,7 @@ export function ImprintHero({
       </div>
 
       <div className="is-deck">
-        <div className="is-record">
+        <div className="is-record" {...swipe}>
           <span className="is-disc" aria-hidden="true">
             <img src="/brand/squaredrum-icon-metallic.svg" alt="" />
           </span>

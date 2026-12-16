@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { Row } from "./play";
 import { usePlayer } from "./player";
 import "./release-stage.css";
+import { useSwipe } from "./use-swipe";
 
 /**
  * Top of /releases (Dec 2026, after the reference Robert liked): the newest releases one at a time, the title in
@@ -40,6 +41,7 @@ export function ReleaseStage({ releases }: { releases: StageRelease[] }) {
     const t = setTimeout(() => setI((x) => (x + 1) % n), 7000);
     return () => clearTimeout(t);
   }, [i, hold, n]);
+  const swipe = useSwipe(() => setI((x) => (x - 1 + n) % n), () => setI((x) => (x + 1) % n));
   const r = releases[i];
   if (!r) return null;
   const go = (k: number) => setI(((k % n) + n) % n);
@@ -89,7 +91,7 @@ export function ReleaseStage({ releases }: { releases: StageRelease[] }) {
         </div>
       </div>
 
-      <Link className="rx-case" href={`/releases/${r.slug}`} aria-label={r.title}>
+      <Link className="rx-case" href={`/releases/${r.slug}`} aria-label={r.title} {...swipe}>
         <span key={`d${i}`} className="rx-disc" aria-hidden="true" />
         {/* Solid case (dark until the picture loads), so the disc is only seen once it is out of it. */}
         <span key={i} className="rx-front">

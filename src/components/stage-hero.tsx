@@ -61,6 +61,15 @@ export function StageHero({ slides }: { slides: Slide[] }) {
         <div className="sg-feature">
           {s.items[0]?.artistHref ? <Link href={s.items[0].artistHref}>{s.name}</Link> : <span>{s.name}</span>}
           <em>{s.line}</em>
+          {/* Phones: plain arrows right under the label line (the bar's round ones are hidden there). */}
+          <span className="sg-step">
+            <button onClick={() => h.go(i - 1)} aria-label="Previous artist">
+              ←
+            </button>
+            <button onClick={() => h.go(i + 1)} aria-label="Next artist">
+              →
+            </button>
+          </span>
         </div>
       </div>
 

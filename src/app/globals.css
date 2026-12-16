@@ -1301,7 +1301,7 @@ button.chip.chip-surprise:hover{background:var(--gold-hi)}
 .fw-wall{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,3vw,40px);min-height:calc(var(--s) * 1.1)}
 .fw-title{grid-column:1;grid-row:1 / span 2;align-self:center;animation:fw-fade .6s both}
 .fw-title .mono{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7b7466}
-.fw-title h3{font-size:clamp(46px,6.4vw,96px);line-height:.88;margin-top:12px;text-transform:uppercase;color:var(--ink)}
+.fw-title h3{font-size:clamp(46px,6.4vw,96px);line-height:.88;margin-top:calc(12px + .16em);text-transform:uppercase;color:var(--ink)}
 .fw-title-sub{display:block;font-size:clamp(20px,2.3vw,34px);line-height:1;margin-top:8px;text-transform:uppercase;color:var(--gold-deep)}
 
 .fw-deck{grid-column:2;grid-row:1;position:relative;width:calc(var(--s) * 1.72);height:var(--s)}

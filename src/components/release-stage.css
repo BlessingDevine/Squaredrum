@@ -69,3 +69,5 @@
   .rx-title{font-size:clamp(48px,14vw,84px)}
   .rx-title.rx-long{font-size:clamp(40px,11vw,68px)}
 }
+/* Phones: plain arrows, no circles (same as the home hero). */
+@media (max-width:860px){.rx-nav{gap:4px;margin-left:-12px}.rx-nav button{width:44px;height:40px;border:0;font-size:26px}.rx-nav button:active{color:var(--rx-gold)}}

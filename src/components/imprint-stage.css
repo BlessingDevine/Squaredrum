@@ -95,3 +95,5 @@ a.is-pill:hover{border-color:var(--is-paper)}
 .is-arrows a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,250,243,.3);color:var(--is-paper);display:grid;place-items:center;font-size:18px;transition:border-color .2s}
 .is-arrows a:hover{border-color:var(--is-paper)}
 .is-solo .is-record:hover .is-disc{right:-52%}
+/* Phones: plain arrows, no circles (same as the home hero). */
+@media (max-width:860px){.is-arrows{gap:4px;margin-right:-12px}.is-arrows button,.is-arrows a{width:44px;height:40px;border:0;font-size:26px}.is-arrows button:active,.is-arrows a:active{color:var(--is-gold)}}

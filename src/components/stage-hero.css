@@ -44,10 +44,11 @@
 .sg-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,250,243,.4);background:none;color:var(--sg-paper);font-size:18px;cursor:pointer;transition:background .2s,color .2s}
 .sg-arrows button:hover{background:var(--sg-paper);color:#0b0809}
 
-/* Phones: the photo on top (square), the title under it, the featured name over the foot of the photo. */
+/* Phones: the whole 4:5 photo on top, nothing cropped, the title under it, the featured name over the foot of the photo. */
 @media (max-width:760px){
   .sg{min-height:0}
-  .sg-photo{position:relative;inset:auto;width:100%;aspect-ratio:1/1;z-index:0}
+  .sg-photo{position:relative;inset:auto;width:100%;aspect-ratio:4/5;z-index:0}
+  .sg-photo img{object-position:50% 0}
   .sg-photo{-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 42%);mask-image:linear-gradient(0deg,transparent 0%,#000 42%)}
   .sg-main{flex-direction:column-reverse;align-items:stretch;gap:28px;padding:0 var(--gutter) 28px;margin-top:-92px;position:relative}
   .sg-feature{align-items:flex-start;text-align:left}

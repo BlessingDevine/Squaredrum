@@ -4,7 +4,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, RADIO_URL, SOCIAL } from "@/lib/config";
 import { TOPICS } from "@/lib/site";
 import "./contact-page.css";
 
-export const metadata: Metadata = { title: "Contact", description: "Get in touch with SQUAREDRUM Records — artist collaborations, press and everything else." };
+export const metadata: Metadata = { title: "Contact", description: "Get in touch with SQUAREDRUM Records — artist collaborations, press and everything else.", alternates: { canonical: "/contact" } };
 
 // Dec 2026, after the reference Robert liked: the studio photo with "Say hello." and the ways to reach us on the
 // left, the form on a cream panel on the right; one screen on desktop.

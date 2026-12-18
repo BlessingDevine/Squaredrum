@@ -4,6 +4,7 @@
  * Anyone missing here falls back to the 960x1200 card photo. Re-run the script and update this list when a photo changes.
  */
 export const HERO_PHOTOS = new Set([
+  "80s-retrowave",
   "afro-frsh",
   "alina-carisma",
   "apex",

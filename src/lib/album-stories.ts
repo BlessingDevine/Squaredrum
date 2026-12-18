@@ -248,6 +248,8 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume III goes south to Ziguinchor. Galsen rap, Dakar drill, amapiano, afro-zouk and sabar, sung in Wolof, from \"Xoolleen Ma\" to \"Ba Ci Suba\", forty songs of Senegal's young sound.",
   "mbalax-unlckd":
     "Mbalax with the door left open. Sabar drums, quick guitars and Wolof voices, men and women trading the mic across forty songs, from \"Ba Bët Set\" to \"Ëllëg\", with \"Attaya\" and \"Teranga\" on the way.",
+  "80s-retrowave":
+    "Synth-pop with the top down. Analog synths, drum machines and choruses built for a Friday night drive, men and women at the wheel across a hundred and one songs, from \"Waited This Long\" to \"Ooh, Girl\", with \"Streetlights Glow\" and \"Driving Too Fast\" on the way.",
   "bongo-flava-unlckd":
     "Bongo Flava with the door left open. Dar es Salaam love songs in Swahili, men and women taking turns across sixty-two songs, from \"Nakuja Mwenyewe\" to \"Sahani ya Bluu\", with \"Supu ya Asubuhi\" and \"Mama Kubwa\" on the way.",
   "japan-frsh-vol-i-world-frsh":

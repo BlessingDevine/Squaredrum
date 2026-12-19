@@ -5,6 +5,7 @@
  */
 export const HERO_PHOTOS = new Set([
   "70s-soul-funk",
+  "alt-r-and-b",
   "80s-retrowave",
   "afro-frsh",
   "alina-carisma",

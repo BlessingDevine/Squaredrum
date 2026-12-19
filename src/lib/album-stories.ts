@@ -248,6 +248,8 @@ export const RELEASE_LINES: Record<string, string> = {
     "Volume III goes south to Ziguinchor. Galsen rap, Dakar drill, amapiano, afro-zouk and sabar, sung in Wolof, from \"Xoolleen Ma\" to \"Ba Ci Suba\", forty songs of Senegal's young sound.",
   "mbalax-unlckd":
     "Mbalax with the door left open. Sabar drums, quick guitars and Wolof voices, men and women trading the mic across forty songs, from \"Ba Bët Set\" to \"Ëllëg\", with \"Attaya\" and \"Teranga\" on the way.",
+  "alt-r-and-b":
+    "R&B for the late-night conversation. Sliding 808s, detuned Rhodes and smoky, half-whispered vocals, men and women working through complicated love across fifty-one songs, from \"Too Honest\" to \"Trust Me\", with \"Green Light\" and \"Take My Call\" on the way.",
   "70s-soul-funk":
     "Funk with the bell-bottoms on. Horn stabs, slap bass and a deep, deep pocket, a hundred songs for the dance floor, from \"Give Your Love\" to \"Come By\", with \"Shake Your Rumpa\" and \"Apple Pie\" on the way.",
   "80s-retrowave":
